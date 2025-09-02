@@ -1,0 +1,88 @@
+<custon-bar title="上传材料"></custon-bar>
+<view class="twoTab" wx:for="{{lianFile}}" wx:key="id">
+  <view class="text_line">
+    <view class="top_text">
+      <view class="topLeft">
+        <view class="column"></view>
+        <view class="li_an">{{item.name?item.name:'材料名称'}}</view>
+      </view>
+      <view>
+        <button data-item="{{item}}" class="wsUpload" bind:tap="wsUploadPc">
+          <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+          上传
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{!item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+      <view class="{{item.children.length<2? 'textGridTex' :'text'}}">
+        <view class="fileLeft">
+          <view class="headText" wx:if="{{item.children[0].name}}">
+            <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+          </view>
+          <view class="headText" wx:else>
+            <text>暂无材料</text>
+          </view>
+          <view>
+            <view class="fileFirst"> {{item.children[0].name}}</view>
+            <view class="file_info" wx:if="{{item.children[0]}}">
+              <view style="margin-right:26rpx;">
+                上传人:调解员{{userName}}
+              </view>
+              <view>{{currentDate}}</view>
+            </view>
+          </view>
+        </view>
+
+      </view>
+      <view class="text">
+        <view class="fileLeft">
+          <view class="headText" wx:if="{{item.children[1].name}}">
+            <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+          </view>
+          <view>
+            <view class="fileFirst"> {{item.children[1].name}}</view>
+            <view class="file_info" wx:if="{{item.children[1]}}">
+              <view style="margin-right:26rpx;">
+                上传人:调解员{{userName}}
+              </view>
+              <view>
+                {{currentDate}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+      <view class="{{item.children.length<2? 'textGridTex' :'text'}}" wx:for="{{item.children}}" wx:key="uploadId" wx:for-item="itemChildren">
+        <!-- 批量删除 -->
+        <view data-item="{{item}}" class="fileLeft">
+          <view style="display: flex;justify-content: space-between;align-items: center;">
+            <view class="headText">
+              <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+            </view>
+          </view>
+          <view>
+            <view class="fileFirst"> {{itemChildren.name}}</view>
+            <view class="file_info" wx:if="{{item.children[1]}}">
+              <view class="uploadPne" style="margin-right:26rpx;">
+                上传人:调解员{{userName}}
+              </view>
+              <view>
+                {{currentDate}}
+              </view>
+            </view>
+          </view>
+        </view>
+        <view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="closed_upCl" wx:if="{{item.children.length>2}}" data-item="{{item}}" bindtap="onChangeCollCl">
+    <title slot="title" class="closed_up_doup">{{item.isElosed ? '收起': '查看全部'}}
+    </title>
+    <van-icon style="vertical-align: inherit;margin:-6rpx 0 0 6rpx;" name="{{ item.isElosed ?'/static/images/arrow-up-icon-d@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+  </view>
+</view>

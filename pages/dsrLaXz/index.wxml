@@ -1,0 +1,40 @@
+<!--pages/dsrLaXz/index.wxml-->
+<custon-bar title="立案须知"></custon-bar>
+<view class="laXz-top">
+  <view class="laxx">立案须知</view>
+  <view class="laxx_text">
+    <view>
+      一、因身份认证和诉讼需要，本平台将采集类用户的姓名、身份证号、手机号等信息。进入本平台并认证，视为同意采集上述信息。
+    </view>
+    <view>
+      二、当事人或诉讼代理人应诚信诉讼。同意进入本平台后在本平台上发表的所有文字、语音、视频、图片等均视为本人操作，由本人承担相应的法律责任。
+    </view>
+    <view>
+      三、当事人及其诉讼代理人同意进入本平台参与诉讼活动的，在案件审理期间不得擅自退出本平台。进入平台的微信号即视为当事人或诉讼代理人已确认的电子送达地址，人民法院将依法开展电子送达。
+    </view>
+    <view>
+
+      四、通过本平台进行的诉讼行为效力等同于线下诉讼行为的效力，线上电子签名与线下签名有同等效力。
+    </view>
+    <view>
+      五、当事人及基诉讼代理人可通过平台联系法官、提供证据、申请保全、参与调解、询问、开庭等诉讼活动。
+    </view>
+    <view>
+      六、当事人及其诉讼代理人进入平台后的言行应合法，不得发表与案件无关的言论、视频、图片等。对在本平台所形成的文字、语音、视频、图片等内容不得用于与诉讼无关的任何其他用途，不得外传、扩散、截屏、转发他人。
+    </view>
+    <view>
+      七、当事人及其诉讼代理人应保持手机畅通若在诉讼过程中发生手机遇失、微信被盗等特殊情形时，应及时告知承办人并采取补救措施，在此期间所产生的一切法律后果均由当事人本人承担。
+    </view>
+
+  </view>
+  <view class="tkTest">
+    <van-checkbox shape="square" value="{{checked}}" bind:change="onChange" style="display: inline-block;" />
+    <span class="tongyi">已阅读并同意</span>
+    <span class="lxxx">《立案须知》</span>
+  </view>
+  <view style="padding-bottom: 48rpx;">
+    <view hover-class="none" open-type="navigate" url="/pages/dsrLaDetail/index">
+      <button class="bootomSty" bind:tap="laxzChange">我已经知晓,继续立案</button>
+    </view>
+  </view>
+</view>

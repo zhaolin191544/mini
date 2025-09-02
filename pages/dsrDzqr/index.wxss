@@ -1,0 +1,152 @@
+/* pages/dsr_dzqr/index.wxss */
+.top_title_petition {
+  position: fixed;
+  top: 0rpx;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: 36rpx;
+}
+
+.top_title {
+  position: absolute;
+  bottom: 32rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.home_png_petiton {
+  width: 100%;
+  height: 178rpx;
+}
+
+/* pages/addressQr/index.wxss */
+
+.addressAll {
+  padding: 0 25rpx;
+  padding-bottom: 130rpx;
+  /* background-color: #F6F6F6; */
+}
+
+.addressAll_new {
+  display: flex;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+.addressHead {
+  /* height: 70rpx; */
+  align-items: center;
+  line-height: 70rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #438FEB !important;
+  font-size: 24rpx;
+  color: #438FEB;
+  border-radius: 10rpx 10rpx 10rpx 10rpx;
+  border: 1rpx solid #438FEB;
+  margin: 12rpx 0 18rpx 0;
+  padding: 0 10rpx !important;
+  width: 169rpx;
+}
+
+.confirm {
+  padding: 30rpx 28rpx;
+  margin-bottom: 23rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+}
+
+.num {
+  font-weight: 500;
+  font-size: 24rpx;
+  color: #262626;
+}
+
+.lszs {
+  font-size: 22rpx;
+  color: #262626;
+  margin-top: 10rpx;
+}
+
+.gddz {
+  /* width: 465rpx; */
+  height: 22rpx;
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  font-weight: 400;
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.addressImg {
+  width: 28rpx;
+  height: 28rpx;
+  color: #323233;
+  vertical-align: bottom;
+  margin-right: 6rpx;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mrAddress {
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+}
+
+.bjAddress {
+  font-size: 28rpx;
+  margin-right: 42rpx;
+}
+
+.scAddress {
+  font-size: 28rpx;
+}
+
+.address_botton {
+  display: flex;
+  align-items: center;
+}
+
+.dzNew {
+  display: inline;
+  font-size: 23rpx;
+}
+
+/* .select_dzqr_wrapper {
+  position: absolute;
+  top: 178rpx;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 80vh;
+  background-color: #F6F6F6;
+}
+
+.select_dzqr_wrapper .container{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.select_dzqr_wrapper .addressList {
+  width: 100%;
+  padding: 20px 25rpx;
+}
+
+.select_dzqr_wrapper .addressItem {
+  padding: 20rpx 25rpx;
+  margin-bottom: 23rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+}
+
+
+.select_dzqr_wrapper .last_confirm {
+  margin: 20rpx auto;
+
+} */

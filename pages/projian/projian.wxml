@@ -1,0 +1,6 @@
+<!--pages/projian/projian.wxml-->
+<view class="body">
+  <view class="top">
+    <input type="text" class="inputSty" />
+  </view>
+</view>

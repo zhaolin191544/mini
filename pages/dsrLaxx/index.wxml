@@ -1,0 +1,159 @@
+<custon-bar title="在线立案"></custon-bar>
+<!-- <view style="margin-top: 178rpx;">
+  <empty message='暂无数据' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+</view> -->
+<view class="ajlr_centent">
+  <view style="padding: 0rpx 25rpx 21rpx 25rpx;position: relative;">
+    <input type="text" placeholder="请输入编号或姓名" class="searchAj" />
+    <image class="ajList" src="../../static/images/chazhao-icon@2x.png"></image>
+  </view>
+  <view class="listCard" wx:if="{{ajList.length>0}}">
+    <view class="anJianList" wx:for="{{ajList}}" wx:key="id">
+      <view data-ssQu="{{item.laay?item.laay:''}}" data-ajlb="{{item.ajlb?item.ajlb:''}}" data-item="{{item.id}}" bind:tap="PetitionInfo">
+        <view class="foot_qrcode">
+          <view wx:if="{{item.ajid}}">
+            {{item.ajid}}
+          </view>
+          <view wx:else>
+            暂无编号
+          </view>
+          <view data-item="{{item}}" catch:tap="tapHandler" wx:if="{{item.ajid}}">
+            <image src="/static/images/qrCode.png" style="width: 70rpx;height: 70rpx;" mode="" />
+          </view>
+          <view class="dtjSty" wx:else>
+            待提交
+          </view>
+        </view>
+        <view class="ssqu">
+          <view style="color:#438feb;">案件类型:
+            <text class="ssquText">{{ ajlbMap[item.ajlb]}}</text>
+          </view>
+        </view>
+        <view class="ssqu">
+          <view style="color:#438feb;">案由:
+            <text class="ssquText">{{item.laay}}</text>
+          </view>
+        </view>
+        <view class="ybPerson" wx:if="{{item.dsrName}}">
+          <span style=" color: #adadb2;">当事人：</span>{{item.dsrName}}
+        </view>
+        <view class="ybPerson">
+          <span style=" color: #adadb2;">录入时间：</span>{{item.createDate}}
+        </view>
+      </view>
+      <van-divider />
+      <view class="editSty">
+        <view class="edit" data-ssQu="{{item.laay?item.laay:''}}" data-ajlb="{{item.ajlb}}" data-item="{{item.id}}" bind:tap="PetitionInfo">
+          <image src="/static/images/edit-icon@2x.png" mode="" class="imgStyle" />
+          编辑
+        </view>
+        <view class="ygDel" data-id="{{item.id}}" catch:tap="infoDelete">
+          <image src="/static/images/delete-icon@2x.png" mode="" class="imgStyle" />
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else style="margin-top: 178rpx;">
+    <empty message='暂无案件' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+  </view>
+  <navigator hover-class="none" open-type="navigate" url="/pages/dsrLaXz/index" class="la_luru"> 申请立案</navigator>
+</view>
+
+<!-- 原告当事人类型 -->
+<van-popup position="bottom" show="{{certificTrue}}">
+  <van-picker show-toolbar="true" columns="{{ zjzlDict }}" data-item='{"isBoolean":"certificTrue", "value":"petittionTypeDataDsr"}' bind:confirm="onCertificPage" bind:cancel="cancelCertific" />
+</van-popup>
+<van-dialog width="600rpx" transition="fade" overlay showConfirmButton="true" custom-class="customLr" bind:confirm="dialogConfirm" use-slot show="{{ QrShow }}" bind:close="onClose">
+  <view>
+    <view class="wrText">
+      <view class="ajQr">
+        案件二维码
+      </view>
+      <image src="/static/images/close-icon@2x.png" class="qrClose" bind:tap="qrCloseFun" mode="" />
+    </view>
+    <view>
+      <canvas id="qr" type="2d" class="canvasSty"></canvas>
+    </view>
+  </view>
+  <view class="numberQr">{{ajidQr}}</view>
+</van-dialog>
+<van-dialog width="700rpx" transition="fade" overlay showConfirmButton="false" custom-class="customLr" bind:confirm="dialogConfirm" use-slot show="{{ lrXxShow }}" bind:close="onClose">
+  <view>
+    <view class="head-sty">
+      <view class="ygDialogXx">- 填写原告信息 -</view>
+      <image src="/static/images/close-icon@2x.png" mode="" style="width: 32rpx;height: 32rpx;" bind:tap="closeSy" />
+    </view>
+    <view style="margin-top: 49rpx;">
+      <view class="ygxxInput">
+        <view class="ygxxText" style="letter-spacing: 13rpx;">
+          <text>姓名</text>
+        </view>
+        <view>
+          <van-field placeholder='请填写' custom-class="inpuSutStyLx" />
+        </view>
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>诉讼地位</text>
+        </view>
+        <van-field placeholder='请填写' custom-class="inpuSutStyLx" />
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>当事人类型</text>
+        </view>
+
+        <view class='select_box'>
+          <view class='select' catchtap='selectTap'>
+            <text class='select_text'>{{selectData[index] ||'请输入'}}</text>
+            <image class='select_img {{show&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{show?(selectData.length>5?300:selectData.length*60):0}}rpx;'>
+            <text class='option' style='{{index==selectData.length-1&&"border:0;"}}' wx:for='{{selectData}}' wx:key='this' data-index='{{index}}' catchtap='optionTap'>{{item}}</text>
+          </view>
+        </view>
+
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>手机号码</text>
+        </view>
+        <van-field placeholder='请填写' custom-class="inpuSutStyLx" />
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>证件类型</text>
+        </view>
+
+        <view class='select_box'>
+          <view class='select' catchtap='selectTapZj'>
+            <text class='select_text'>{{ZjSelectData[index] ||'请选择'}}</text>
+            <image class='select_img {{showZj&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{showZj?(ZjSelectData.length>5?300:ZjSelectData.length*60):0}}rpx;'>
+            <text class='option' style='{{index==ZjSelectData.length-1&&"border:0;"}}' wx:for='{{ZjSelectData}}' wx:key='this' data-index='{{index}}' catchtap='optionTapZj'>{{item}}</text>
+          </view>
+        </view>
+
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>证件号码</text>
+        </view>
+        <view>
+          <van-field placeholder='请填写' custom-class="inpuSutStyLx" />
+        </view>
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText" style="letter-spacing: 13rpx;">
+          <text>地址</text>
+        </view>
+        <van-field type="text" placeholder='请填写' custom-class="inpuSutStyLxTex" />
+      </view>
+    </view>
+  </view>
+</van-dialog>
+<van-toast id="van-toast" custom-class="van-toast-box"></van-toast>
+<dialog class="dislog" visible="{{modalVisible}}" title="删除案件信息"  message="确定要删除该案件吗？" laFlag='1'  bind:cancel="onModalCancel" bind:confirm="onModalConfirm">
+</dialog>

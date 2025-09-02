@@ -1,0 +1,125 @@
+/* pages/dsrPensonInfo/pensonInfo.wxss */
+.cellPage {
+  padding: 0rpx 35rpx;
+}
+
+.cellAll {
+  height: 20rpx !important;
+}
+
+.valueSty {
+  color: #000 !important;
+  font-size: 32rpx !important;
+}
+
+.valueStys {
+  color: #000 !important;
+  font-size: 32rpx !important;
+}
+
+.cellName {
+  color: #323233;
+  font-size: 32rpx;
+  padding-left: 20rpx;
+}
+
+.cellName .error_msg {
+  color: #ee0a24;
+  font-size: 12px;
+  text-align: right;
+}
+
+.van-cell {
+  padding: 49rpx 0rpx !important;
+  border-bottom: 1rpx solid #e1dfdf !important;
+  border-top: 0rpx !important;
+}
+
+.changePage {
+  display: flex;
+  justify-content: center;
+  margin-top: 82rpx;
+}
+
+.chengaInfo {
+  width: 552rpx;
+  height: 90rpx;
+  background-color: #438feb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  border-radius: 8rpx;
+}
+
+.cellNameYz {
+  color: #969799;
+  font-size: 32rpx;
+  padding-left: 20rpx;
+}
+
+.txInfo {
+  color: #606266;
+  font-size: 26rpx;
+  margin-top: 220rpx;
+}
+
+.textSty {
+  color: #969799;
+  font-size: 26rpx;
+  padding-left: 20rpx;
+  margin-top: 59rpx;
+  text-align: center;
+}
+
+.popAllSty {
+  width: 576rpx;
+  border-radius: 15rpx;
+  /* padding: 30rpx; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 0rpx 40rpx 0rpx;
+
+}
+
+.cont {
+  margin-top: 32rpx;
+}
+
+.cancelBtn {
+  margin-top: 70rpx;
+  cursor: pointer;
+  font-size: 29rpx;
+}
+
+.titleSty {
+  width: 120rpx;
+  height: 120rpx;
+
+}
+
+.huPhone {
+  /* height: 68rpx; */
+  width: 393rpx;
+  background-color: #59a1f4;
+  margin-top: 32rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  border-radius: 10rpx;
+  font-size: 29rpx;
+}
+
+.valueSty {
+  padding-right: 10rpx;
+}
+.van-cell--required:before {
+  color: var(--cell-required-color,#ee0a24);
+  content: "*";
+  font-size: var(--cell-font-size,14px);
+  left: var(--padding-xs,8px);
+  position: absolute;
+  left: 0rpx !important;
+}

@@ -1,0 +1,50 @@
+<!--pages/myMessageInfo/index.wxml-->
+<custon-bar title="我的消息"></custon-bar>
+<scroll-view>
+  <view style="padding: 25rpx;margin-top: 178rpx;">
+    <view class="info" wx:for="{{messgeListData}}" wx:key="index">
+      <view class="dong">
+        <view slot="title">
+          <view class="ajdt"> 调解动态</view>
+          <van-icon dot custom-style="padding-top:20rpx;" />
+        </view>
+        <view class="aj_size" wx:if="{{item.opType==15}}">您的案件
+          <span style="color: #000;">{{item.petitionCode.ah}}</span>
+          <span class="aj_size"> 有一份</span>
+          <span style="color: #438feb;" data-item="{{item}}" bind:tap="fileSend">材料送达</span>,
+          <span>请查阅</span>
+        </view>
+        <view class="aj_size_other" wx:else>
+          <view style="display: inline-block;">您的案件</view>
+          <view style="color: #000;display: inline-block;">{{item.petitionCode.ah}}</view>
+          <view style="display: inline;" wx:for="{{item.petitionCode.oaDsrList}}" wx:for-item="itemName" wx:for-index="index" wx:key="index">
+            <span style="color: #438feb;">{{itemName.ssdw}}{{itemName.name}}
+            </span>
+            <text wx:if="{{item.petitionCode.oaDsrList && item.petitionCode.oaDsrList.length >1 && item.petitionCode.oaDsrList.length-1>index }}">与</text>
+          </view>
+          <view style="color: #000;display: inline-block;">合同纠纷一案</view>, 将于
+          <span style="color: #438feb;">{{item.mediationTimeComputed}}</span>, 后进行
+          <view style="display: inline-block;" data-item="{{item.oaMediation}}" bind:tap="medationFun">
+            <span style="color: #438feb;" wx:if="{{item.opType==12}}">线下调解</span>
+            <span style="color: #438feb;" wx:if="{{item.opType==13}}">视频调解</span>
+          </view>
+          <span>请及时参加。</span>
+        </view>
+        <view class="xingqing">{{item.info}}
+        </view>
+      </view>
+      <view class="divider-horizontal" />
+      <van-cell size="large" style="width: 200rpx;" data-item="{{item}}" bind:tap="clickView">
+        <view slot="title">
+          <text class="djck"> 点击查看>></text>
+        </view>
+        <view slot="right-icon">
+          <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 35rpx;height: 34rpx;float:right;" />
+        </view>
+      </van-cell>
+    </view>
+  </view>
+</scroll-view>
+<!-- <view style="margin-top: 178rpx;">
+  <empty message='暂无消息' imagUrl="/static/images/zanwujilu-ditu-@2x.png"/>
+</view> -->

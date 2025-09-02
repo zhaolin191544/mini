@@ -1,0 +1,171 @@
+/**index.less**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.title_name {
+  width: 100%;
+  position: relative;
+}
+
+.title_img {
+  width: 100%;
+  height: 531rpx;
+  z-index: 1;
+}
+
+.title_text {
+  position: absolute;
+  right: 54rpx;
+  bottom: 152rpx;
+  color: #fff;
+}
+
+.title_login {
+  font-size: 54rpx;
+  font-weight: 500;
+  letter-spacing: 8rpx;
+}
+
+.title_sub {
+  font-size: 40rpx;
+  margin-top: 19rpx;
+  font-weight: 400;
+  letter-spacing: 5rpx;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.userInfo image {
+  margin-top: 129rpx;
+  width: 164rpx;
+  height: 164rpx;
+  border-radius: 50%;
+  border: 1px solid #EAEAEA;
+}
+
+.usermotto {
+  margin-top: 200px;
+}
+
+.avatar-wrapper {
+  padding: 0;
+  width: 57px !important;
+  border-radius: 8px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.avatar {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.nickname-wrapper {
+  display: flex;
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  border-top: .5px solid rgba(0, 0, 0, 0.1);
+  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+.nickname-label {
+  width: 105px;
+}
+
+.nickname-input {
+  flex: 1;
+}
+
+.eSty {
+  margin-top: 10px;
+  font-size: 24px;
+}
+
+.btnSty {
+  margin-top: 80rpx;
+}
+
+.oneBtn {
+  width: 470rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  background-color: #438FEB;
+  color: white;
+  border-radius: 50rpx;
+  margin-bottom: 40rpx;
+  font-size: 36rpx;
+}
+
+.twoBtn {
+  width: 470rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  border: 1px solid #dadada;
+  color: #666;
+  font-size: 36rpx;
+  border-radius: 50rpx;
+  background-color: rgba(255, 255, 255);
+}
+
+.group_centent {
+  display: flex;
+  justify-content: center;
+}
+
+.server_content view {
+  padding: 6rpx 0;
+  line-height: 35rpx;
+}
+
+.server_content {
+  /* margin-top: 30rpx; */
+  font-size: 28rpx;
+  color: #323323;
+  height: 846rpx;
+  overflow-y: scroll;
+    padding: 20rpx 54rpx;
+}
+
+.fwTl {
+  /* padding: 42rpx 54rpx; */
+  width: 680rpx;
+  height: 1040rpx;
+  border-radius: 10rpx;
+}
+
+.futlWz {
+  text-align: center;
+  font-size: 36rpx;
+  color: #000;
+  flex: 1;
+  height: 36rpx;
+  line-height: 36rpx;
+  font-weight:600;
+  padding-left: 100rpx;
+}
+
+.top_sty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 43rpx 29rpx 20rpx 29rpx;
+}
+.top_close{
+  width: 48rpx;
+  height: 48rpx;
+}

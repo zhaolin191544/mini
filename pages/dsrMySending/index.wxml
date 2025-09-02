@@ -1,0 +1,48 @@
+<wxs src="../../utils/tools.wxs" module="utils"></wxs>
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="文书查收" arr="1"></custon-bar>
+<view>
+  <view bindscrolltolower="loadMore" class="petitionBack">
+    <!-- <view class="topScroll">
+      <image src="/static/images/top-@2x.png" style="width: 86rpx;height: 86rpx;" bind:tap="ajlbTopClick" mode="" />
+    </view> -->
+    <!-- 头部搜索展示 -->
+    <view class="inputStyle">
+      <image class="tj_imgDsr" src="../../static/images/chazhao-icon@2x.png" bind:tap="handleClickSerch"></image>
+      <input class="tj_inputDsr" placeholder="请输入案号" bindinput="ZhuliSearchInfoFun" />
+      <view>
+      </view>
+    </view>
+    <scroll-view style=" overflow-y: scroll;" class="container" scroll-y="true" bind:scrolltolower="onScrollToLower" bindscrolltoupper="onScrollToUpper" scroll-top="{{toView}}">
+      <view class="bodySty" wx:if="{{list.length>0}}">
+        <view wx:for="{{list}}" wx:key="id">
+          <navigator hover-class="none" open-type="navigate" data-id="{{item.ajid}}" url='/pages/zhuliPetitionDetail/index?ajid={{item.ajid}}'>
+            <view class="cardSty">
+              <view class="fir">
+                <view class="name">{{item.ah}}</view>
+              </view>
+              <view class="two">
+                案由:{{item.laayStr || "暂无" }}
+              </view>
+              <view class="thrr">
+                <view class="lianTime">立案日期:{{tools.cutOut(item.larq)}}</view>
+                <view style="width: 316rpx;text-align: right;">
+                  <view class="dahngshiren">{{item.dsrStr}}</view>
+                </view>
+              </view>
+            </view>
+          </navigator>
+        </view>
+      </view>
+      <view wx:else>
+        <empty message='暂无数据' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+      </view>
+      <view class="topScroll">
+        <image src="/static/images/top-@2x.png" style="width: 86rpx;height: 86rpx;" bind:tap="ajlbTopClick" mode="" />
+      </view>
+      <view class="loading" wx:if="{{loading}}">加载中...</view>
+      <view class="refreshing" wx:if="{{refreshing}}">刷新中...</view>
+    </scroll-view>
+    <!-- 头部动态展示 -->
+  </view>
+</view>

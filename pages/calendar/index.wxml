@@ -1,0 +1,88 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<!-- <custon-bar title="我的调解"></custon-bar> -->
+<view class="top_title_petition">
+  <view class="top_title">我的调解</view>
+  <image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+</view>
+<scroll-view scroll-y style="position: absolute; top:178rpx; bottom: 0;left: 0;right: 0;">
+  <view class="calendar-div">
+    <view class="calendar-div-button">
+      <view class="prov" bindtap="arrowLeft">
+        <image class="prov_img" src="../../static/images/zhuojiantuo-icon.png" mode="" />
+      </view>
+      <view class="next" bindtap="arrowRight">
+        <image class="prov_img" src="../../static/images/youjiantuo-icon.png" mode="" />
+      </view>
+    </view>
+    <van-calendar title="{{title}}" poppable="{{ false }}" show-confirm="{{ false }}" show-mark="{{false}}" class="calendar-div-calendar" row-height="50" min-date="{{minDate}}" max-date="{{maxDate}}" default-date="{{defaultDate}}" show-subtitle="{{false}}" bind:select="select" formatter="{{ formatter }}" />
+    <!-- 调解件数 -->
+    <view class="tj_title">
+      <view class="tj_title_left">
+        <view class="line"></view>
+        <view class="title_name">
+          今日调解
+        </view>
+        <view class="title_total">
+          共 <view class="total_number">{{ total }}</view> 件
+        </view>
+      </view>
+      <!-- <view class="title_right" bind:tap="openCalePop">
+      + 新增开庭
+      </view> -->
+    </view>
+    <!-- 案件列表 -->
+    <view class="tj_nav">
+      <view class="nav_title">
+        <view class="nav_select">
+          <view class="select_xx {{mediationWay=='1'?'active':''}}" bind:tap="handleSelect" data-index="1">线下调解</view>
+          <view class="select_sp {{mediationWay=='2'?'active':''}}" bind:tap="handleSelect" data-index="2">视频调解</view>
+        </view>
+        <!-- <view class="link_more" bind:tap="handLink">
+          查看更多>>
+        </view> -->
+      </view>
+      <!-- wx:for="{{ tjList }}"  wx:key="*this" -->
+      <view wx:for="{{ tjList }}" wx:for-item="itemName" wx:key="index" class="nav_list"  data-item="{{itemName}}">
+        <view class="list_ah">
+          <view class="time_content">
+            <image class="time_icon" src="../../static/images/time-icon.png"></image>
+            <view class="ah_text">
+              {{ utils.slice(itemName.oaMediation.mediationTime)}}-{{utils.sliceLast(itemName.oaMediation.mediationEndTime)}}
+            </view>
+          </view>
+          <view wx:if="{{itemName.oaMediation.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+            调解成功
+          </view>
+          <view wx:elif="{{itemName.oaMediation.letterProcessOption == '2'}}" class="aj_type" style="color: #EA3323;">
+            调解失败
+          </view>
+          <view wx:else class="aj_type" style="color: #848484;">
+            未调解
+          </view>
+        </view>
+        <view class="aj_dsr" bind:tap="handelLinkTj" data-item="{{itemName}}" >
+          <view class="aj_dsr_centent">
+            <view class="addres">案号：{{itemName.ah}}</view>
+            <view class="ah_type ah_xx" wx:if="{{itemName.oaMediation.mediationWay == '1'}}">线下</view>
+            <view class="ah_type ah_sp" wx:else>视频</view>
+          </view>
+          <view class="aj_addres">
+            <view class="dsr_name">
+              参与人：{{itemName.oaMediation.dsrstr}}
+            </view>
+            <view wx:if="{{!itemName.oaMediation.mediationAddress}}" bind:tap="handelLinkTj" data-item="{{itemName}}" class="link_deti">查看详情 > </view>
+          </view>
+          <view wx:if="{{itemName.oaMediation.mediationAddress}}" class="aj_ah">
+            <view class="aj_dz">
+              调解地点：{{itemName.oaMediation.mediationAddress}}
+            </view>
+            <view class="link_deti" bind:tap="handelLinkTj" data-item="{{itemName}}">查看详情 > </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{tjList.length > 0}}" class="link_footer" bind:tap="handLink">
+      查看更多>>
+    </view>
+  </view>
+</scroll-view>

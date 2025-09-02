@@ -1,0 +1,12 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar",
+    "empty":"/components/empty/index",
+    "dialog":"/components/dialog/index",
+    "Toast":"/components/toastComponent/index"
+  },
+  
+  "navigationBarTitleText": "案件详情",
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

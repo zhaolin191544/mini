@@ -1,0 +1,21 @@
+<view class="qmFoot">
+  <view>
+    <view class="qmyu">
+      <view wx:if="{{imgOrCavBol===false}}">
+        <canvas canvas-id="signature" class="modal-canvas" disable-scroll="{{true}}" id="writeCanvas" bindtouchstart="scaleStart" bindtouchmove="scaleMove" bindtouchend="scaleEnd">
+        </canvas>
+      </view>
+      <view class="modal-canvas" wx:else>
+        <image src="{{imgUrl}}" mode="" />
+      </view>
+      <view class="imgFooter">
+        <view bindtap="save">
+          <image src="/static/images/baocun@2x.png" class="dzText" mode="" />
+        </view>
+        <view bindtap="clearCanvas">
+          <image src="/static/images/chongxin@2x.png" class="dzText" mode="" />
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

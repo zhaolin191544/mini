@@ -1,0 +1,37 @@
+<!--pages/dsrProWrite/index.wxml-->
+<custon-bar title="" showImg="false"></custon-bar>
+<view class="pageAll">
+  <view class="tsDx" wx:if="{{qzFlg==11}}">
+    <view class="tsdx"> 投诉对象</view>
+    <view class="ptzh">
+      <image src="/static/images/zs-title.png" mode="" class="imgSty" />
+      <view class="ts_tes">溯源治理平台e助手</view>
+    </view>
+  </view>
+  <view class="pageAlls">
+    <view class="openFail">{{topTest}}</view>
+    <van-divider />
+    <textarea class="textareaSty" id="DIV" placeholder="{{textareaTex}}" placeholder-style="font-size:30rpx;color:#c2c2cc" value="{{resultComment}}" bind:input="handleInput">
+  <view class="word-count">{{currentLength}}/{{maxLength}}</view>
+  </textarea>
+    <van-divider customStyle="margin-top:0rpx" />
+    <view class="jtSty">{{jtSelect}}</view>
+    <van-uploader :accept="image" class="uploadSty" />
+    <view class="lxWayPhone">
+      <view>联系方式</view>
+      <view style="color: #c2c2c2;">邮箱/手机号</view>
+    </view>
+    <van-divider />
+    <view class="footSty">
+      <van-checkbox value="{{checked}}" bind:change="onChange" checked-color="#06c060">
+        <span class="allowTex">{{fllowTest}}</span>
+      </van-checkbox>
+    </view>
+    <view class="tjQuestion" wx:if="{{qzFlg=='11'}}">
+      <view class="{{testAreaDate?'submitSt_usual':'submitSt_qz'}}">提交</view>
+    </view>
+    <view class="tjQuestion" wx:else>
+      <view class="submitSt">提交</view>
+    </view>
+  </view>
+</view>

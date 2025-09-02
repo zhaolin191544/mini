@@ -1,0 +1,244 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<view wx:if="{{roleType==2}}">
+  <custon-bar title="送达详情"></custon-bar>
+</view>
+<view wx:else>
+  <custon-bar title="案件详情"></custon-bar>
+</view>
+<view class="body">
+  <view class="send">
+    <view class="fir">
+      <view wx:if="{{roleType!='2'}}">
+        <view wx:if="{{zhuliPetitionDetailList.rwztStr}}" class="sendLoding" style="background-color: {{bgcMap[zhuliPetitionDetailList.rwzt]}};color: {{colorMap[zhuliPetitionDetailList.rwzt]}};">
+          {{zhuliPetitionDetailList.rwztStr || ''}}
+        </view>
+      </view>
+      <view style="font-size: 24rpx;margin-top: 26rpx;" wx:if="{{roleType!='2'}}">
+        已审理
+        <text style="color: #438FEB;">{{zhuliPetitionDetailList.slDays}}</text>天
+      </view>
+    </view>
+    <view class="twd">
+      案号：{{zhuliPetitionDetailList.ah }}
+    </view>
+    <view class="trs">
+      案由：{{zhuliPetitionDetailList.laayStr || '暂无'}}
+    </view>
+    <view>
+      <view class="fors">
+        <view class="send_st">
+          <view class="songdaPenson"> <span class="send_name">案件状态：</span> {{zhuliPetitionDetailList.ajztStr}}</view>
+        </view>
+      </view>
+      <!-- <view class="phone_number"><span style="color: #595959;">案件类别：</span> {{zhuliPetitionDetailList.ajlbStr}}</view>
+      <view class="phone_number"><span style="color: #595959;">案件标的：</span> {{zhuliPetitionDetailList.ssbd || '0'}}</view> -->
+      <view class="phone_number"><span style="color: #595959;">立案日期：</span>
+        {{tools.cutOut(zhuliPetitionDetailList.larq)}}
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{roleType==2}}">
+    <view class="sd_Test">
+      <view class="line"></view>
+      <view class="sd_reu">送达材料</view>
+    </view>
+
+    <scroll-view scroll-y="true" bind:scrolltolower="onScrollToLower" class="sendLoading" scroll-top="{{toView}}">
+      <view class="allSty" wx:for="{{sedTaskData}}" wx:key="id" data-item="{{item}}" bind:tap="taskDetail">
+        <view class="footTes">{{item.wsmc}}
+          <view wx:if="{{item.sdSdrz&&item.sdSdrz.readFlag}}" style="color:#0FB227;background-color: #DBFFE2;display: inline-block; padding-left: 16rpx;padding-right: 16rpx; font-size: 28rpx; vertical-align: middle;">已阅</view>
+        </view>
+        <view class="sd_pen_tim">
+          <view class="sd_penson_tim"> 送达时间: <span style="color: #323233;">{{item.createDate}}</span></view>
+          <view style="display: inline-flex; align-items : center;">
+            <!-- <view class="sshz_cls" bind:tap="showMsgDetail" data-item="{{item}}">
+              <text style="margin-left: 10rpx;">短信查看</text>
+            </view> -->
+            <!-- bind:tap="taskDetail" -->
+
+             <!-- <view class="sshz_cls">
+              <van-icon name="eye-o" size="30rpx" />
+              <text style="margin-left: 10rpx;"> 送达回证</text>
+            </view> -->
+            <view class="seeDetail" data-item="{{item}}">
+              <span>查看详情</span>
+              <image src="/static/images/jaintou-b@2x.png" mode="" style="width: 20rpx;height: 20rpx;" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+  </view>
+  <view class="selectInfo" wx:else>
+    <van-tabs class="index-tabs" nav-class="navClss" active="{{ active }}" bind:change="handleTabChange">
+      <view class="footer">
+        <van-tab title="案件动态">
+          <view class="stepSty">
+            <empty message='暂无动态' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+          </view>
+        </van-tab>
+        <van-tab title="{{roleChange==0?'文书/笔录':'材料/笔录'}}">
+          <scroll-view style="height:calc(100vh - 200rpx); overflow-y: scroll;padding-bottom: 20rpx;" class="container" scroll-y="true" bind:scrolltolower="onScrollToLower" class="uploadTab">
+            <van-collapse is-link="false" value="{{ activeNames }}" bind:change="onChangeColl">
+              <van-collapse-item custom-class="detailList" title="" name="3" bindtap="toggleDetaiTwo" style="height: 30rpx;">
+                <title slot="title" class="spZuZhi">{{isExpandedDetailTwo ?  '电子卷宗及证据材料列表':'电子卷宗及证据材料列表'}}
+                  <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailTwo ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                </title>
+                <title slot="icon">
+                  <view class="line"> </view>
+                </title>
+                <view class="listLacl" wx:for="{{dossierData}}" wx:key="index">
+                  <view class="twoTab">
+                    <view class="wsInfo">
+                      <view class="wsTim">
+                        {{item.createDate}}
+                      </view>
+                      <view class="wsTimFile" data-item="{{item}}" bind:tap="zhuliWsPreview">
+                        {{item.wjmc}}
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </van-collapse-item>
+              <van-collapse-item custom-class="detailList" title="" name="2" bindtap="toggDsrMessage" style="height: 30rpx;">
+                <title slot="title" class="spZuZhi">{{isExpandedDetailDsr ?  '生成文书列表':'生成文书列表'}}
+                  <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailDsr ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                </title>
+                <title slot="icon">
+                  <view class="line"> </view>
+                </title>
+                <view class="listLacl" wx:for="{{createDocumentData}}" wx:key="index">
+                  <view class="twoTab">
+                    <view class="wsInfo">
+                      <view class="wsTim">
+                        {{item.createDate}}
+                      </view>
+                      <view class="wsTimFile" data-item="{{item}}" bind:tap="zhuliWsPreview">
+                        {{item.wjmc}}
+                      </view>
+                    </view>
+                  </view>
+                </view>
+                <view>
+                </view>
+                <!--原告  -->
+
+              </van-collapse-item>
+              <van-collapse-item custom-class="detailList" title="" name="8" bindtap="toggleDetaiQs" style="height: 30rpx;">
+                <title slot="icon">
+                  <view class="line"> </view>
+                </title>
+                <title slot="title" style="font-size: 32rpx;color: #333333;font-weight: bold;">{{isExpandedDetailQs ?  '上传文书列表':'上传文书列表'}}
+                  <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailQs ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                </title>
+                <view class="listLacl" wx:for="{{upDocumentData}}" wx:key="index">
+                  <view class="twoTab">
+                    <view class="wsInfo">
+                      <view class="wsTim">
+                        {{item.createDate}}
+                      </view>
+                      <view class="wsTimFile" data-item="{{item}}" bind:tap="zhuliWsPreview">
+                        {{item.wjmc}}
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </van-collapse-item>
+            </van-collapse>
+            <!-- 文书 -->
+          </scroll-view>
+        </van-tab>
+        <van-tab title="案件详情">
+          <scroll-view scroll-y="true" class="ms">
+            <van-collapse is-link="false" value="{{ activeNames }}" bind:change="onChangeColl">
+              <van-collapse-item custom-class="detailList" title="" name="2" bindtap="toggleDetaiTwo" style="height: 30rpx;">
+                <title slot="title" class="spZuZhi">{{isExpandedDetailTwo ?  '审判组织信息':'审判组织信息'}}
+                  <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailTwo ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                </title>
+                <title slot="icon">
+                  <view class="line"> </view>
+                </title>
+                <view wx:for="{{trialInfomationData}}" wx:key="cyid">
+                  <view class="ssRequire">{{item.jsmc}}
+                    <text class="ssText">{{item.cyxm || ''}}</text>
+                  </view>
+                </view>
+
+              </van-collapse-item>
+              <van-collapse-item custom-class="detailList" title="" name="3" bindtap="toggDsrMessage" style="height: 30rpx;">
+                <title slot="title" class="spZuZhi">{{isExpandedDetailDsr ?  '当事人信息':'当事人信息'}}
+                  <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailDsr ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                </title>
+                <title slot="icon">
+                  <view class="line"> </view>
+                </title>
+                <view>
+                </view>
+                <!--原告  -->
+                <view wx:for="{{partyInfomationData}}" wx:key="dsrid">
+                  <text style="font-size:28rpx;color: black;font-weight: bold;">{{item.ssdwStr }}</text>
+                  <view class="name">
+                    <view> 当事人类型</view>
+                    <view class="textAjxq">
+                      {{ item.dsrlxStr || ''}}
+                    </view>
+                  </view>
+                  <view class="name">
+                    <view>姓名</view>
+                    <view class="textAjxq">{{item.dsrmc}}</view>
+                  </view>
+                  <view class="name">
+                    <view>联系方式</view>
+                    <view class="textAjxq" style="margin-right: 2rpx;">{{item.lxdh}}</view>
+                  </view>
+                  <view class="name">
+                    <view>证件类型</view>
+                    <view class="textAjxq">{{item.zjzlStr}}</view>
+                  </view>
+                  <view class="name">
+                    <view>证件号码</view>
+                    <view class="textAjxq">{{item.zjhm}}</view>
+                  </view>
+                  <view class="name">
+                    <view>性别</view>
+                    <view class="textAjxq">{{item.xbStr}}</view>
+                  </view>
+                  <view class="names">
+                    <view>民族</view>
+                    <view class="textAjxq">{{item.mzStr}}</view>
+                  </view>
+                  <!--  -->
+                  <van-divider />
+                </view>
+              </van-collapse-item>
+            </van-collapse>
+          </scroll-view>
+        </van-tab>
+        <van-tab title="互动留言">
+          <van-tabs tab-active-class="liuyanListHd" nav-class='hdlySty' v-model="active" style="border-radius: 30px;">
+            <van-tab title="留言区" title-style="font-size:32rpx ">
+              <view style="height: 750rpx; ">
+                <empty message='暂无留言' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+            </van-tab>
+            <van-tab title="调解室">
+              <view style="height: 750rpx; ">
+                <empty message='暂无调解' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+
+            </van-tab>
+            <van-tab title="专享对话">
+              <view style="height: 750rpx; ">
+                <empty message='暂无对话' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+              <view>
+              </view>
+            </van-tab>
+          </van-tabs>
+        </van-tab>
+      </view>
+    </van-tabs>
+  </view>
+</view>

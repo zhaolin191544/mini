@@ -1,0 +1,7 @@
+<!--pages/pdfWebview/index.wxml-->
+<view>
+  <custon-bar title="短信查看"></custon-bar>
+  <view style="margin: 176rpx auto 0rpx auto;">
+    <web-view src="{{ url }}"/>
+  </view>
+</view>

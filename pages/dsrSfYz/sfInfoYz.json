@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar",
+    "empty":"/components/empty/index",
+    "dialog":"/components/dialog/index",
+    "Toast":"/components/toastComponent/index"
+  },
+  
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

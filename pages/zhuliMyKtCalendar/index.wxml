@@ -1,0 +1,179 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<custon-bar title="开庭日历" arr="1"></custon-bar>
+
+<scroll-view scroll-y style="position: absolute; top:178rpx; bottom: 0;left: 0;right: 0;">
+  <view class="calendar-div">
+    <view class="calendar-div-button">
+      <view class="prov" bindtap="arrowLeft">
+        <image class="prov_img" src="../../static/images/zhuojiantuo-icon.png" mode="" />
+      </view>
+      <view class="next" bindtap="arrowRight">
+        <image class="prov_img" src="../../static/images/youjiantuo-icon.png" mode="" />
+      </view>
+    </view>
+    <van-calendar title="{{title}}" poppable="{{ false }}" show-confirm="{{ false }}" show-mark="{{false}}" class="calendar-div-calendar" row-height="50" min-date="{{minDate}}" max-date="{{maxDate}}" default-date="{{defaultDate}}" show-subtitle="{{false}}" bind:select="select" formatter="{{ formatter }}" />
+    <!-- 调解件数 -->
+    <view class="tj_title">
+      <view class="tj_title_left">
+        <view class="line"></view>
+        <view class="title_name">
+          今日开庭
+        </view>
+        <view class="title_total">
+          共 <view class="total_number">{{ total || '0'}}</view> 件
+        </view>
+      </view>
+      <view class="title_right" bind:tap="openCalePop" style="background-color: #f3f3f3;color: #323233;">
+        + 新增开庭
+      </view>
+    </view>
+    <!-- 案件列表 -->
+    <view class="tj_nav">
+      <view class="nav_title">
+        <view class="link_more" bind:tap="handLink">
+          查看更多>>
+        </view>
+      </view>
+      <view class="ahCard" wx:for="{{ktList}}" wx:key="id" data-item="{{item}}" bind:tap="ktJumpFun">
+        <view class="cardSty">
+          <view class="sendInfo">送达详情</view>
+          <view class="petitionCode">{{item.ah}}</view>
+        </view>
+        <view class="line"> </view>
+
+        <!-- <view class="fileNameSs">
+          <view>被告：{{item.ssPenson}}</view>
+          <view>邮寄送达</view>
+          <view>已签收</view>
+        </view> -->
+        <view class="fileName">
+          <view>{{item.ajjbxx.laayStr}}</view>
+          <view>{{utils.sliceLast(item.yjkssj)}}</view>
+          <view>{{item.ktdd}}</view>
+        </view>
+      </view>
+      <view wx:if="{{ktList.length > 0}}" class="link_footer" bind:tap="handLink">
+        查看更多>>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+<!-- 开庭弹窗 -->
+<!-- <van-popup show="{{ calePop }}" custom-style="border-radius: 10rpx" bind:close="onClosesCalePop">
+    <view class="cale_pop">
+     <view class="cale_pop_title">
+        <view class="cale_pop_text">新增开庭</view>
+        <view>
+          <image src="/static/images/close-icon.png" style="width: 48rpx;height: 48rpx;" bind:tap="onClosesCalePop" />
+        </view>
+      </view>
+      <view class="cale_main">
+        <view class="main_ah">
+          <view style="margin-right:9rpx">案号</view>
+          <view class="main_ah_select" data-item="holdCourtAhYearShow" bind:tap="onOpenPop">
+              <view class="picker-value">{{holdCourtAhYear || '2024'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+           </view>
+           <view class="main_ah_select" data-item="holdCourtAhBhShow" bind:tap="onOpenPop">
+              <view class="picker-value">{{holdCourtAhBh || '粤03'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+           </view>
+           <view class="main_ah_select" data-item="holdCourtAhLbShow" bind:tap="onOpenPop">
+              <view class="picker-value">{{holdCourtAhLb || '民特'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+           </view>
+           <view class="main_ah_select main_ah_input">
+              <view class="picker-value"><input value="{{holdCourtAh}}" class="tj_inputDsr" data-item="holdCourtAh" placeholder="请输入" placeholder-class="placeholderClass" bindinput="searchInfo" /></view>
+              <view class="">
+                号
+              </view>
+           </view>
+        </view>
+        <view class="main_ah main_ay main_ay_one">
+          <view class="main_left_title">
+             案由
+          </view>
+          <view class="main_ah_select main_ay_select" data-item="holdCourtAyShow" bind:tap="onOpenPop">
+            <view class="picker-value">{{holdCourtAy || '请选择'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+          </view>
+        </view>
+        <view class="main_ah main_ay">
+          <view class="main_left_title">
+             开庭时间
+          </view>
+          <view class="main_ah_select main_date_select" data-item="holdCourtShow" bind:tap="onOpenPop">
+            <view class="picker-value">{{holdCourtDate || '请选择日期'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+          </view>
+          <view class="main_ah_select main_date_select" style="margin: 0;" data-item="holdCourtTimeShow" bind:tap="onOpenPop">
+            <view class="picker-value">{{holdCourtTime || '请选择时间'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+          </view>
+        </view>
+        <view class="main_ah main_ay">
+          <view class="main_left_title">
+             结束时间
+          </view>
+          <view class="main_ah_select main_ay_select" data-item="holdCourtEndTimeShow" bind:tap="onOpenPop">
+            <view class="picker-value">{{holdCourtEndTime || '请选择'}}</view>
+              <view class="">
+                <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:32rpx;" />
+              </view>
+          </view>
+        </view>
+        <view class="main_ah main_ay main_ay_one">
+          <view class="main_left_title">
+             开庭地点
+          </view>
+          <view class="main_ah_select main_ay_select">
+            <input value="{{holdCourtAddress}}" style="flex: 1;" data-item="holdCourtAddress" placeholder="请输入" placeholder-class="placeholderClass" bindinput="searchInfo" />
+          </view>
+        </view>
+      </view>
+      <view class="cale_save" bind:tap="onSaveHoldCourt">
+        保存
+      </view>
+    </view>
+  </van-popup> -->
+
+<!-- 案号年 -->
+<van-popup position="bottom" show="{{holdCourtAhYearShow}}">
+  <van-picker show-toolbar="true" data-item='{"isBoolean":"holdCourtAhYearShow", "value":"holdCourtAhYear"}' columns="{{holdCourtAhYearList}}" bind:confirm="onConfirm" bind:cancel="onCancel" />
+</van-popup>
+<!-- 案号 -->
+<van-popup position="bottom" show="{{holdCourtAhBhShow}}">
+  <van-picker show-toolbar="true" data-item='{"isBoolean":"holdCourtAhBhShow", "value":"holdCourtAhBh"}' columns="{{holdCourtAhBhList}}" bind:confirm="onConfirm" bind:cancel="onCancel" />
+</van-popup>
+<!-- 案号 -->
+<van-popup position="bottom" show="{{holdCourtAhLbShow}}">
+  <van-picker show-toolbar="true" data-item='{"isBoolean":"holdCourtAhLbShow", "value":"holdCourtAhLb"}' columns="{{holdCourtAhLbList}}" bind:confirm="onConfirm" bind:cancel="onCancel" />
+</van-popup>
+<!-- 案由 -->
+<van-popup position="bottom" show="{{holdCourtAyShow}}">
+  <van-picker show-toolbar="true" data-item='{"isBoolean":"holdCourtAyShow", "value":"holdCourtAy"}' columns="{{holdCourtAyList}}" bind:confirm="onConfirm" bind:cancel="onCancel" />
+</van-popup>
+<!--开庭日期 -->
+<van-popup position="bottom" show="{{holdCourtShow}}">
+  <van-datetime-picker value="{{ holdCourtDate }}" type="date" data-item='{"isBoolean":"holdCourtShow", "value":"holdCourtDate"}' bind:cancel="onCancel" bind:confirm="onConfirm" />
+</van-popup>
+<!-- 开庭时间 -->
+<van-popup position="bottom" show="{{holdCourtTimeShow}}">
+  <van-datetime-picker type="time" data-item='{"isBoolean":"holdCourtTimeShow", "value":"holdCourtTime"}' bind:cancel="onCancel" value='{{holdCourtTime }}' bind:confirm="onConfirm" />
+</van-popup>
+<!-- 开庭结束时间 -->
+<van-popup position="bottom" show="{{holdCourtEndTimeShow}}">
+  <van-datetime-picker type="time" data-item='{"isBoolean":"holdCourtEndTimeShow", "value":"holdCourtEndTime"}' value='{{holdCourtEndTime }}' bind:cancel="onCancel" bind:confirm="onConfirm" />
+</van-popup>

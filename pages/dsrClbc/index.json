@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar",
+    "empty":"/components/empty/index"
+  },
+  "navigationBarTitleText": "立案信息",
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

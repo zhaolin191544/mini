@@ -1,0 +1,160 @@
+<custon-bar title="任务详情"></custon-bar>
+<view class="body">
+  <view class="send">
+    <view class="fir">
+      <view>
+        <view class="sendLoding" style="background-color: {{bgcMap[sendTeskDetailData.rwzt]}};color: {{colorMap[sendTeskDetailData.rwzt]}};">
+          {{sendTeskDetailData.rwztStr || ''}}
+        </view>
+      </view>
+      <view style="font-size: 24rpx;margin-top: 26rpx;">
+        已审理
+        <text style="color: #438FEB;">5</text>天
+      </view>
+    </view>
+    <view class="twd">
+      {{sendTeskDetailData.wsmc || ''}}
+    </view>
+    <view class="trs">
+      案由：{{sendTeskDetailData.ajjbxx.laayStr || ''}}
+    </view>
+    <view>
+      <view class="fors">
+        <view class="send_st">
+          <view class="songdaPenson">
+            <span class="send_name">受送达人：</span> {{sendTeskDetailData.dsrmc || ''}}
+          </view>
+          <view class="songdaPenson"> <span class="send_name">诉讼地位:</span> {{sendTeskDetailData.sdDsr.ssdwStr || ''}}</view>
+        </view>
+      </view>
+      <view class="phone_number"><span style="color: #595959;">联系电话：</span> {{sendTeskDetailData.sdDsr.lxdh || ''}}</view>
+      <!-- 送达地址字段待定 -->
+      <view class="phone_number"><span style="color: #595959;">送达地址：</span> {{sendTeskDetailData.sddz || '暂无'}}</view>
+      <view class="phone_number"><span style="color: #595959;">创建时间：</span> {{sendTeskDetailData.createDate || ''}}</view>
+      <!-- <view class="phone_number"><span style="color: #595959;">案件所属法院：</span> {{sendTeskDetailData.ajjbxx.cbfymc || '暂无'}} </view> -->
+    </view>
+    <!-- 原始 -->
+    <view class="button_group" style="display:flex;justify-content: space-between;">
+      <button style="background-color: #f3f3f3;color: #323233;" bind:tap="clickBtn">再次创建</button>
+      <button style="background-color: #f3f3f3;color: #323233;" bind:tap="clickBtn">继续发送</button>
+      <button style="background-color: #f3f3f3;color: #323233;" bind:tap="clickBtn">撤回</button>
+    </view>
+    <!-- 退回理由 -->
+    <!-- <view class="resetReson">退回理由:</view>
+    <input class="resetInput" value="程序错误"></input> -->
+    <!-- 两个按钮 -->
+    <!-- <view class="button_groupS" style="display:flex;justify-content: space-between;">
+      <button>退回</button>
+      <button style="background-color: #f3f3f3;color: #323233;">撤回</button>
+    </view> -->
+  </view>
+  <!--步骤流程图  -->
+  <van-tabs tab-active-class="liuyanListHd" nav-class='hdlySty' custom-class="customSty" bind:change="taskDetailTab">
+    <van-tab title="送达报告" title-style="font-size:28rpx ">
+      <view class="selectInfo">
+        <scroll-view scroll-y class="tjDtList" bindscrolltolower='onScrollView'>
+          <view class="a" bind:tap="clickSelect">
+            <view class="{{ tabIndx ==='1' ? 'activeSd':'wenzi'}}" data-index="1">
+              全部
+            </view>
+            <view class="line">
+            </view>
+            <view data-index="2" class="{{ tabIndx ==='2' ? 'activeSd':'wenzi'}}">
+              {{ index ? selectData[index] : '送达方式'}}
+              <image class='select_img {{show&&"select_img_rotate"}}' src='/static/images/jiantou@2x.png'></image>
+            </view>
+          </view>
+        </scroll-view>
+        <view class='option_box' style='height:{{show?(selectData.length>5?300:selectData.length*60):0}}rpx;' wx:if="{{show}}">
+          <text class='option' style='{{index==selectData.length-1&&"border:0;"}}' wx:for='{{selectData}}' wx:key='index' data-index='{{index}}' catchtap='optionTap'>{{item}}</text>
+        </view>
+        <view class="infoCard" wx:for="{{dsRzList}}" wx:key="id" data-item="{{item}}" data-sdPenson="{{sendTeskDetailData.dsrmc}}" bind:tap="sedDetailFun">
+          <view class="cardIn">
+            <view class="cardInfo">
+              <view class="timeSd">
+                <image src="/static/images/time-icon@2x.png" mode="" class="image" />
+                {{item.czsj}}
+              </view>
+              <view>
+                <view class="seeDel"> 查看送达详情
+                  <image src="/static/images/jaintou-b@2x.png" mode="" style="width: 20rpx ;height: 20rpx;vertical-align: baseline;" />
+                </view>
+              </view>
+            </view>
+            <view class="lineSty"></view>
+          </view>
+          <view class="sdWayS">
+            {{item.czlxStr}}
+            <view style="display: inline-block;" wx:if="{{item.czlxxh || item.czlxxh==0}}">
+              ({{item.czlxxhStr}})
+            </view>
+          </view>
+          <view wx:if="{{item.czlx!==6 }}">
+            <view class="sd_penson">
+              <view class="textS">
+                受送达人：
+              </view>
+              <view class="sdXx">
+                {{item.sdDzsdxx.mc || item.sdSddz.lxr ||sendTeskDetailData.dsrmc}}
+              </view>
+            </view>
+            <view class="sd_penson" wx:if="{{item.sdDzsdxx.xgxx || item.sdSddz.zjhm}}">
+              <view class="textS">
+                证件号码：
+              </view>
+              <view class="sdXx">
+                {{item.sdDzsdxx.xgxx || item.sdSddz.zjhm}}
+              </view>
+            </view>
+            <view class="sd_penson" wx:if="{{item.czlx==3 && item.czlxxh==2 }}">
+              <view class="textS">
+                手机号码：
+              </view>
+              <view class="sdXx">
+                {{item.sdDzsdxx.sjhm || '暂无'}}
+              </view>
+            </view>
+            <view class="sd_penson" wx:if="{{item.czlx==3 && item.czlxxh==3 }}">
+              <view class="textS">
+                邮箱：
+              </view>
+              <view class="sdXx">
+                {{item.sdDzsdxx.yx || '暂无'}}
+              </view>
+            </view>
+            <view class="sd_penson" wx:if="{{item.czlx==5}}">
+              <view class="textS">
+                送达地址：
+              </view>
+              <view class="sdXx">
+                {{item.sdSddz.addressWithoutJdsq}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+    <van-tab title="文书信息">
+      <scroll-view class="scrooll" style="height:800rpx;width: auto; overflow-y: scroll;padding:64rpx 30rpx 240rpx 30rpx; background: #FFFFFF;border-radius: 10rpx;" class="container" scroll-y="true" bind:scrolltolower="onScrollToLower" wx:if="{{documentTrans.length>0}}">
+        <view class="listLacl" wx:for="{{documentTrans}}" wx:key="id">
+          <view class="twoTab">
+            <view class="wsInfo">
+              <view class="wsTimFileDate">
+                {{item.createDate}}
+              </view>
+              <view class="wsTimFile" data-item="{{item}}" bind:tap="zhuliWsPreview">
+                <!-- <image src="/static/images/Clip path group@2x.png" mode="" class="ws_img" /> -->
+                {{item.wjmc}}
+              </view>
+            </view>
+          </view>
+          <van-divider />
+        </view>
+      </scroll-view>
+      <view wx:else>
+        <empty message='暂无文书' xaingqingInfo="{{xaingqingInfo}}" imagUrl="/static/images/zanwujilu-ditu-@2x.png" bind:confirmQm="confirmQmDt" />
+      </view>
+      <button class="save_btn_document" wx:if="{{documentTrans.length>0}}">下载</button>
+    </van-tab>
+  </van-tabs>
+</view>

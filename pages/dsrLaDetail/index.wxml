@@ -1,0 +1,465 @@
+<!--pages/dsrLaDetail/index.wxml-->
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="立案申请信息" laSqinfo="1"></custon-bar>
+
+<view style="margin-top: 178rpx;">
+  <!-- 原告列表 -->
+  <view style="background-color: #fbfafd;">
+    <view class="ygXxList">
+      <view class="ygxx">
+        <view style="font-size: 32rpx;margin-top: 20rpx;font-weight:800 ;">
+          <view class="line"> </view> 当事人信息:
+        </view>
+      </view>
+      <view class="cyrAdd" wx:if="{{ajDetailDateAll.dsrList.length>0}}">
+        <view class="dsrXxList" wx:for="{{ajDetailDateAll.dsrList}}" wx:key="index">
+          <view class="dsr_xxHead">
+            <view class="ssdwName">{{item.ssdw}}:<span>{{item.dsrmc}}</span> </view>
+            <view class="sfzh">{{ tools.desenCard(item.zjhm)}}</view>
+          </view>
+          <view class="dsrAddress">{{item.zzd}}</view>
+          <!-- 添加代理人 -->
+          <view class="cardList">
+            <view class="addDlr" data-id="{{item.id}}" data-xx="5" bind:tap="addDlrBtn" wx:if="{{!item.dlrList ||item.dlrList.length<2}}">添加代理人</view>
+            <view style="display: flex;justify-content: flex-end;flex: 1;">
+              <view class="edit" data-item="{{item}}" data-xx="6" bind:tap="editYgBtn">
+                <image src="/static/images/edit-icon@2x.png" mode="" class="imgStyle" />
+                编辑
+              </view>
+              <view class="ygDel" data-id="{{item.id}}" bind:tap="ygDelete">
+                <image src="/static/images/delete-icon@2x.png" mode="" class="imgStyle" />
+                删除
+              </view>
+            </view>
+          </view>
+          <!-- <van-divider /> -->
+          <!-- 代理人列表 -->
+          <view class="dlrBod" wx:for="{{item.dlrList}}" wx:for-item="dlrListData" wx:key="index">
+            <view class="dsr_xxHead">
+              <view class="ssdwName">代理人：<span>{{dlrListData.dlrmc}}</span> </view>
+              <view class="sfzh">{{ tools.desenCard(dlrListData.zjhm)}}</view>
+            </view>
+            <view class="dsrAddress">{{dlrListData.zzd}}</view>
+            <view class="delEdit">
+              <view class="edit" data-item="{{dlrListData}}" data-xx="3" bind:tap="editDlrBtn">
+                <image src="/static/images/edit-icon@2x.png" mode="" class="imgStyle" />
+                编辑
+              </view>
+              <view class="ygDel" data-id="{{dlrListData.id}}" bind:tap="DlrDelete">
+                <image src="/static/images/delete-icon@2x.png" mode="" class="imgStyle" />
+                删除
+              </view>
+            </view>
+          </view>
+          <van-divider />
+        </view>
+      </view>
+      <view class="zuXx" wx:else>- 暂无信息 -</view>
+      <view class="laDetailAyChangeAdd" data-xx="1" bind:tap="addLrXxBtn">
+        <view class="labtnStyAdd">
+          <image src="/static/images/blue-tianjia-icon@2x.png" style="width: 30rpx;height: 30rpx;vertical-align:text-bottom;margin-right: 16rpx;" mode="" />
+          添加参与人
+        </view>
+      </view>
+      <!-- 当事人信息列表 -->
+      <view>
+        <view class="ygInfo_list">
+          <van-divider customStyle="margin-top: 15rpx;" />
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 诉讼材料列表 -->
+  <view style="background-color: #fbfafd;">
+    <view class="ygXxList">
+      <view class="ygxx">
+        <view style="font-size: 32rpx;margin-top: 20rpx;font-weight:800 ;">
+          <view class="line"> </view> 诉讼材料信息:
+        </view>
+      </view>
+      <view class="cyrAdd" wx:if="{{ssfileNew.length>0 && lianFile!=='0'}}">
+        <view class="dsrXxList">
+          <view class="fileSy">
+            <view wx:for="{{ssfileNew}}" wx:key="index" class="image-group">
+              <view class="image-wrapper">
+                <image src="{{item.imageUrl}}" class="document-image"></image>
+                <image src="/static/images/off-icon@2x.png" class="close-icon" bind:tap="qsDele" data-index="{{item.id}}"></image>
+              </view>
+              <text class="text">{{item.name}}</text>
+            </view>
+          </view>
+          <van-divider />
+        </view>
+      </view>
+      <view class="zuXx" data-xx="1" wx:else data-item="{{ajDetailDateAll}}">- 暂无信息 -</view>
+      <view class="laDetailAyChangeAdd">
+        <view class="labtnStyAdd" catch:tap="uploadFileFun">
+          <image src="/static/images/blue-tianjia-icon@2x.png" style="width: 30rpx;height: 30rpx;vertical-align:text-bottom;margin-right: 16rpx;" mode="" />
+          上传材料
+        </view>
+      </view>
+      <!-- 当事人信息列表 -->
+      <view>
+      </view>
+    </view>
+  </view>
+
+</view>
+<view class="foot">
+  <view class="petitionNum">
+    <!-- <text style="color: red;">*</text> -->
+    <view class="ajBh"> 案件类型</view>
+    <view>
+      <view class='select_box'>
+        <view class='selectAjlx' catchtap='selectTapAjlx'>
+          <input disabled="true" type="text" placeholder="请选择" placeholder="{{ajlbMap[changeAjlb] ?ajlbMap[changeAjlb]:'请选择案件类型' }}" value="{{ajlxData}}" class='select_text' />
+          <!-- <image class='select_img {{showAjlx&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image> -->
+        </view>
+        <!-- <view class='option_box' style='height:{{showAjlx?(selectData.length>5?300:selectData.length*45):0}}rpx;'>
+          <text class='optionAjlx' style='{{index==selectData.length-1&&"border:0;"}}' wx:for='{{selectDataAjlx}}' wx:key='this' data-index='{{item}}' catchtap='optionTapAjlx'>{{item}}</text>
+        </view> -->
+      </view>
+    </view>
+  </view>
+  <view class="ssQiu">
+    <view class="ssText">案由</view>
+    <view>
+      <input type="text" value="{{inputValue}}" placeholder="{{changeSsqu?changeSsqu:'请输入案由'}}" clear="true" bindinput="onInputChange" class="inputSty" />
+      <view class="dropdown-menu" wx:if="{{showDropdown}}">
+        <block wx:for="{{filteredOptions}}" wx:key="index">
+          <view class="dropdown-item" hover-class="item_hover" data-value="{{item}}" bindtap="onOptionTap">{{item}}</view>
+        </block>
+        <view wx:if="{{filteredOptions.length === 0}}" class="no-results">没有找到匹配项</view>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="foot_sub">
+    <button class="restSubmit" bind:tap="detailAyChange">提交</button>
+    <!-- <button class="restSubmitGray">提交</button> -->
+  </view>
+<!-- 添加参与人弹窗 -->
+<van-dialog width="100%" transition="fade" overlay showConfirmButton="false" custom-class="customLr" bind:confirm="dialogConfirm" use-slot show="{{ lrXxShow }}" bind:close="onClose">
+  <view class="head-sty">
+    <view class="ygDialogXx" wx:if="{{xxNum==5}}">- 添加代理人信息 -</view>
+    <view class="ygDialogXx" wx:if="{{xxNum==1}}">- 添加参与人信息 -</view>
+    <view class="ygDialogXx" wx:if="{{xxNum==3}}">- 编辑代理人信息 -</view>
+    <view class="ygDialogXx" wx:if="{{xxNum==6}}">- 编辑参与人信息 -</view>
+    <image src="/static/images/close-icon@2x.png" mode="" style="width: 32rpx;height: 32rpx;" bind:tap="closeSy" />
+  </view>
+  <scroll-view scroll-y="true" style="height:calc(100vh - 200rpx); overflow-y: scroll;">
+    <view scroll-y="true" style=" overflow-y: scroll;height: auto;">
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          姓名
+        </view>
+        <view class='select_box'>
+          <view class='select'>
+            <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{nameEdit}}" class='select_text' bind:blur="nameChange" />
+          </view>
+        </view>
+      </view>
+
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          <text>当事人信息</text>
+        </view>
+        <view class='select_box'>
+          <view class='select' data-index="0" catchtap='selectTap'>
+            <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{dsrInfo}}" disabled="true" class='select_text' />
+            <image class='select_img {{showSsdw&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{showSsdw?(selectSsdW.length>5?300:selectSsdW.length * 60):0}}rpx;'>
+            <text class='option' style='{{index==selectSsdW.length-1&&"border:0;"}}' wx:for='{{selectSsdW}}' wx:key='this' data-ssdw='{{item}}' catchtap='optionTap'>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          <text>当事人类型</text>
+        </view>
+        <view class='select_box'>
+          <view class='select' data-index="1" catchtap='selectTap'>
+            <input type="text" placeholder="请选择" value="{{dsrInfoDsrlx}}" placeholder-class="placeClass" disabled="true" class='select_text' />
+            <image class='select_img {{show&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{show?(selectData.length>5?300:selectData.length*50):0}}rpx;'>
+            <text class='option' style='{{index==selectData.length-1&&"border:0;"}}' wx:for='{{selectData}}' wx:key='this' data-dsrlx='{{item}}' catchtap='optionTapDsrLx'>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>证件类型</text>
+        </view>
+        <view class='select_box'>
+          <view class='select' data-index="2" catchtap='selectTap'>
+            <input type="text" placeholder="请选择" value="{{dsrInfozjlx}}" placeholder-class="placeClass" disabled="true" class='select_text' />
+            <image class='select_img {{showZj&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{showZj?(ZjSelectData.length>5?300:ZjSelectData.length*60):0}}rpx;'>
+            <text class='option' style='{{zjIndex==ZjSelectData.length-1&&"border:0;"}}' wx:for='{{ZjSelectData}}' wx:key='this' data-zjlx='{{item}}' catchtap='optionTapZjlx'>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          <text>证件号码</text>
+        </view>
+        <view>
+          <view class='select_box'>
+            <view class='select'>
+              <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{zjhmEdit}}" class='select_text' bind:blur="zjNumChange" maxlength="{{validateLenght}}" />
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 点击新增表单 -->
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>联系方式</text>
+        </view>
+        <view class='select_box'>
+          <view class='select'>
+            <input type="number" value="{{concateEdit}}" placeholder="多个联系方式，请用逗号隔开" placeholder-class="placeClass" class='select_text' data-index="{{index}}" data-field="name" bindinput="connectionChange" />
+          </view>
+        </view>
+      </view>
+      <!--  -->
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>户籍地址</text>
+        </view>
+        <view class='select_box_dz'>
+          <view class='select'>
+            <input  type="textarea" placeholder="请输入" placeholder-class="placeClass dzPlaceholder" value="{{dzEdit}}" bind:blur="addressChange" />
+          </view>
+        </view>
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>送达地址</text>
+        </view>
+        <view class='select_box_dz'>
+          <view class='select'>
+            <input disabled type="textarea" placeholder="请选择" placeholder-class="placeClass dzPlaceholder" value="{{ssdz}}" />
+          </view>
+          <!-- <navigator url="/pages/dsrDzqr/index?origin=createCase" ><van-button type="default"  >选择</van-button></navigator> -->
+          <van-button  plain type="info" bind:tap="toDzqr" >{{!ssdz?'请选择地址':'选择'}}</van-button>
+         
+        </view>
+      </view>
+      <view wx:if="{{dsrInfoDsrlx==='法人'}}">
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>法定代表人</text>
+          </view>
+          <view class='select_box'>
+            <view class='select'>
+              <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{fddbr}}" class='select_text' bind:input="fddbrChange" />
+            </view>
+          </view>
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>证件类型</text>
+          </view>
+          <view class='select_box'>
+            <view class='select' data-index="4" catchtap='selectTap'>
+              <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{dsrInfozjlxFr}}" disabled="true" class='select_text' />
+              <image class='select_img {{showZjFr&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+            </view>
+            <view class='option_box' style='height:{{showZjFr?(ZjSelectData.length>5?300:ZjSelectData.length*60):0}}rpx;'>
+              <text class='option' style='{{zjIndex==ZjSelectData.length-1&&"border:0;"}}' wx:for='{{ZjSelectData}}' wx:key='this' data-zjlxFr='{{item}}' catchtap='frOptionTap'>{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>证件号码</text>
+          </view>
+          <view class='select_box'>
+            <view class='select'>
+              <input placeholder="请填写" placeholder-class="placeClass" value="{{frzhhmDate}}" class='select_text' bind:blur="frZjhmChange" />
+            </view>
+          </view>
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>联系方式</text>
+          </view>
+          <van-field placeholder='请选择' value="{{frLxwayDate}}" custom-class="inpuSutStyLx" bind:blur="frPhoneChange" />
+        </view>
+      </view>
+      <view wx:else>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>性别</text>
+          </view>
+          <view class='select_box'>
+            <view class='select' data-index="3">
+              <input type="text" placeholder="请选择" bind:tap="sexChange" placeholder-class="placeClass" value="{{dsrInfoSex}}" disabled="true" class='select_text' />
+            </view>
+            <view class='option_box' style='height:{{showSex?(selectSsdW.length>5?300:selectSsdW.length*45):0}}rpx;'>
+              <text class='option' style='{{index==selectSsdW.length-1&&"border:0;"}}' wx:for='{{selectSex}}' wx:key='this' data-sex='{{item}}' catchtap='optionTapSex'>{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>民族</text>
+          </view>
+          <view class='select_box'>
+            <view class='select'>
+              <!-- <van-picker columns="{{columns}}" bind:change="onChangeSelect"></van-picker> -->
+              <input disabled="true" placeholder="请填写" placeholder-class="placeClass" value="{{nationDate}}" class='select_text' bind:tap="nationChange" />
+            </view>
+          </view>
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>出生日期</text>
+          </view>
+          <van-field readonly right-icon="/static/images/rili-icon@2x.png" placeholder='请选择' value="{{currentDate}}" custom-class="inpuSutStyLx" bind:tap="dateChange"/>
+        </view>
+      </view>
+      <!-- <button wx:if="{{xxNum==3}}" class="xxBtn" bind:tap="txXxSubmitChange">保存修改1</button> -->
+      <!-- <button wx:if="{{xxNum==3}}" class="xxBtn" bind:tap="txXxSubmitChange">保存</button> -->
+      <button  class="xxBtn" bind:tap="txXxSubmit">保存</button>
+    </view>
+  </scroll-view>
+  <van-popup show="{{showCs}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+    <van-datetime-picker min-date="minDateSelect" value="{{ currentDateTjsjLeft }}" type="date" bind:confirm="timeConfirm" bind:cancel="closePop" />
+  </van-popup>
+  <van-popup show="{{showNation}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+    <van-picker columns="{{columns}}" bind:tap="onChangeSelect"></van-picker>
+  </van-popup>
+  <van-popup show="{{showSexChange}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+    <van-picker columns="{{selectSex}}" bind:tap="onChangeSelectSex"></van-picker>
+  </van-popup>
+</van-dialog>
+
+<!-- 添加代理人弹窗 -->
+<van-dialog width="100%" transition="fade" overlay showConfirmButton="false" custom-class="customLr" bind:confirm="dialogConfirm" use-slot show="{{ lrXxDlrShow }}" bind:close="onClose">
+  <scroll-view scroll-y="true" style="height:calc(100vh - 200rpx); overflow-y: scroll;">
+    <view class="head-sty">
+      <view class="ygDialogXx" wx:if="{{xxNum==3}}">- 编辑代理人信息 -</view>
+      <view class="ygDialogXx" wx:else>- 添加代理人信息 -</view>
+      <image src="/static/images/close-icon@2x.png" mode="" style="width: 32rpx;height: 32rpx;" bind:tap="closeSy" />
+    </view>
+    <view scroll-y="true" style=" overflow-y: scroll;height: auto;">
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          代理人姓名
+        </view>
+        <van-field placeholder-style="color:#9b9b9b" placeholder='请填写' value="{{dlrNameEdit}}" custom-class="inpuSutStyLx" bind:blur="dlrNameChange" />
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text style="color: red;">*</text>
+          <text>代理人类型</text>
+        </view>
+        <view class='select_box'>
+          <view class='select' data-index="5" catchtap='selectTap'>
+            <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{dsrInfoDlrLx}}" disabled="true" class='select_text' />
+            <image class='select_img {{showDlrLx&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{showDlrLx?(selectDlrLx.length>5?300:selectDlrLx.length*45):0}}rpx;'>
+            <text class='option' style='{{index==selectDlrLx.length-1&&"border:0;"}}' wx:for='{{selectDlrLx}}' wx:key='index' data-ssdw='{{item}}' data-index='{{index-1}}' catchtap='optionTapDlrLx'>{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>证件类型</text>
+        </view>
+        <view class='select_box'>
+          <view class='select' data-index="6" catchtap='selectTap'>
+            <input type="text" placeholder="请选择" placeholder-class="placeClass" value="{{dsrInfoDsrzjlx}}" disabled="true" class='select_text' />
+            <image class='select_img {{showDlrZjlx&&"select_img_rotate"}}' src='/static/images/arrow-down-icon-d@2x.png' style="width: 32rpx;height: 32rpx;"></image>
+          </view>
+          <view class='option_box' style='height:{{showDlrZjlx?(selectData.length>5?300:selectData.length*45):0}}rpx;'>
+            <text class='option' style='{{index==selectData.length-1&&"border:0;"}}' wx:for='{{selectData}}' wx:key='this' data-dsrlx='{{item}}' catchtap='dlrZjOptionTap'>{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>证件号码</text>
+        </view>
+        <van-field placeholder='请选择' value="{{dlrZjHmEdit}}" custom-class="inpuSutStyLx" bind:blur="dlrZjHmChange" />
+      </view>
+      <view class="ygxxInput">
+        <view class="ygxxText">
+          <text>联系方式</text>
+        </view>
+        <van-field placeholder='请选择' value="{{dlrLxWayEdit}}" custom-class="inpuSutStyLx" bind:blur="lxWayChange" />
+      </view>
+      <view class="ygxxInput" wx:if="{{dsrInfoDlrLx==='基层法律服务工作者'}}">
+        <view class="ygxxText">
+          <text>工作单位名称</text>
+        </view>
+        <van-field placeholder='请选择' value="{{dlrWorkDwEdit}}" custom-class="inpuSutStyLx" bind:blur="workDwChange" />
+      </view>
+      <!--  -->
+      <view wx:if="{{dsrInfoDlrLx==='执业律师'}}">
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>律所名称</text>
+          </view>
+          <van-field placeholder='请选择' value="{{dlrLsNameEdit}}" custom-class="inpuSutStyLx" bind:input="lsNameChange" />
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>律师职业证号</text>
+          </view>
+          <van-field placeholder='请选择' value="{{dlrlsZyzEdit}}" custom-class="inpuSutStyLx" bind:blur="lsZyzChange" />
+        </view>
+        <view class="ygxxInput">
+          <view class="ygxxText">
+            <text>是否法律援助</text>
+          </view>
+          <van-radio-group direction="horizontal" style="margin: 30rpx 200rpx 30rpx 0rpx" value="{{reviewResultEdit}}" bind:change="handleChange">
+            <van-radio name="1">是
+            </van-radio>
+            <van-radio name="0" style="margin-left:23rpx">否
+            </van-radio>
+          </van-radio-group>
+        </view>
+      </view>
+      <!--  -->
+      <view class="ygxxInput">
+        <view class="ygxxText" style="letter-spacing: 13rpx;">
+          <text>地址</text>
+        </view>
+        <van-field :maxlength="100" multilin autosize type="textarea" placeholder='请填写' custom-class="inpuSutStyLxTex" value="{{DlrAddressEdit}}" bind:input="DlrAddressChange" />
+      </view>
+      <view>
+      </view>
+      <!-- 代理人编辑保存 -->
+      <button bind:tap="txXxSubmitChangeDlr" wx:if="{{xxNum==3}}" class="xxBtn">保存</button>
+      <!-- <button class="xxBtn" bind:tap="txXxSubmitDlr">保存代理人</button> -->
+      <!-- 代理人新增保存 -->
+      <button class="xxBtn" wx:if="{{xxNum==5}}" bind:tap="txXxSubmitDlr">保存</button>
+    </view>
+  </scroll-view>
+  <van-popup show="{{showCs}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+    <van-datetime-picker item-height='4' show-toolbar="false" type="date" bind:confirm="timeConfirm" bind:cancel="closePop"></van-datetime-picker>
+  </van-popup>
+</van-dialog>
+<!-- 案件类型 -->
+<van-popup round show="{{ajlxpPop}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+  <van-picker columns="{{selectDataAjlx}}" bind:tap="onChangeSelectAjlx"></van-picker>
+</van-popup>
+<!-- 案由 -->
+<van-popup round show="{{ayPop}}" position="bottom" bind:close="closePop" custom-style="height:40%">
+  <van-picker columns="{{selectDataAjlx}}" bind:tap="onChangeSelectAjlx"></van-picker>
+</van-popup>

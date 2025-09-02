@@ -1,0 +1,1352 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="案件详情"></custon-bar>
+<view class="body">
+  <view wx:if="{{petitionCodeList != undefined}}" class="send">
+    <view class="fir">
+      <view>
+        <view wx:if="{{roleChange == 0}}" class="sendLoding" style="background-color: {{petitionStatusBgc[petitionCodeList.logicStatus]}};color: {{petitionStatusColor[petitionCodeList.logicStatus]}};">
+          {{petitionStatus[petitionCodeList.logicStatus]}}
+        </view>
+        <view wx:if="{{roleChange == 2&&petitionDsrStatus[petitionCodeList.logicStatus]}}" class="sendLoding" style="background-color: {{petitionDsrStatusBgc[petitionCodeList.logicStatus]}};color: {{petitionDsrStatusColor[petitionCodeList.logicStatus]}};">
+          {{petitionDsrStatus[petitionCodeList.logicStatus]}}
+        </view>
+      </view>
+      <view wx:if="{{petitionCodeList.petitionStatus != '4' }}" style="font-size: 24rpx;font-weight: 600; margin-top: 27rpx">
+        <!-- 已经审理 -->
+        <text wx:if="{{roleChange == 0}}">剩余期限 </text>
+        <!-- <text wx:if="{{roleChange == 2}}">已审理 </text> -->
+        <text wx:if="{{roleChange == 0}}" style="color: #438FEB;">{{petitionCodeList.qx || '0'}}</text>
+        <!-- <text wx:if="{{roleChange == 2}}" style="color: #438FEB;">{{petitionCodeList.slDays || '0' + '天'}}</text> -->
+
+      </view>
+    </view>
+    <view class="twd">
+      案号：{{petitionCodeList.ah || ''}}
+    </view>
+    <view class="trs">
+      <!-- 案由：合资、合作开发发地产合同纠纷 -->
+      案由：{{petitionCodeList.aynr || ''}}
+    </view>
+    <view>
+      <view class="fors">
+        <view>
+          <text>申请人：</text>
+          <view class="songdaPenson"> {{dsrInfo[0] || ''}}</view>
+        </view>
+      </view>
+      <view class="saTim">
+        <view>被申请人：<text style="color:#070707">{{ dsrInfo[1]}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{roleChange==0}}" class="btnSty">
+      <view class="btnStySh" wx:if="{{petitionCodeList.petitionStatus == '3'}}" class="case_closed">
+        结案审核中
+      </view>
+      <view wx:elif="{{petitionCodeList.petitionStatus == '4'}}" class="case_closed">
+        已结案
+      </view>
+      <view wx:else class="btnStyTj">
+        <navigator hover-class="none" open-type="navigate" url="/pages/viewDetail/index?mediationWay=1&petitionCode={{petitionCodeList.petitionCode}}&sc=1">
+          <button data-type="1" class="xianxaiSty" bind:tap="showPopup">发起调解
+          </button>
+        </navigator>
+        <!--  -->
+        <navigator hover-class="none" open-type="navigate" url="/pages/dsrWsUpload/index?mediationWay=2&petitionCode={{petitionCodeList.petitionCode}}&sc=1">
+          <button data-type="2" class="shipinSty">上传签署文书</button>
+        </navigator>
+      </view>
+    </view>
+  </view>
+  <view>
+  </view>
+  <view wx:if="{{petitionCodeList != undefined}}" class="selectInfo">
+    <van-tabs class="index-tabs" nav-class="navClss" active="{{ active }}" bind:change="handleTabChange">
+      <view class="footer">
+        <van-tab title="调解动态">
+          <view class="stepSty">
+            <view wx:if="{{tjdtDate.length>0}}">
+              <scroll-view scroll-y class="tjDtList" bindscrolltolower='onScrollView'>
+                <van-steps  bind:click-step="handleClickEntry" active-icon="/static/images/gouxuan-icon-l@2x.png" inactive-icon="/static/images/gouxuan-icon-l@2x.png" custom-class="stepsGen" desc-class='stepsSty' direction="vertical" active="{{ actives }}" steps="{{ tjdtDate }}">
+                  <view class="footerList">-暂无更多-</view>
+                </van-steps>
+              </scroll-view>
+            </view>
+            <view wx:else>
+              <empty message='暂无动态' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+            </view>
+          </view>
+        </van-tab>
+        <van-tab title="{{roleChange==0?'文书/笔录':'材料/笔录'}}">
+          <view class="uploadTab">
+            <view wx:if="{{roleChange==0}}">
+              <van-tabs bind:change="wsAndBli" tab-class="wrapClass" nav-class="tjjuTabWs" tab-active-class="liuyanList" v-model="active">
+                <van-tab title="上传" title-style="font-size:30rpx">
+                  <view wx:if="{{lianFile.length>0}}">
+                    <view class="drsClBlTjy">
+                      <view class="dsrWsQsTjy">
+                        *您有 <text class="blJs">{{fileCount}} </text>份文书待签署
+                      </view>
+                      <view>
+                        <view class="dsrBlBtnGi" bind:tap="bcaiFunGuli">
+                          <image src="../../static/images/piliangchuli-icon@2x.png" class="pl_img" mode="" /> {{openMessage}}
+                        </view>
+                      </view>
+                    </view>
+                    <view class="{{openMessage=='退出删除' ? 'listLacl' : ''}}">
+                      <view class="twoTab" wx:for="{{lianFile}}" wx:key="id">
+                        <view class="text_line">
+                          <view class="top_text">
+                            <view class="topLeft">
+                              <view class="column"></view>
+                              <view class="li_an">{{item.name}}</view>
+                            </view>
+                            <view>
+                              <button data-item="{{item}}" class="wsUpload" bind:tap="uploadFileTjy">
+                                <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+                                上传
+                              </button>
+                            </view>
+                          </view>
+
+                          <view wx:if="{{!item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+                            <view class="{{item.children.length<2? 'textGridTex' :'text'}}">
+                              <!-- 批量删除复选框 -->
+                              <view wx:if="{{openMessage== '退出删除'}}">
+                                <van-checkbox wx:if="{{item.children[0]}}" data-text="{{item.children[0]}}" value="{{ item.children[0].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                                </van-checkbox>
+                              </view>
+                              <!-- 批量删除复选框 -->
+                              <view class="fileLeft">
+                                <view class="headText" wx:if="{{item.children[0].name}}">
+                                  <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                                </view>
+                                <view class="headText" wx:else>
+                                  <text>暂无材料</text>
+                                </view>
+                                <view>
+                                  <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[0].name}}&url={{item.children[0].url}}&fileId={{item.children[0].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[0].uploadId}}&signStatus={{item.children[0].signStatus}}" class="fileFirst"> {{item.children[0].name}}</navigator>
+                                  <view class="file_info" wx:if="{{item.children[0]}}">
+                                    <view style="margin-right:26rpx;">
+                                      上传人:{{userType}}{{userName}}
+                                    </view>
+                                    <view>
+                                      {{scCurrntDate}}
+                                    </view>
+                                  </view>
+                                </view>
+                              </view>
+                              <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[0].signStatus}}" style="background-color: {{ signColor[item.children[0].signStatus]}}">{{item.children[0].signStatus==0?'待签署':'已签署'}} </view>
+                              <view>
+                              </view>
+                            </view>
+                            <view class="text">
+                              <!-- 批量删除复选框 -->
+                              <view wx:if="{{openMessage== '退出删除'}}">
+                                <van-checkbox wx:if="{{item.children[1]}}" data-text="{{item.children[1]}}" value="{{ item.children[1].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                                </van-checkbox>
+                              </view>
+                              <!-- 批量删除复选框 -->
+                              <view class="fileLeft">
+                                <view class="headText" wx:if="{{item.children[1].name}}">
+                                  <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                                </view>
+                                <!-- <view class="headText" wx:else>
+                                  <text>暂无材料</text>
+                                </view> -->
+                                <view>
+                                  <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[1].name}}&url={{item.children[1].url}}&fileId={{item.children[1].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[1].uploadId}}&signStatus={{item.children[1].signStatus}}" class="fileFirst"> {{item.children[1].name}}</navigator>
+                                  <view class="file_info" wx:if="{{item.children[1]}}">
+                                    <view style="margin-right:26rpx;">
+                                      上传人:{{userType}}{{userName}}
+                                    </view>
+                                    <view>
+                                      {{scCurrntDate}}
+                                    </view>
+                                  </view>
+                                </view>
+                              </view>
+                              <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[1].signStatus}}" style="background-color: {{ signColor[item.children[1].signStatus]}}">{{item.children[1].signStatus==0?'待签署':'已签署'}} </view>
+                              <view>
+                              </view>
+                            </view>
+                          </view>
+                          <view wx:if="{{item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+                            <view class="{{item.children.length<2? 'textGridTex' :'text'}}" wx:for="{{item.children}}" wx:key="uploadId" wx:for-item="itemChildren">
+                              <!-- 批量删除 -->
+                              <view wx:if="{{openMessage == '退出删除'}}">
+                                <van-checkbox data-text="{{itemChildren}}" value="{{ itemChildren.checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                                </van-checkbox>
+                              </view>
+                              <!-- 批量删除 -->
+                              <view data-item="{{item}}" class="fileLeft">
+                                <view style="display: flex;justify-content: space-between;align-items: center;">
+                                  <view class="headText">
+                                    <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                                  </view>
+                                </view>
+                                <view>
+                                  <navigator open-type="navigate" wx:if="{{itemChildren.name}}" url="/pages/dsrTjFile/index?fileName={{itemChildren.name}}&url={{itemChildren.url}}&fileId={{itemChildren.id}}&petition={{xaingqingInfo}}&uploadId={{itemChildren.uploadId}}&signStatus={{itemChildren.signStatus}}" class="fileFirst"> {{itemChildren.name}}</navigator>
+                                  <view class="file_info" wx:if="{{item.children[1]}}">
+                                    <view class="uploadPne" style="margin-right:26rpx;">
+                                      上传人:{{userType}}{{userName}}
+                                    </view>
+                                    <view>
+                                      {{scCurrntDate}}
+                                    </view>
+                                  </view>
+                                </view>
+
+                                <!-- <view class="headText" wx:else>
+                                  <text>暂无材料</text>
+                                </view> -->
+                              </view>
+                              <view class="deleSty">
+                                <view class="dlrSign" wx:if="{{item.isSignFloder &&  itemChildren.signStatus}}" style="background-color: {{ signColor[itemChildren.signStatus]}}">{{itemChildren.signStatus==0?'待签署':'已签署'}} </view>
+                              </view>
+                              <view>
+                              </view>
+                            </view>
+                          </view>
+                        </view>
+                        <view class="closed_upCl" wx:if="{{item.children.length>2}}" data-item="{{item}}" bindtap="onChangeCollCl">
+                          <title slot="title" class="closed_up_doup">{{item.isElosed ? '收起': '查看全部'}}
+                          </title>
+                          <van-icon style="vertical-align: inherit;margin:-6rpx 0 6rpx 6rpx;" name="{{ item.isElosed ?'/static/images/arrow-up-icon-d@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+                        </view>
+                      </view>
+                      <view class="footBtnUpload" wx:if="{{ openMessage=='退出删除'}}">
+                        <button class="footerDel" bind:tap="showModal">删除</button>
+                      </view>
+                    </view>
+                  </view>
+                  <view wx:else>
+                    <empty message='暂无数据' btn="1" xaingqingInfo="{{xaingqingInfo}}" imagUrl="/static/images/zanwujilu-ditu-@2x.png" bind:confirmQm="confirmQmDt" />
+                  </view>
+                </van-tab>
+                <van-tab title="当事人/代理人" title-style="font-size:28rpx;">
+                  <scroll-view class="dsrBook" scroll-y>
+                    <view class="dlr_top">
+                      <view style="flex: 1; display: flex; justify-content: space-between; align-items: center;">
+                        <view class="dlr_active" wx:if="{{expanded==false}}">
+                          <button wx:for="{{displayedItems}}" wx:key="id" data-item="{{index}}" data-personCode="{{item.personCode}}" class="btn {{selectIndex===index? 'active' : ''}}" bind:tap="handleButtonClickDsr">{{item.personName}}</button>
+                        </view>
+                        <view class="dlr_active" wx:else>
+                          <button wx:for="{{pensonList}}" wx:key="id" data-item="{{index}}" data-personCode="{{item.personCode}}" class="btn {{selectIndex===index? 'active' : ''}}" bind:tap="handleButtonClickDsr">{{item.personName}}</button>
+                        </view>
+                        <view class="openDsr" bind:tap="toggleExpand">
+                          {{expanded===false ?'展开': '收起'  }}
+                        </view>
+                      </view>
+                    </view>
+
+                    <view class="dlrFoot" wx:for="{{dsrAndDlrList}}" wx:key="id">
+                      <view class="dlrName">
+                        <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.name}}&url={{item.url}}&fileId={{item.id}}&petition={{xaingqingInfo}}&uploadId={{item.uploadId}}&signStatus={{item.signStatus}}"> {{item.name}}</navigator>
+                      </view>
+                      <view class="dlrSign" wx:if="{{item.signStatus}}" style="background-color: {{ signColor[item.signStatus]}}">{{item.signStatus==0?'待签署':'已签署'}} </view>
+                    </view>
+                  </scroll-view>
+                </van-tab>
+              </van-tabs>
+            </view>
+          </view>
+          <view wx:if="{{roleChange==2}}">
+            <van-tabs bind:change="wsAndBli" tab-class="wrapClass" nav-class="tjjuTabWs" tab-active-class="liuyanList" v-model="active">
+              <van-tab title="法院推送" flag='1' title-style="font-size:30rpx">
+                <view wx:if="{{lianFile.length>0}}">
+                  <view class="drsClBlTjy">
+                    <view class="dsrWsQsTjy">
+                      *您有 <text class="blJs">{{fileCount}} </text>份文书待签署
+                    </view>
+                  </view>
+                  <view class="{{openMessage=='退出删除' ? 'listLacl' : ''}}">
+                    <view class="twoTab" wx:for="{{tjjgFile}}" wx:key="id">
+                      <view class="text_line">
+                        <view class="top_text">
+                          <view class="topLeft">
+                            <view class="column"></view>
+                            <view class="li_an">{{item.name}}</view>
+                          </view>
+                        </view>
+                        <view wx:if="{{!item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+                          <view class="{{item.children.length<2? 'textGridTex' :'text'}}">
+                            <!-- 批量删除复选框 -->
+                            <view wx:if="{{openMessage== '退出删除'}}">
+                              <van-checkbox wx:if="{{item.children[0]}}" data-text="{{item.children[0]}}" value="{{ item.children[0].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 批量删除复选框 -->
+                            <view class="fileLeft">
+                              <view class="headText" wx:if="{{item.children[0].name}}">
+                                <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                              </view>
+                              <view class="headText" wx:else>
+                                <text>暂无材料</text>
+                              </view>
+                              <view>
+                                <navigator class="fileFirst" open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[0].name}}&url={{item.children[0].url}}&fileId={{item.children[0].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[0].uploadId}}&signStatus={{item.children[0].signStatus}}"> {{item.children[0].name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[0]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+                            </view>
+                            <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[0].signStatus}}" style="background-color: {{ signColor[item.children[0].signStatus]}}">{{item.children[0].signStatus==0?'待签署':'已签署'}} </view>
+                          </view>
+                          <view class="text">
+                            <!-- 批量删除复选框 -->
+                            <view wx:if="{{openMessage== '退出删除'}}">
+                              <van-checkbox wx:if="{{item.children[1]}}" data-text="{{item.children[1]}}" value="{{ item.children[1].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 批量删除复选框 -->
+                            <view class="fileLeft">
+                              <view class="headText" wx:if="{{item.children[1].name}}">
+                                <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                              </view>
+                              <view>
+                                <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[1].name}}&url={{item.children[1].url}}&fileId={{item.children[1].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[1].uploadId}}&signStatus={{item.children[1].signStatus}}" class="fileFirst"> {{item.children[1].name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[1]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+                            </view>
+                            <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[1].signStatus}}" style="background-color: {{ signColor[item.children[1].signStatus]}}">{{item.children[1].signStatus==0?'待签署':'已签署'}} </view>
+                            <view>
+                            </view>
+                          </view>
+                        </view>
+                        <view wx:if="{{item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+                          <view class="{{item.children.length<2? 'textGridTex' :'text'}}" wx:for="{{item.children}}" wx:key="uploadId" wx:for-item="itemChildren">
+                            <!-- 批量删除 -->
+                            <view wx:if="{{openMessage == '退出删除'}}">
+                              <van-checkbox data-text="{{itemChildren}}" value="{{ itemChildren.checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 批量删除 -->
+                            <view data-item="{{item}}" class="fileLeft">
+                              <view style="display: flex;justify-content: space-between;">
+                                <view class="headText">
+                                  <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                                </view>
+
+                              </view>
+                              <view>
+                                <navigator open-type="navigate" wx:if="{{itemChildren.name}}" url="/pages/dsrTjFile/index?fileName={{itemChildren.name}}&url={{itemChildren.url}}&fileId={{itemChildren.id}}&petition={{xaingqingInfo}}&uploadId={{itemChildren.uploadId}}&signStatus={{itemChildren.signStatus}}" class="fileFirst"> {{itemChildren.name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[1]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+
+                              <!-- <view class="headText" wx:else>
+                                  <text>暂无材料</text>
+                                </view> -->
+                            </view>
+                            <view class="deleSty">
+                              <view class="dlrSign" wx:if="{{item.isSignFloder &&  itemChildren.signStatus}}" style="background-color: {{ signColor[itemChildren.signStatus]}}">{{itemChildren.signStatus==0?'待签署':'已签署'}} </view>
+                            </view>
+                            <view>
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+                      <view class="closed_upCl" wx:if="{{item.children.length>2}}" data-item="{{item}}" bindtap="onChangeCollCl">
+                        <title slot="title" class="closed_up_doup">{{item.isElosed ? '收起': '查看全部'}}
+                        </title>
+                        <van-icon style="vertical-align: inherit;margin:-6rpx 0 0 6rpx;" name="{{ item.isElosed ?'/static/images/arrow-up-icon-d@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+                      </view>
+                    </view>
+                    <!-- 法院推送↑ -->
+                    <view class="footBtnUpload" wx:if="{{ openMessage=='退出删除'}}">
+                      <button class="footerDel" bind:tap="showModal">删除</button>
+                    </view>
+                  </view>
+                </view>
+                <view wx:else>
+
+                  <empty message='暂无数据'  xaingqingInfo="{{xaingqingInfo}}" imagUrl="/static/images/zanwujilu-ditu-@2x.png" bind:confirmQm="confirmQmDt" />
+                </view>
+              </van-tab>
+              <van-tab title="补充材料" flag='2' title-style="font-size:28rpx;">
+                <view wx:if="{{lianFile.length>0}}">
+                  <view class="drsClBlTjyBccl">
+                    <view>
+                      <view class="dsrBlBtnGi" bind:tap="bcaiFunGuli">
+                        <image src="../../static/images/piliangchuli-icon@2x.png" class="pl_img" mode="" /> {{openMessage}}
+                      </view>
+                    </view>
+                  </view>
+                  <!--  -->
+                  <view class="{{openMessage=='退出删除' ? 'listLacl' : ''}}">
+                    <view class="twoTab" wx:for="{{tjjgFile}}" wx:key="id">
+                      <view class="text_line">
+                        <view class="top_text">
+                          <view class="topLeft">
+                            <view class="column"></view>
+                            <view class="li_an">{{item.name}}</view>
+                          </view>
+                          <view>
+                            <button data-item="{{item}}" class="wsUpload" bind:tap="uploadFileTjy">
+                              <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+                              上传
+                            </button>
+                          </view>
+                        </view>
+                        <view wx:if="{{!item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+
+                          <view class="text" class="{{item.children.length<2? 'textGridTex' :'text'}}">
+                            <!-- 批量删除复选框 -->
+                            <view wx:if="{{openMessage== '退出删除'}}">
+                              <van-checkbox wx:if="{{item.children[0]}}" data-text="{{item.children[0]}}" value="{{ item.children[0].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 批量删除复选框 -->
+                            <view class="fileLeft">
+                              <view class="headText" wx:if="{{item.children[0].name}}">
+                                <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                              </view>
+                              <view class="headText" wx:else>
+                                <text>暂无材料</text>
+                              </view>
+                              <view>
+                                <navigator class="fileFirst" open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[0].name}}&url={{item.children[0].url}}&fileId={{item.children[0].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[0].uploadId}}&signStatus={{item.children[0].signStatus}}"> {{item.children[0].name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[0]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+                            </view>
+                            <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[0].signStatus}}" style="background-color: {{ signColor[item.children[0].signStatus]}}">{{item.children[0].signStatus==0?'待签署':'已签署'}} </view>
+                            <!-- <view>
+                              </view> -->
+                          </view>
+                          <view class="text">
+                            <!-- 批量删除复选框 -->
+                            <view wx:if="{{openMessage== '退出删除'}}">
+                              <van-checkbox wx:if="{{item.children[1]}}" data-text="{{item.children[1]}}" value="{{ item.children[1].checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 批量删除复选框 -->
+                            <view class="fileLeft">
+                              <view class="headText" wx:if="{{item.children[1].name}}">
+                                <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                              </view>
+                              <!-- <view class="headText" wx:else>
+                                  <text>暂无材料</text>
+                                </view> -->
+                              <view>
+                                <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{item.children[1].name}}&url={{item.children[1].url}}&fileId={{item.children[1].id}}&petition={{xaingqingInfo}}&uploadId={{item.children[1].uploadId}}&signStatus={{item.children[1].signStatus}}" class="fileFirst"> {{item.children[1].name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[1]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+                            </view>
+                            <view class="dlrSign" wx:if="{{item.isSignFloder && item.children[1].signStatus}}" style="background-color: {{ signColor[item.children[1].signStatus]}}">{{item.children[1].signStatus==0?'待签署':'已签署'}} </view>
+                            <view>
+                            </view>
+                          </view>
+                        </view>
+
+                        <view wx:if="{{item.isElosed}}" class="{{item.children.length>1? 'textGrid' :'textGridOther'}}">
+                          <view class="text" class="{{item.children.length<2? 'textGridTex' :'text'}}" wx:for="{{item.children}}" wx:key="uploadId" wx:for-item="itemChildren">
+                            <!-- 批量删钮多选框 -->
+                            <view wx:if="{{openMessage == '退出删除'}}">
+                              <van-checkbox data-text="{{itemChildren}}" value="{{ itemChildren.checked }}" bind:change="onChangesTwoGli" class="checkBocx">
+                              </van-checkbox>
+                            </view>
+                            <!-- 文书文件 -->
+                            <view data-item="{{item}}" class="fileLeft">
+                              <view style="display: flex;justify-content: space-between;">
+                                <view class="headText">
+                                  <image src="/static/images/wendang-icon@2x.png" mode="" class="imgSty_ScWd" />
+                                </view>
+
+                              </view>
+                              <view>
+                                <navigator open-type="navigate" wx:if="{{itemChildren.name}}" url="/pages/dsrTjFile/index?fileName={{itemChildren.name}}&url={{itemChildren.url}}&fileId={{itemChildren.id}}&petition={{xaingqingInfo}}&uploadId={{itemChildren.uploadId}}&signStatus={{itemChildren.signStatus}}" class="fileFirst"> {{itemChildren.name}}</navigator>
+                                <view class="file_info" wx:if="{{item.children[1]}}">
+                                  <view style="margin-right:26rpx;">
+                                    上传人:{{userType}}{{userName}}
+                                  </view>
+                                  <view>
+                                    {{scCurrntDate}}
+                                  </view>
+                                </view>
+                              </view>
+
+                            </view>
+                            <!-- 是否签署 -->
+                            <view class="deleSty">
+                              <view class="dlrSign" wx:if="{{item.isSignFloder &&  itemChildren.signStatus}}" style="background-color: {{ signColor[itemChildren.signStatus]}}">{{itemChildren.signStatus==0?'待签署':'已签署'}} </view>
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+                      <view class="closed_upCl" wx:if="{{item.children.length>2}}" data-item="{{item}}" bindtap="onChangeCollCl">
+                        <title slot="title" class="closed_up_doup">{{item.isElosed ? '收起': '查看全部'}}
+                        </title>
+                        <van-icon style="vertical-align: inherit;margin:-6rpx 0 0 6rpx;" name="{{ item.isElosed ?'/static/images/arrow-up-icon-d@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+                      </view>
+                    </view>
+                    <view class="footBtnUpload" wx:if="{{ openMessage=='退出删除'}}">
+                      <button class="footerDel" bind:tap="showModal">删除</button>
+                    </view>
+                  </view>
+                </view>
+                <view wx:else>
+                  <empty message='暂无数据' btn="1" xaingqingInfo="{{xaingqingInfo}}" imagUrl="/static/images/zanwujilu-ditu-@2x.png" bind:confirmQm="confirmQmDt" />
+                </view>
+              </van-tab>
+            </van-tabs>
+          </view>
+        </van-tab>
+
+        <van-tab wx:if="{{roleChange==2}}" title="调解记录" bind:change="onChangeTj">
+          <view wx:if="{{caseClosedList.length > 0 || applyRecords.length > 0}}">
+            <view>
+              <view class="apply_centent">
+                <view wx:for="{{ applyRecords }}" wx:for-item="itemName" wx:key="index" class="nav_list" bind:tap="handleLink" data-item="{{itemName}}">
+                  <view class="list_ah">
+                    <view class="time_content">
+                      <image class="time_icon" src="../../static/images/time-icon.png"></image>
+                      <view class="ah_text">
+                        {{ utils.slice(itemName.oaMediation.mediationTime)}}-{{utils.sliceLast(itemName.oaMediation.mediationEndTime)}}
+                      </view>
+                    </view>
+                    <view wx:if="{{itemName.oaMediation.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                      调解成功
+                    </view>
+                    <view wx:elif="{{itemName.oaMediation.letterProcessOption == '2'}}" class="aj_type" style="color: #EA3323;">
+                      调解失败
+                    </view>
+                    <view wx:else class="aj_type" style="color: #848484;">
+                      未调解
+                    </view>
+                  </view>
+                  <view class="aj_dsr">
+                    <view class="aj_dsr_centent">
+                      <view class="dsr_name">
+                        参与人：{{itemName.oaMediation.dsrstr}}
+                      </view>
+                      <view class="ah_type ah_xx" wx:if="{{itemName.oaMediation.mediationWay == '1'}}">线下</view>
+                      <view class="ah_type ah_sp" wx:else>视频</view>
+                    </view>
+                  </view>
+                  <view class="aj_addres">
+                    <view class="addres">
+                      <view wx:if="{{itemName.oaMediation.mediationWay == '1'}}">
+                        调解地点：{{itemName.oaMediation.mediationAddress}}
+                      </view>
+                    </view>
+                    <view class="link_deti">查看详情
+                      <image src="/static/images/jaintou-b@2x.png" mode="" class="detail_jt" />
+                    </view>
+                  </view>
+                </view>
+                <!-- 已结案列表 -->
+                <view wx:if="{{roleChange==0}}" wx:for="{{ caseClosedList }}" wx:for-item="itemC" wx:key="index" class="case_closed_list">
+                  <view class="closed_list_title">
+                    <view class="closed_sp">
+                      <view class="closed_line"></view>
+                      <view class="closed_text">结案审批</view>
+                    </view>
+                    <view wx:if="{{itemC.reviewResult == '1'}}" class="closed_type" style="background-color: #E5FBF1;color: #1BAB6A;">同意</view>
+                    <view wx:elif="{{itemC.reviewResult == '2'}}" class="closed_type" style="background-color: #ccc;color: #323233;">退回</view>
+                    <view wx:else class="closed_type" style="background-color: #ffe8c5;color: #fa9835;">待审批</view>
+                  </view>
+                  <view class="closed_time">
+                    申请时间: {{itemC.createDate}}
+                  </view>
+                  <view class="closed_dsr">
+                    <view class="closed_dsr_centent">
+                      <view class="dsr_name">
+                        参与人：{{itemC.mediationDsrStr}}
+                      </view>
+                      <view wx:if="{{itemC.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                        调解成功
+                      </view>
+                      <view wx:else class="aj_type" style="color: #EA3323;">
+                        调解失败
+                      </view>
+                    </view>
+                  </view>
+                  <view wx:if="{{isElosed}}" style="width: 100%;">
+                    <view class="tiao_jie_sussess">
+                      <view class="mediation_title">
+                        <view class="closed_text_title">
+                          <view class="resultTiao">调解情况</view>
+                        </view>
+                        <van-divider class="mediation_title_divider" />
+                      </view>
+                      <view class="mediation_form">
+                        <view class="mediation_status">
+                          <text style="color: #F95566;"> * </text>
+                          <view>调解结果</view>
+                          <view wx:if="{{itemC.letterProcessOption == '1'}}" class="mediation_status_text" style="color:#41c88B">
+                            调解成功
+                          </view>
+                          <view wx:else class="mediation_status_text" style="color:#EA3323">
+                            调解失败
+                          </view>
+                        </view>
+                        <view class="mediation_status_type">
+                          <text style="color: #F95566;"> * </text>
+                          结案方式
+                        </view>
+                        <view class="mediation_status_type_text">
+                          {{itemC.banxinMode}}
+                        </view>
+                        <view class="mediation_cond">
+                          <text style="color: #F95566;"> * </text>
+                          调解情况
+                        </view>
+                        <view class="mediation_cond_text">
+                          {{itemC.banxinComment}}
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+                  <!-- 收起 -->
+                  <view class="closed_up" bindtap="handleOpen">
+                    <title slot="title" class="closed_up_doup">{{isElosed ? '收起': '查看调解结果详情'}}
+                    </title>
+                    <van-icon style="vertical-align: inherit;margin:-6rpx 0 0 6rpx;" name="{{ isElosed ?'/static/images/up-jiantou@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+                  </view>
+
+                  <view class="closed_footer">
+                    <view wx:if="{{itemC.reviewResult}}" data-item="{{itemC}}" class="footer_sp" bind:tap="handleSpPop">查看审批详情</view>
+                    <view wx:if="{{!itemC.reviewResult}}"></view>
+                    <view class="footer_tj" bind:tap="handelLinkTj" data-item="{{itemC}}">查看调解记录 >></view>
+                  </view>
+                </view>
+                <!-- 申请结案 -->
+                <view wx:if="{{applyRecords.length > 0}}" class="sqju">
+                  <button wx:if="{{roleChange==0}}" class="jaBtn" bind:tap="sqjaBtnPop">申请结案</button>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view wx:else style="padding-bottom: 190rpx;">
+            <empty message='-暂无调解记录-' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+          </view>
+        </van-tab>
+
+
+        <van-tab wx:else title="调解详情">
+          <van-tabs nav-class="tjxxNavClss" tab-active-class="tjjuTab" bind:change="onChangeTj">
+            <van-tab title='调解详情' nav-class="tjDetail">
+              <scroll-view scroll-y="true" class="ms">
+                <van-collapse is-link="false" value="{{ activeNames }}" :activeKey='activeKey' bind:change="onChangeColl">
+                  <van-collapse-item content-class="detailList" title="" name="1" bindtap="toggleDetai">
+                    <title slot="title" style="font-size: 32rpx;color: #333333;font-weight: bold;">{{isExpandedDetail ?  '事实与理由':'事实与理由'}}
+                    </title>
+                    <view slot='right-icon' style="width: 20rpx;height: 20rpx;">
+                      <image src="/static/images/youjiantuo-icon.png" mode="" />
+                    </view>
+                    <title slot="icon">
+                      <view class="line"> </view>
+                    </title>
+                    <view class="jfText">
+                      <view class="content-container">
+                        <!-- 文字内容 -->
+                        <view class="text-content {{isExpanded ? 'expanded' : ''}}">
+                          {{petitionCodeList.ssly || '暂无数据'}}
+                        </view>
+                      </view>
+                      <view class="ssquLine"></view>
+                      <view hidden="{{!petitionCodeList.ssly}}" class="toggle-btn" bindtap="toggleExpandSsQu">
+                        {{isExpanded ? '收起' : '查看全部'}}
+                        <van-icon class="ssquIcn" name="{{ isExpandedDetail ?'/static/images/up-jiantou@2x.png' : '/static/images/arrow-down-icon-d@2x.png' }}" />
+                      </view>
+                    </view>
+                  </van-collapse-item>
+                  <van-collapse-item content-class="detailList" title="" name="2" bindtap="toggleDetaiSslu">
+                    <title slot="title" style="font-size: 32rpx;color: #333333;font-weight: bold;">{{isExpandedDetailSslu ?  '诉讼与请求':'诉讼与请求'}}
+                    </title>
+                    <view slot='right-icon' style="width: 20rpx;height: 20rpx;">
+                      <image src="/static/images/youjiantuo-icon.png" mode="" />
+                    </view>
+                    <title slot="icon">
+                      <view class="line"> </view>
+                    </title>
+                    <view class="jfText">
+                      <view class="content-container">
+                        <!-- 文字内容 -->
+                        <view class="text-content {{isExpandedSsly ? 'expanded' : ''}}">
+                          {{petitionCodeList.ssqq || '暂无数据'}}
+                        </view>
+                      </view>
+                      <view class="ssquLine"></view>
+                      <view class="toggle-btn" bindtap="toggleExpandSsLy" hidden="{{!petitionCodeList.ssqq}}">
+                        {{isExpandedSsly ? '收起' : '查看全部'}}
+                        <van-icon class="ssquIcn" name="{{ isExpandedSsly ?'/static/images/up-jiantou@2x.png' : '/static/images/arrow-down-icon-d@2x.png' }}" />
+                      </view>
+                    </view>
+                  </van-collapse-item>
+                  <van-collapse-item custom-class="detailList" title="" name="3" bindtap="toggleDetaiTwo" style="height: 30rpx;">
+                    <title slot="title" style="font-size: 32rpx;color: #333333;font-weight: bold;">{{'当事人信息'}}
+                      <van-icon style="vertical-align: inherit;float: right;" name="{{ isExpandedDetailTwo ? '/static/images/up-jiantou@2x.png' :'/static/images/arrow-down-icon-d@2x.png'   }}" />
+                    </title>
+                    <title slot="icon">
+                      <view class="line"> </view>
+                    </title>
+                    <view>
+                    </view>
+                    <!--原告  -->
+                    <view wx:for="{{dsrYgList}}" wx:for-item="ygItem" wx:key="index">
+                      <text style="font-size:28rpx;color: black;font-weight: bold;margin-top: 30rpx;">{{ygItem.ssdw}}</text>
+                      <view class="name">
+                        <view> 当事人类型</view>
+                        <view class="textAjxq">
+                          {{ dsrLx[ygItem.dsrlx] || '自然人'}}
+                        </view>
+                      </view>
+                      <view class="name">
+                        <view style="padding-right: 130rpx;">姓名</view>
+                        <view class="textAjxq">{{ygItem.name}}</view>
+                      </view>
+                      <view class="name">
+                        <view>联系方式</view>
+                        <view class="textAjxq" style="margin-right: 1rpx;">{{ygItem.phone||ygItem.phoneList[0]}}</view>
+                      </view>
+                      <view class="name">
+                        <view>证件类型</view>
+                        <view class="textAjxq">{{ygItem.zjzl==="1"?'居民身份证':(ygItem.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                      </view>
+                      <view class="name">
+                        <view>证件号码</view>
+                        <view class="textAjxq">{{ygItem.zjhm|| ''}}</view>
+                      </view>
+                      <view class="names">
+                        <view>所在地址</view>
+                        <view class="textAjxq">{{ygItem.addressStr|| ''}}</view>
+                      </view>
+                      <view wx:if="{{ygItem.dsrlx =='1' }}">
+                        <view class="name">
+                          性别
+                          <view class="textAjxq">{{ygItem.xb =='1'?'男':'女' }}</view>
+                        </view>
+                        <view class="name">
+                          民族
+                          <view class="textAjxq">{{ygItem.mz|| '汉族'}}</view>
+                        </view>
+                        <view class="name">
+                          出生日期
+                          <view class="textAjxq">{{ygItem.gjs || ''}}</view>
+                        </view>
+                      </view>
+                      <view wx:if="{{ygItem.dsrlx =='2'}}">
+                        <view class="name">
+                          法定代表人
+                          <view class="textAjxq">{{ygItem.gjs || ''}}</view>
+                        </view>
+                        <view class="name">
+                          联系方式：
+                          <view style="color: black;margin-right: 30rpx;">{{ygItem.phone||ygItem.phoneList[0]}}</view>
+                        </view>
+                        <view class="name">
+                          证件类型
+                          <view class="textAjxq">{{ygItem.zjzl==="1"?'居民身份证':(ygItem.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                        </view>
+                        <view class="name">
+                          证件号码
+                          <view class="textAjxq">{{ygItem.zjhm|| ''}}</view>
+                        </view>
+                      </view>
+                      <view wx:if="{{ygItem.dsrlx ==='3' }}">
+                        <view class="name">
+                          负责人
+                          <view class="textAjxq">{{ygItem.fddbr }}</view>
+                        </view>
+                        <view class="name">
+                          联系方式
+                          <view style="color: black;margin-right: 30rpx;">{{ygItem.phone||ygItem.phoneList[0]}}</view>
+                        </view>
+                        <view class="name">
+                          证件类型
+                          <view class="textAjxq">{{ygItem.lx==="1"?'居民身份证':(ygItem.lx==="2"?'组织机构代码':'统一信用代码')}}</view>
+                        </view>
+                        <view class="name">
+                          证件号码
+                          <view class="textAjxq">{{ygItem.zjhm || ''}}</view>
+                        </view>
+                        <view wx:if="{{ygItem.dsrlx ==='2'}}">
+                          <view class="name">
+                            法定代表人
+                            <view class="textAjxq">{{ygItem.gjs || ''}}</view>
+                          </view>
+                          <view class="name">
+                            联系方式
+                            <view style="color: black;margin-right: 30rpx;">{{ygItem.phone||ygItem.phoneList[0]}}</view>
+                          </view>
+                          <view class="name">
+                            证件类型
+                            <view class="textAjxq">{{ygItem.zjzl==="1"?'居民身份证':(ygItem.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                          </view>
+                          <view class="name">
+                            证件号码
+                            <view class="textAjxq">{{ygItem.zjhm|| ''}}</view>
+                          </view>
+                        </view>
+
+                      </view>
+                      <van-divider />
+                      <view wx:if="{{ygItem.oaDlrList.length>0}}">
+                        <view wx:for="{{ygItem.oaDlrList}}" wx:key="index">
+                          <view class="name">
+                            代理人名称
+                            <view class="textAjxq">{{item.name|| ''}}</view>
+                          </view>
+                          <view class="name">
+                            联系方式
+                            <view class="textAjxq">{{item.phone}}</view>
+                          </view>
+                          <view class="name">
+                            证件类型
+                            <view class="textAjxq">{{item.zjzl==="1"?'居民身份证':(item.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                          </view>
+                          <view class="name">
+                            证件号码
+                            <view class="textAjxq">{{item.zjhm || ''}}</view>
+                          </view>
+                          <view style="margin-top: 30rpx;" wx:key="index">
+                            <!-- <view class="name">
+                              民族：
+                              <view class="textAjxq">{{item.mz|| ''}}</view>
+                            </view> -->
+                            <!-- <view class="dividerSty"></view> -->
+                          </view>
+                        </view>
+                      </view>
+                      <view class="fgxGy" wx:if="{{ygItem.oaDlrList.length>1}}"> </view>
+                    </view>
+
+                    <!--被告  -->
+                    <view class="dsrbg" wx:if="{{isExpandedDetailTwo}}" wx:for="{{dsrBgList}}" wx:for-item="ygItem" wx:key="index">
+                      <!-- <view class="fgxGy"> </view> -->
+                      <view class="ssdwSty">{{ygItem.ssdw}}</view>
+                      <view class="name">
+                        当事人类型
+                        <view class="textAjxq">{{dsrLx[ygItem.dsrlx]
+                       || '自然人'}}</view>
+                      </view>
+                      <view class="name">
+                        姓名
+                        <view class="textAjxq">{{ygItem.name || ygItem.fddbr}}</view>
+                      </view>
+                      <view class="name">
+                        联系方式
+                        <view class="textAjxq">{{ygItem.phone|| ygItem.phoneList[0] || ygItem.phoneNumber}}</view>
+                      </view>
+                      <view class="name">
+                        证件类型
+                        <view class="textAjxq">{{ygItem.zjzl==="1"?'居民身份证':(ygItem.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                      </view>
+                      <view class="name">
+                        证件号码
+                        <view class="textAjxq">{{ygItem.zjhm|| ''}}</view>
+                      </view>
+                      <view class="name">
+                        地址
+                        <view class="textAjxq">{{ygItem.addressStr|| ''}}</view>
+                      </view>
+                      <view class="name" wx:if="{{ygItem.dsrlx ==1}}">
+                        性别
+                        <view class="textAjxq">{{ygItem.xb =='0'?'女':'男'}}</view>
+                      </view>
+                      <view class="name" wx:if="{{ygItem.mz}}">
+                        民族
+                        <view class="textAjxq">{{ygItem.mz}}</view>
+                      </view>
+                      <view class="name" wx:if="{{ygItem.csrq}}">
+                        出生日期
+                        <view class="textAjxq">{{ygItem.csrq}}</view>
+                      </view>
+                      <van-divider wx:if="{{ygItem.oaDlrList}}" />
+                      <view wx:if="{{ygItem.oaDlrList}}" wx:key="index">
+                        <view wx:for="{{ygItem.oaDlrList}}">
+                          <view class="name">
+                            代理人名称
+                            <view class="textAjxq">{{item.name}}</view>
+                          </view>
+                          <view class="name">
+                            联系方式
+                            <view class="textAjxq">{{item.phone || ''}}</view>
+                          </view>
+                          <view class="name">
+                            证件类型
+                            <view class="textAjxq">{{item.zjzl==="1"?'居民身份证':(item.zjzl==="2"?'组织机构代码':'统一信用代码')}}</view>
+                          </view>
+                          <view class="name">
+                            证件号码
+                            <view class="textAjxq">{{item.zjhm || ''}}</view>
+                          </view>
+                          <view class="textAjxq" wx:key="index">
+                            <view class="name">
+                              民族：
+                              <view class="textAjxq">{{item.mz || ''}}</view>
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+                      <!-- <van-divider /> -->
+                    </view>
+                  </van-collapse-item>
+                </van-collapse>
+              </scroll-view>
+            </van-tab>
+            <van-tab title='调解记录'>
+              <view wx:if="{{caseClosedList.length > 0 || applyRecords.length > 0}}">
+                <view>
+                  <view class="apply_centent">
+                    <view wx:for="{{ applyRecords }}" wx:for-item="itemName" wx:key="index" class="nav_list" bind:tap="handleLink" data-item="{{itemName}}">
+                      <view class="list_ah">
+                        <view class="time_content">
+                          <image class="time_icon" src="../../static/images/time-icon.png"></image>
+                          <view class="ah_text">
+                            {{ utils.slice(itemName.oaMediation.mediationTime)}}-{{utils.sliceLast(itemName.oaMediation.mediationEndTime)}}
+                          </view>
+                        </view>
+                        <view wx:if="{{itemName.oaMediation.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                          调解成功
+                        </view>
+                        <view wx:elif="{{itemName.oaMediation.letterProcessOption == '2'}}" class="aj_type" style="color: #EA3323;">
+                          调解失败
+                        </view>
+                        <view wx:else class="aj_type" style="color: #848484;">
+                          未调解
+                        </view>
+                      </view>
+                      <view class="aj_dsr">
+                        <view class="aj_dsr_centent">
+                          <view class="dsr_name">
+                            参与人：{{itemName.oaMediation.dsrstr}}
+                          </view>
+                          <view class="ah_type ah_xx" wx:if="{{itemName.oaMediation.mediationWay == '1'}}">线下</view>
+                          <view class="ah_type ah_sp" wx:else>视频</view>
+                        </view>
+                      </view>
+                      <view class="aj_addres">
+                        <view class="addres">
+                          <view wx:if="{{itemName.oaMediation.mediationWay == '1'}}">
+                            调解地点：{{itemName.oaMediation.mediationAddress}}
+                          </view>
+                        </view>
+                        <view class="link_deti">查看详情
+                          <image src="/static/images/jaintou-b@2x.png" mode="" class="detail_jt" />
+                        </view>
+                      </view>
+                    </view>
+                    <!-- 已结案列表 -->
+                    <view wx:if="{{roleChange==0}}" wx:for="{{ caseClosedList }}" wx:for-item="itemC" wx:key="index" class="case_closed_list">
+                      <view class="closed_list_title">
+                        <view class="closed_sp">
+                          <view class="closed_line"></view>
+                          <view class="closed_text">结案审批</view>
+                        </view>
+                        <view wx:if="{{itemC.reviewResult == '1'}}" class="closed_type" style="background-color: #E5FBF1;color: #1BAB6A;">同意</view>
+                        <view wx:elif="{{itemC.reviewResult == '2'}}" class="closed_type" style="background-color: #ccc;color: #323233;">退回</view>
+                        <view wx:else class="closed_type" style="background-color: #ffe8c5;color: #fa9835;">待审批</view>
+                      </view>
+                      <view class="closed_time">
+                        申请时间: {{itemC.createDate}}
+                      </view>
+                      <view class="closed_dsr">
+                        <view class="closed_dsr_centent">
+                          <view class="dsr_name">
+                            参与人：{{itemC.mediationDsrStr}}
+                          </view>
+                          <view wx:if="{{itemC.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                            调解成功
+                          </view>
+                          <view wx:else class="aj_type" style="color: #EA3323;">
+                            调解失败
+                          </view>
+                        </view>
+                      </view>
+                      <view wx:if="{{isElosed}}" style="width: 100%;">
+                        <view class="tiao_jie_sussess">
+                          <view class="mediation_title">
+                            <view class="closed_text_title">
+                              <view class="resultTiao">调解情况</view>
+                            </view>
+                            <van-divider class="mediation_title_divider" />
+                          </view>
+                          <view class="mediation_form">
+                            <view class="mediation_status">
+                              <text style="color: #F95566;"> * </text>
+                              <view>调解结果</view>
+                              <view wx:if="{{itemC.letterProcessOption == '1'}}" class="mediation_status_text" style="color:#41c88B">
+                                调解成功
+                              </view>
+                              <view wx:else class="mediation_status_text" style="color:#EA3323">
+                                调解失败
+                              </view>
+                            </view>
+                            <view class="mediation_status_type">
+                              <text style="color: #F95566;"> * </text>
+                              结案方式
+                            </view>
+                            <view class="mediation_status_type_text">
+                              {{itemC.banxinMode}}
+                            </view>
+                            <view class="mediation_cond">
+                              <text style="color: #F95566;"> * </text>
+                              调解情况
+                            </view>
+                            <view class="mediation_cond_text">
+                              {{itemC.banxinComment}}
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+                      <!-- 收起 -->
+                      <view class="closed_up" bindtap="handleOpen">
+                        <title slot="title" class="closed_up_doup">{{isElosed ? '收起': '查看调解结果详情'}}
+                        </title>
+                        <van-icon style="vertical-align: inherit;margin:-6rpx 0 0 6rpx;" name="{{ isElosed ?'/static/images/up-jiantou@2x.png': '/static/images/arrow-down-icon-d@2x.png'  }}" />
+                      </view>
+
+                      <view class="closed_footer">
+                        <view wx:if="{{itemC.reviewResult}}" data-item="{{itemC}}" class="footer_sp" bind:tap="handleSpPop">查看审批详情</view>
+                        <view wx:if="{{!itemC.reviewResult}}"></view>
+                        <view class="footer_tj" bind:tap="handelLinkTj" data-item="{{itemC}}">查看调解记录 >></view>
+                      </view>
+                    </view>
+                    <!-- 申请结案 -->
+                    <view wx:if="{{applyRecords.length > 0}}" class="sqju">
+                      <button wx:if="{{roleChange==0}}" class="jaBtn" bind:tap="sqjaBtnPop">申请结案</button>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else style="padding-bottom: 190rpx;">
+                <empty message='-暂无调解记录-' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+
+            </van-tab>
+          </van-tabs>
+        </van-tab>
+        <van-tab title="互动留言">
+          <van-tabs tab-active-class="liuyanListHd" nav-class='hdlySty' v-model="active" style="border-radius: 30px;">
+            <van-tab title="留言区" title-style="font-size:32rpx ">
+              <view style="height: 750rpx; ">
+                <empty message='暂无留言' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+            </van-tab>
+            <van-tab title="调解室">
+              <view style="height: 750rpx; ">
+                <empty message='暂无调解' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+            </van-tab>
+            <van-tab title="专享对话">
+              <view style="height: 750rpx; ">
+                <empty message='暂无对话' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+              </view>
+              <view>
+              </view>
+            </van-tab>
+          </van-tabs>
+        </van-tab>
+      </view>
+    </van-tabs>
+  </view>
+  <view>
+  </view>
+</view>
+<!-- 删除弹窗 -->
+<dialog visible="{{modalVisible}}" title="提示" message="是否删除选中的文件？" bind:cancel="onModalCancel" bind:confirm="qsFileDel">
+</dialog>
+<van-popup round show="{{ showinfo }}" bind:close="onCloseTj">
+  <view class="tiaojieQing">
+    <view class="tjRaiod">
+      <view class="resultTiao">调解结果</view>
+      <view>
+        <van-icon name="/static/images/close-icon.png" bind:tap="onCloseTj" />
+      </view>
+    </view>
+    <van-divider />
+
+    <view class="jieguoInfo">
+      <text style="color: #F95566;">*</text>调解结果
+    </view>
+    <view class="checkboxGroup">
+      <van-radio-group direction="horizontal" value="{{letterProcessOption}}" bind:change="handleChange">
+        <van-radio name="1">调解成功
+        </van-radio>
+        <van-radio name="2" style="margin-left:90rpx">调解失败
+        </van-radio>
+      </van-radio-group>
+    </view>
+    <view class="jieguoInfoTow">
+      <text style="color: #F95566;">*</text>结案方式
+    </view>
+
+    <view>
+      <view class="btnResult" wx:if="{{letterProcessOption === '1'}}">
+        <view class="containers">
+          <view class="buttonGroup ">
+            <view wx:for="{{buttonsSuccess}}" wx:key="index" value="22222" data-item="{{item}}" bindtap="handleClick" class="buttonWay" style="{{item === banxinMode ? 'background-color: #fff; color: #438FEB;border:2px solid #438feb;' : 'border:2px solid #fff; color: #323233;background: #f6f7f9'}}">
+              {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else>
+        <view class="container">
+          <view class="button-group">
+            <view wx:for="{{buttons}}" value="eeee" wx:key="index" data-item="{{item}}" bindtap="handleClick" class="buttonWay" style="{{item === banxinMode ? 'background-color: #fff; color: #438FEB;border:2px solid #438feb;' : 'border:2px solid #fff; color: #323233;background: #f6f7f9'}}">
+              {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="jieguoInfoTowResult">
+      结案方式
+    </view>
+    <input type="text" class="inputResult" value="{{ banxinMode }}" />
+    <view class="tjblText">
+      <view class="jieguoInfoTowResults">
+        调解笔录
+      </view>
+      <view class="containerTextArea" wx:if="{{tjjgFile==0}}">
+        <view data-item="{{item}}" class="wsUpload-tj" bind:tap="uploadFileTjqk">
+          <image src="/static/images/上传@2x.png" mode="" class="uploadImg" />
+          上传
+        </view>
+      </view>
+    </view>
+    <view class="{{tjjgFile==0? 'tjbuListCls': 'tjbuList'}}" wx:for="{{tjjgFile}}" wx:key="id">
+      <view style="display: flex;align-items: center;" wx:if="{{item.name}}">
+        <image src="/static/images/调解笔录@2x.png" alt="" class="tjbuImg" />
+        <view class="fileTjjg" data-item="{{item}}" bind:tap="tjblPdfPre">{{item.name}}</view>
+        <image src="/static/images/delete-icon@2x.png" alt="" data-item="{{item.id}}" data-deletable="{{item.deletable}}" class="tjbuImgDel" bind:tap="delBluFile" />
+      </view>
+    </view>
+    <view class="tjPetiton">
+      <text style="color: #F95566;">*</text>调解情况
+    </view>
+
+    <view class="container">
+      <textarea id="DIV" placeholder="请输入内容..." value="{{banxinComment}}" bind:input="handleInput">
+          <view class="word-count">{{currentLength}}/{{maxLength}}</view>
+        </textarea>
+      <view class="footerBtnSty">
+        <button class="tijiaoButton" bind:tap="handleSubmit">提交</button>
+        <button class="tijiaoButtonSub" bind:tap="clearRichText">清空</button>
+      </view>
+    </view>
+  </view>
+  <view style="z-index: 100;" wx:if="{{errorTost==true}}">
+    <Toast tj='1' message="提交失败! \n调解笔录和调解情况\n至少填写一项" />
+  </view>
+</van-popup>
+
+<van-popup custom-class='popSty' show="{{ show }}" bind:close="onClose">
+  <view style="background-color: #fff; padding: 0rpx 17rpx 15rpx;">
+    <view class="headSt">
+      <view class="sqtj">申请调解</view>
+      <view class="xianxias">
+        <van-icon name="/static/images/close-icon.png" bind:tap="noShowPopupClose" />
+      </view>
+    </view>
+    <text class="tjWay">*请选择调解方式</text>
+    <view class="xianxaiTiao">
+      <button class="btnOneXx" data-change="1" bind:tap="xxtjZhuanHuan" class="{{mediationWay==='1' ? 'xx-tj':'sp-tj'}}">线下调解</button>
+      <button class="btnTwoXx" data-change="2" bind:tap="sptjZhuanHuan" class="{{mediationWay==='2' ? 'xx-tj':'sp-tj'}}">视频调解</button>
+    </view>
+    <view style="height: 1rpx;background-color: #e1dfdf;" />
+  </view>
+  <view class="timeSty">
+    <view class="xianxiaDate">
+      <text class="tiaojieT">调解时间</text>
+      <view class="timeSelect">
+        <!-- 时间left弹窗 -->
+        <van-popup position="bottom" show="{{tjsjLeft}}">
+          <van-datetime-picker type="date" bind:cancel="tjsjLeftLeft" value="{{ currentDateTjsjLeft }}" bind:confirm="onInputTjsjLeft" min-date="{{ minDate }}" />
+        </van-popup>
+        <!-- right弹窗 -->
+        <van-popup position="bottom" show="{{tjsjRight}}">
+          <van-datetime-picker type="time" bind:cancel="tjsjLeftRight" value='{{currentDateRight }}' bind:confirm="onInputTjsjRight" />
+        </van-popup>
+        <!-- 时长 -->
+        <van-popup position="bottom" show="{{tjsjsc}}">
+          <van-picker show-toolbar="true" columns="{{timeHour}}" bind:confirm="onInputTjsjRightSc" bind:cancel="tjsjLeftRightSc" />
+        </van-popup>
+        <!-- 日期选择器，这里使用 mode="date"，不支持自定义选项展示 -->
+        <view class="tjsjLeft" value="{{date}}" bind:tap="bindDateChange">
+          <image src="/static/images/arrow-down-icon-l@2x.png" mode="" class="tjsjXiala" />
+          <view class="tjsjLeft">{{date || '请选择日期'}}</view>
+        </view>
+        <!-- 自定义选择器，模拟时间选择（实际上可以是任何自定义选项） -->
+        <view mode="selector" range="{{times}}" value="{{timeIndex}}" bind:tap="bindTimeChange">
+          <view class="dataList">{{timeIndex || '请选择时间'}}
+            <image src="/static/images/arrow-down-icon-l@2x.png" mode="" class="tjsjXialaRight" />
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="tioajieTow">
+      <text class="tiaojieTs">调解时长</text>
+      <view class="timeSelects">
+        <view value="{{timeIndexSc}}" bind:tap="bindTimeChanges">
+          <view class="dataLists">{{timeIndexSc || '请选择时长'}}
+            <image src="/static/images/arrow-down-icon-l@2x.png" mode="" class="tjsjXialaSc" />
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="tioajieTree" wx:if="{{mediationWay==='1'}}">
+      <text class="tiaojieTs">调解地点</text>
+      <view class="timeSelects">
+        <input mode="selector" column-class='pickerSty' size='large' range="{{locations}}" value="{{timeIndexCity}}" class="pickerTwo" placeholder="请填写" bind:change="timeChangeCity">
+        <view style="display:flex;justify-content: space-between;">
+          <view class="picker-value">{{timeIndexCity || '请选择'}}</view>
+          <view style="margin:22rpx 20rpx 0rpx 0rpx">
+            <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;background-color: #f2f2f2;" />
+          </view>
+        </view>
+        </input>
+      </view>
+    </view>
+
+  </view>
+  <view class="gxDsr">
+    <view style="font-size: 28rpx;">
+      勾选参与人：
+    </view>
+    <view bind:tap="qxCheckbox" data-status="{{openTwYg}}" style="color: #438feb;text-decoration-line: underline;font-size: 28rpx;padding-right: 4%;">
+      全选
+    </view>
+  </view>
+  <view class="ybList">
+    <view class="footerListFooterSty">
+      <view class='yuangao'>
+        <view class="nameYuan">| <text class="yuanText">原告</text></view>
+        <view class="txetBox" wx:for="{{yuanPensonListDate}}" wx:key="personCode">
+          <view>
+            <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChangeSixOpenTwYg" value="{{openTwYg}}" class="checkBocx">
+              <view class="ygwzYs">{{item.personName}}</view>
+            </van-checkbox>
+          </view>
+          <view class="allText" wx:if="{{item.dlrList}}"> 全选</view>
+          <!--  -->
+          <view>
+            <view class="dailiPensonSty" wx:if="{{item.dlrList}}">
+              <view class="dailiPenson"> 代理人:</view>
+              <view wx:for="{{item.dlrList}}" wx:key="personCode">
+                <view class="checkboxGroup">
+                  <van-checkbox data-change="{{item}}" value="{{item.dlrList.checked}}" name="a" style="font-weight: 400;font-size: 26rpx;color: #262626;" value="{{resultThrr}}" bind:change="onChangesTwoXia">{{item.personName}}
+
+                  </van-checkbox>
+                </view>
+              </view>
+            </view>
+          </view>
+          <van-divider />
+        </view>
+      </view>
+    </view>
+
+    <view class="beigaoSty">
+      <view class='yuangao'>
+        <view class="nameYuan">| <text class="yuanText">被告</text></view>
+        <view wx:for="{{beiPensonListDate}}" wx:key="personCode">
+          <view class="txetBox">
+            <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChangeSixOpenTw" value="{{openTw}}" class="checkBocx">
+              <view class="ygwzYs">{{item.personName}}</view>
+
+            </van-checkbox>
+            <view class="allText" wx:if="{{item.dlrList}}"> 全选</view>
+            <!--  -->
+          </view>
+          <view class="dailiPenson" wx:if="{{item.dlrList}}">
+            <view class="dlPen">
+              <view style="margin-right: 20rpx;font-size: 26rpx;color: #262626;"> 代理人:</view>
+              <van-checkbox data-text="{{item}}" bind:change="onChangesTwo" value="{{openTwDl}}" class="checkBocx">{{item.dlrList[0].personName}}
+              </van-checkbox>
+            </view>
+            <view>
+            </view>
+          </view>
+          <van-divider />
+        </view>
+        <!-- <view class="dailiPensonSty" wx:if="{{item.oaMediationDsrList}}">
+          <text class="dailiPenson"> 代理人:</text>
+          <view style="margin-left: 40rpx;">
+            <view direction='horizontal'>
+              <van-checkbox bind:change="onChangesTwoDai" value="{{ resultTwoDai }}" name="a"  style="font-weight: 400;font-size: 26rpx;color: #262626;">123
+                <image slot="icon" src="{{resultTwoDai?activeIcon:inactiveIcon}}" style="width: 35rpx;height: 35rpx;" />
+              </van-checkbox>
+            </view>
+          </view>
+        </view> -->
+      </view>
+    </view>
+  </view>
+  <button class="btnXianxia" bind:tap="noShowPopup">保存</button>
+  <!-- / -->
+
+</van-popup>
+<van-dialog width="622rpx" overlay confirm-button-color="white" confirm-button-class="confirmButton" confirmButtonText="我知道了" bind:confirm="dialogConfirm" use-slot id="van-dialog" title="" show="{{ DialogShow }}" bind:close="onClose">
+  <view>
+    <image src="/static/images/gou-icon@2x.png" class="diaSty" mode="" />
+    <view class="dialogSave">保存成功</view>
+    <view class="textSee">生成申请记录请前往<text style="color: #1667c9;">[调解详情-调解记录]</text>查看 </view>
+  </view>
+</van-dialog>
+<!-- 审批弹窗 -->
+<van-popup round show="{{showSpPop}}" custom-style="border-radius: 10rpx" bind:close="onCloseSp">
+  <view class="sp_pop">
+    <view class="sp_pop_title">
+      <view class="pop_title_text">审批结果</view>
+      <view>
+        <van-icon name="/static/images/close-icon.png" bind:tap="onClosePop" />
+      </view>
+    </view>
+    <view class="sp_pop_centent">
+      <view class="sp_pop_status">
+        <text style="color: #F95566;"> * </text>
+        <view>调解结果</view>
+        <view wx:if="{{spDetail.reviewResult == '1'}}" class="mediation_status_text" style="color:#41c88B">
+          同意
+        </view>
+        <view wx:if="{{spDetail.reviewResult == '2'}}" class="mediation_status_text" style="color:#323233">
+          退回
+        </view>
+      </view>
+      <view class="sp_pop_cond">
+        <text style="color: #F95566;"> * </text>
+        审批意见
+      </view>
+      <view class="sp_pop_cond_text">
+        {{spDetail.banjieComment}}
+      </view>
+    </view>
+  </view>
+</van-popup>

@@ -1,0 +1,53 @@
+/* pages/dsrPensonInfo/pensonInfo.wxss */
+.cellPage {
+  padding: 0rpx 10rpx;
+}
+
+.cellAll {
+  height: 20rpx !important;
+}
+
+.valueSty {
+  color: #000000 !important;
+  font-size: 32rpx !important;
+}
+
+.cellName {
+  color: #323233;
+  font-size: 32rpx;
+  /* padding: 30rpx; */
+}
+
+.van-cell {
+  padding: 49rpx 0rpx !important;
+  border-bottom: 1rpx solid #e1dfdf !important;
+  border-top: 0rpx !important;
+}
+
+.changePage {
+  display: flex;
+  justify-content: center;
+  margin-top: 82rpx;
+ 
+}
+
+.chengaInfo {
+  width: 552rpx;
+  height: 90rpx;
+  background-color: #438feb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  border-radius: 8rpx;
+}
+.qmSty{
+  width: 150rpx;
+  height: 130rpx;
+  /* transform: rotate(180deg); */
+  object-fit: cover;
+  margin-bottom: 130rpx;
+  position:absolute;
+  right: 0rpx;
+  top: 10rpx;
+}

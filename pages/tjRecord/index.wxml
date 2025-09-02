@@ -1,0 +1,83 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="调解记录"></custon-bar>
+<view class="body_tj_record">
+  <view wx:if="{{petitionCodeList != undefined}}" class="send">
+    <view class="fir">
+      <view>
+        <view wx:if="{{roleChange == 0}}" class="sendLoding" style="background-color: {{petitionStatusBgc[petitionCodeList.logicStatus]}};color: {{petitionStatusColor[petitionCodeList.logicStatus]}};">
+          {{petitionStatus[petitionCodeList.logicStatus]}}
+        </view>
+        <view wx:if="{{roleChange == 2}}" class="sendLoding" style="background-color: {{petitionDsrStatusBgc[petitionCodeList.logicStatus]}};color: {{petitionDsrStatusColor[petitionCodeList.logicStatus]}};">
+          {{petitionDsrStatus[petitionCodeList.logicStatus]}}
+        </view>
+      </view>
+      <view wx:if="{{petitionCodeList.petitionStatus != '4' }}" style="font-size: 24rpx;font-weight: 600; margin: 21rpx 0rpx 0 0rpx;">
+        <!-- 已经审理 -->
+        <text wx:if="{{roleChange == 0}}">剩余期限 </text>
+        <text wx:if="{{roleChange == 2}}">已审理 </text>
+        <text wx:if="{{roleChange == 0}}" style="color: #438FEB;">{{petitionCodeList.qx || '0'}}</text>
+        <text wx:if="{{roleChange == 2}}" style="color: #438FEB;">{{petitionCodeList.slDays || '0'}}</text>
+        天
+      </view>
+    </view>
+    <view class="twd">
+      案号：{{petitionCodeList.ah || ''}}
+    </view>
+    <view class="trs">
+      <!-- 案由：合资、合作开发发地产合同纠纷 -->
+      案由：{{petitionCodeList.aynr || ''}}
+    </view>
+    <view class="fors">
+      <view class="songdaPenson">标的数额：{{petitionCodeList.ssbd || ''}}</view>
+    </view>
+    <view style="color: #676767;  font-size: 26rpx;">
+      <view style="margin-top:26rpx">收案时间：<text wx-if="{{petitionCodeList.sarq}}" style="color:#070707;margin-left: 6rpx;">{{ tools.cutOut(petitionCodeList.sarq)}}</text></view>
+    </view>
+  </view>
+  <view>
+    <view class="tj_title">
+      <view class="tj_title_line"></view> 
+      <view>调解记录</view>
+    </view>
+    <view wx:if="{{petitionCodeList != undefined}}" class="apply_centent">
+      <view wx:for="{{ applyRecords }}" wx:for-item="itemName" wx:key="index" class="nav_list" data-item="{{itemName}}">
+        <view class="list_ah">
+          <view class="time_content">
+             <image class="time_icon" src="../../static/images/time-icon.png"></image>
+             <view class="ah_text">
+                {{ utils.slice(itemName.oaMediation.mediationTime)}}-{{utils.sliceLast(itemName.oaMediation.mediationEndTime)}}
+             </view>
+           </view>
+           <view wx:if="{{itemName.oaMediation.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+              调解成功
+           </view>
+          <view wx:elif="{{itemName.oaMediation.letterProcessOption == '2'}}" class="aj_type" style="color: #EA3323;">
+              调解失败
+          </view>
+          <view wx:else class="aj_type" style="color: #848484;">
+            未调解
+          </view>
+        </view>
+        <view class="aj_dsr">
+          <view class="aj_dsr_centent">
+            <view class="dsr_name">
+              参与人：{{itemName.oaMediation.dsrstr}}
+           </view>
+          <view class="ah_type ah_xx" wx:if="{{itemName.oaMediation.mediationWay == '1'}}">
+            线下
+          </view>
+         <view class="ah_type ah_sp" wx:else>视频</view>
+         </view>
+         <view class="aj_addres">
+           <view class="addres">
+             <view wx:if="{{itemName.oaMediation.mediationWay == '1'}}">调解地点：{{itemName.oaMediation.mediationAddress}}
+           </view>
+          </view>
+            <view class="link_deti" data-item="{{itemName}}" bind:tap="handleLookDe">查看详情 > </view>
+            </view>
+          </view>
+       </view>
+    </view>
+  </view>
+</view>

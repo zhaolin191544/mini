@@ -1,0 +1,42 @@
+<!--pages/dsrClbc/index.wxml-->
+<custon-bar title="补充材料"></custon-bar>
+<view>
+  <view class="listLacl" wx:if="{{lianFile.length>0}}">
+    <view class="twoTab" wx:for="{{lianFile}}" wx:key="id">
+      <view class="clToo">
+        <view class="timeLacl">
+          <view>
+            <view class="lianFile"> </view>
+            <view class="laclText">{{item.name}}</view>
+          </view>
+          <view wx:if="{{!item.isSignFloder}}">
+            <button data-item="{{item}}" class="wsUpload" bind:tap="uploadFileTjy">
+              <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+              上传
+            </button>
+          </view>
+        </view>
+        <view class="text" wx:for="{{item.children}}" wx:key="id" wx:for-item="itemChildren">
+          <navigator open-type="navigate" url="/pages/dsrTjFile/index?fileName={{itemChildren.name}}&url={{itemChildren.url}}&fileId={{itemChildren.id}}&petition={{petitionCodeClbc}}&uploadId={{itemChildren.uploadId}}" data-item="{{item}}" class="fileLeft">
+            <view class="headText">
+              <image src="/static/images/Clip path group@2x.png" mode="" class="imgSty" />
+            </view>
+            <view class="fileFirst" bind:tap="clbcTz"> {{itemChildren.name ? itemChildren.name:'暂无材料' }}</view>
+          </navigator>
+          <view class="deleSty">
+            <view>
+              <image src="/static/images/delete-icon@2x.png" mode="" class="imgStyRight" />
+            </view>
+            <view class="deleteFile" data-id="{{itemChildren}}" bind:tap="fileBcDe"> 删除</view>
+          </view>
+          <view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else style="margin-top: 178rpx;">
+    <empty message='暂无材料' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+  </view>
+
+</view>

@@ -1,0 +1,176 @@
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="审批详情"></custon-bar>
+<view class="dateInfo">
+  <!-- 调解详情 -->
+  <view wx:if="{{mediationDetail != undefined}}" class="sends">
+    <view class="fir">
+      <view class="sendLoding" style="background-color: {{petitionStatusBgc[mediationDetail.logicStatus]}};color: {{petitionStatusColor[mediationDetail.logicStatus]}};">{{petitionStatus[mediationDetail.logicStatus]}}</view>
+      <view wx:if="{{mediationDetail.petitionStatus != '4' }}" style="font-size: 24rpx;font-weight: 500; margin: 0rpx 0rpx ;font-family: Source Han Sans CN, Source Han Sans CN;font-weight: 500">
+        剩余期限
+        <text style="color: #438FEB;">{{mediationDetail.qx}}</text>
+        天
+      </view>
+    </view>
+    <view class="tw">
+      案号：{{ mediationDetail.ah }}
+    </view>
+    <view class="tr">
+      案由：{{mediationDetail.aynr || ''}}
+    </view>
+    <view class="for">
+      标的数额：{{mediationDetail.ssbd || ''}}
+    </view>
+    <view style="color: #676767;  font-size: 26rpx;">
+      <view style="margin-top:26rpx">收案时间：<text wx:if="{{mediationDetail.sarq}}" style="color:#070707;margin-left: 6rpx;">{{tools.cutOut(mediationDetail.sarq)}}</text></view>
+    </view>
+    <!-- <van-divider />
+    <view>
+     <image src="/static/images/组 6026@2x.png" class="imgList" mode="" />
+      <text class="tjyDdMz">调解时间：{{mediationDetail.oaMediation.mediationTime}}</text> 
+    </view>
+    <van-divider />
+    <view>
+      <image src="/static/images/组 6027@2x.png" class="imgList" mode="" />
+      <text class="tjyDdMz">调解地点：{{mediationDetail.oaMediation.mediationAddress}}</text>
+    </view>
+    <van-divider />
+    <view>
+      <image src="/static/images/组 6028@2x.png" class="imgList" mode="" />
+      <text class="tjyMz">调解员:{{ mediationDetail.assigned.userName}}</text>
+    </view> -->
+    <view>
+    </view>
+  </view>
+ <!-- 调解情况 -->
+   <view wx:if="{{mediationDetail != undefined}}" class="case_closed_list">
+      <view class="closed_list_title">
+        <view class="closed_sp">
+          <view class="closed_line"></view>
+          <view class="closed_text">结案审批</view>
+        </view>
+      <view wx:if="{{mediationDetail.oaBanxin.reviewResult == '1'}}" class="closed_type" style="background-color: #E5FBF1;color: #1BAB6A;">同意</view>
+         <view wx:elif="{{mediationDetail.oaBanxin.reviewResult == '2'}}" class="closed_type" style="background-color: #ccc;color: #323233;">退回</view>
+          <view wx:else class="closed_type"style="background-color: #ffe8c5;color: #fa9835;">待审批</view>
+          </view>
+           <view class="closed_time">
+           <view>
+              申请时间：{{mediationDetail.oaBanxin.updateDate}}
+           </view>
+            <view wx:if="{{mediationDetail.oaBanxin.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                 调解成功
+            </view>
+            <view wx:else class="aj_type" style="color: #EA3323;">
+              调解失败
+            </view>
+            </view>
+           <view style="width: 100%;">
+                  <view class="tiao_jie_sussess">
+                    <view class="mediation_title">
+                        <view class="closed_text_title">
+                          <view class="resultTiao">调解情况</view>
+                        </view>
+                        <van-divider class="mediation_title_divider" />
+                    </view>
+                    <view class="mediation_form">
+                      <view class="mediation_status">
+                        <text style="color: #F95566;"> * </text>
+                        <view>调解结果</view>
+                        <view wx:if="{{mediationDetail.oaBanxin.letterProcessOption == '1'}}" class="mediation_status_text" style="color:#41c88B">
+                        调解成功
+                        </view>
+                        <view wx:else class="mediation_status_text" style="color:#EA3323">
+                        调解失败
+                        </view>
+                      </view>
+                      <view class="mediation_status_type">
+                        <text style="color: #F95566;"> * </text>
+                        结案方式
+                      </view>
+                      <view class="mediation_status_type_text">
+                        {{mediationDetail.oaBanxin.banxinMode}}
+                      </view>
+                      <view class="mediation_cond">
+                        <text style="color: #F95566;"> * </text>
+                        调解情况
+                      </view>
+                      <view class="mediation_cond_text">
+                        {{mediationDetail.oaBanxin.banxinComment}}
+                      </view>
+                    </view>
+                  </view>
+    </view>
+  </view>
+  <!-- 申请结案 -->
+  <view wx:if="{{mediationDetail != undefined}}" class="sqju">
+    <button wx:if="{{mediationDetail.petitionStatus == '3' && dept}}" class="jaBtn" bind:tap="handleSpPop">结案审批</button>
+    <button wx:if="{{mediationDetail.petitionStatus != '3'}}" class="jaBtn" bind:tap="handleSpPopXq">查看审批详情</button>
+  </view>
+</view>
+<!-- 审批弹窗 -->
+<van-popup round show="{{showSpPopXq}}" custom-style="border-radius: 10rpx" bind:close="onCloseSpXq">
+   <view class="sp_pop">
+     <view class="sp_pop_title">
+        <view class="pop_title_text">审批结果</view>
+        <view>
+          <van-icon name="/static/images/close-icon.png" bind:tap="onCloseSpXq" />
+        </view>
+      </view>
+      <view class="sp_pop_centent">
+        <view class="sp_pop_status">
+           <text style="color: #F95566;"> * </text>
+           <view>调解结果</view>
+           <view wx:if="{{mediationDetail.oaBanxin.reviewResult == '1'}}" class="mediation_status_text" style="color:#41c88B">
+             同意
+            </view>
+            <view wx:if="{{mediationDetail.oaBanxin.reviewResult == '2'}}" class="mediation_status_text" style="color:#323233">
+             退回
+           </view>
+        </view>      
+        <view class="sp_pop_cond">
+          <text style="color: #F95566;"> * </text>
+          审批意见
+        </view>
+        <view class="sp_pop_cond_text">
+          {{mediationDetail.oaBanxin.banjieComment}}
+        </view>
+      </view>
+   </view>
+</van-popup>
+<!-- 审批弹窗 -->
+<van-popup round show="{{showSpPop}}" custom-style="border-radius: 10rpx" bind:close="onCloseSp">
+   <view class="sp_pop">
+     <view class="sp_pop_title">
+        <view class="pop_title_text">审批结果</view>
+        <view>
+          <van-icon name="/static/images/close-icon.png" bind:tap="onCloseSp" />
+        </view>
+      </view>
+      <view class="sp_pop_centent">
+        <view class="sp_pop_status">
+           <text style="color: #F95566;"> * </text>
+           <view>审批结果</view>
+        </view>
+        <view class="checkboxGroup">
+        <van-radio-group direction="horizontal" style="margin-top:30rpx" value="{{reviewResult}}" bind:change="handleChange">
+          <van-radio  name="1">同意
+            <!-- <image slot="icon" src="{{reviewResult==='1'? icon.normal :icon.active}}" mode="" style="height: 35rpx;width: 35rpx;" /> -->
+          </van-radio>
+          <van-radio  name="2" style="margin-left:233rpx">退回
+            <!-- <image slot="icon" src="{{reviewResult==='2'? icon.normal :icon.active}}" mode="" style="height: 35rpx;width: 35rpx;" /> -->
+          </van-radio>
+        </van-radio-group>
+    </view>
+        <view class="sp_pop_cond">
+          <text style="color: #F95566;"> * </text>
+          审批意见
+        </view>
+        <view class="container">
+          <textarea id="DIV" placeholder="请输入内容..." value="{{banjieComment}}" bind:input="handleInput">
+            </textarea>
+          <view class="footerBtnSty">
+            <button class="tijiaoButton" bind:tap="handleSubmit">提交</button>
+          </view>
+        </view>
+      </view>
+   </view>
+</van-popup>

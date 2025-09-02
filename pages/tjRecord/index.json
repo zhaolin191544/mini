@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTitleText": "调解记录",
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

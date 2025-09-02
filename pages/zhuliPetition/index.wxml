@@ -1,0 +1,24 @@
+<wxs src="../../utils/tools.wxs" module="utils"></wxs>
+<!-- <view class="top_title_petition">
+  <view class="top_title">我的案件</view>
+  <image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+</view> -->
+<custon-bar title="我的案件" arr="1"></custon-bar>
+<view>
+  <view bindscrolltolower="loadMore" class="petitionBack">
+    <!-- <view class="topScroll">
+      <image src="/static/images/top-@2x.png" style="width: 86rpx;height: 86rpx;" bind:tap="ajlbTopClick" mode="" />
+    </view> -->
+    <!-- 头部搜索展示 -->
+    <view class="inputStyle">
+      <image class="tj_imgDsr" src="../../static/images/chazhao-icon@2x.png" bind:tap="handleClickSerch"></image>
+      <input class="tj_inputDsr" placeholder="请输入案号或姓名" bindinput="ZhuliSearchInfoFun" />
+      <view>
+      </view>
+    </view>
+    <view>
+      <my-list bind:getRefreInfo="getRefreInfo" containerHeight="10" initialData="{{initialData}}" pageSize="10" pageNo="1" pageMark="1" serachData="{{zhuliSearchinfo}}" />
+    </view>
+    <!-- 头部动态展示 -->
+  </view>
+</view>

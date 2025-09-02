@@ -1,0 +1,11 @@
+/* pages/dsrUpdateDetail/uploadDetail.wxss */
+.pageAll {
+  border-top: 1rpx solid #e2e2e2;
+  margin-top: 198rpx;
+  padding: 42rpx 0rpx 0rpx 37rpx;
+}
+
+.InfoDetail {
+  color: #323233;
+  font-size: 36rpx;
+}

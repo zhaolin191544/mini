@@ -1,0 +1,18 @@
+/* pages/register/index.wxss */
+
+.regist_btn {
+  width: 400rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  background-color: #438FEB;
+  color: white;
+  border-radius: 8rpx;
+  margin-top: 20rpx;
+  font-size: 36rpx;
+}
+
+.label_cls{
+  color: #323233 !important;
+  font-size: 28rpx !important;
+}
+

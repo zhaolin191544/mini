@@ -1,0 +1,45 @@
+<view class="top_title_petition">
+  <view style="font-size: 40rpx;">e助手</view>
+</view>
+<image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+<view class="dsr_centent">
+   <view class="dsr_tx {{!initFlag? 'dsr_tx_select': ''}}"> 
+     <image src="../../static/images/dsr_tx.png" mode=""/>
+     <view class="dsr_tx_sf">请选择登陆身份</view>
+   </view>
+   <view class="dsr_select">
+      <view class="select {{ active === '2' ? 'active' : ''}}" bind:tap="onSelectDsr">当事人</view>
+      <view class="select {{ active === '3' ? 'active' : ''}}" bind:tap="onSelectDlr">代理人</view>
+   </view>
+   <view wx:if="{{false}}">
+    <view class="paperwork_tilte">请填写您本人的身份信息</view>
+    <view class="paperwork_main">
+      <view class="paperwork_type">
+        <view>
+          <view>证件类型</view>
+          <view class="zj_arrow">
+            <image src="../../static/images/youjiantuo-icon.png" mode=""/>
+          </view>
+        </view>
+        <view class="paperwork_name">身份证</view>
+      </view>
+      <view class="paperwork_type">
+        <view>
+          <view>证件号码</view>
+        </view>
+        <view class="paperwork_name">
+          <input type="text" placeholder-class="placeholderClass"  placeholder="请输入证件号码" value="{{zjhm}}" bindinput="zjhmInput" />
+        </view>
+      </view>
+      <view class="paperwork_type paperwork_line">
+        <view>
+          <view>姓名</view>
+        </view>
+        <view class="paperwork_name">
+          <input type="text" placeholder-class="placeholderClass" placeholder="请输入姓名" value="{{name}}" bindinput="nameInput" />
+        </view>
+      </view>
+    </view>
+   </view>
+   <view class="der_login {{!initFlag? 'der_login_select': ''}}"  bind:tap="onLoginTo">{{initFlag ? '验证登陆' : '登陆'}}</view>
+</view>

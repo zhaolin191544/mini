@@ -1,0 +1,186 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/index",
+    "mp_ecard_sdk/index/index",
+    "pages/myPetition/index",
+    "pages/first/index",
+    "pages/profile/index",
+    "pages/notify/index",
+    "pages/message/index",
+    "pages/person/index",
+    "pages/textinfo/index",
+    "pages/calendar/index",
+    "pages/tjList/index",
+    "pages/spList/index",
+    "pages/tjCondition/index",
+    "pages/viewDetail/index",
+    "pages/tiaojieInfo/index",
+    "pages/myMessageInfo/index",
+    "pages/tjRecord/index",
+    "pages/paperwork/index",
+    "pages/dsrLaxx/index",
+    "pages/dsrDzqr/index",
+    "pages/dsrClbc/index",
+    "pages/dsrTjFile/index",
+    "pages/dsrQm/index",
+    "pages/newAddress/index",
+    "pages/dsrWsUpload/index",
+    "pages/dsrLogin/index",
+    "pages/zhuliMyTask/index",
+    "pages/zhuliKtList/index",
+    "pages/zhuliSendDetail/index",
+    "pages/zhuliPetition/index",
+    "pages/zhuliPetitionDetail/index",
+    "pages/zhuliTaskDetail/index",
+    "pages/zhuliMyKtCalendar/index",
+    "pages/dsrLaDetail/index",
+    "pages/zhuliPdfPre/index",
+    "pages/zhuliSedTaskDetail/index",
+    "pages/dsrMySending/index",
+    "pages/dsrLaSqXx/index",
+    "pages/dsrLaXz/index",
+    "pages/dsrPensonInfo/pensonInfo",
+    "pages/dsrSfYz/sfInfoYz",
+    "pages/dsrUpdateRecord/updateRecord",
+    "pages/dsrUpdateDetail/uploadDetail",
+    "pages/zhuliMyReview/index",
+    "pages/dzqrTransit/index",
+    "pages/pdfToImgPre/index",
+    "pages/pdfWebview/index",
+    "pages/dsrProblemFeed/index",
+    "pages/dsrFunUnusual/index",
+    "pages/dsrProWrite/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTextStyle": "black",
+    "backgroundColorTop": "#fafafa",
+    "backgroundColorBottom": "#fafafa",
+    "enablePullDownRefresh": true,
+    "onReachBottomDistance": 150,
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "custom": true,
+    "backgroundColor": "#fff",
+    "borderStyle": "white",
+    "color": "#787981",
+    "selectedColor": "#438FEB",
+    "list": [
+      {
+        "text": "首页",
+        "pagePath": "pages/home/index",
+        "iconPath": "/static/images/shouye-icon.png",
+        "selectedIconPath": "/static/images/home_active.png"
+      },
+      {
+        "text": "我的案件",
+        "pagePath": "pages/myPetition/index",
+        "iconPath": "/static/images/anjian-icon.png",
+        "selectedIconPath": "/static/images/anjian-icon-active.png"
+      },
+      {
+        "text": "我的调解",
+        "pagePath": "pages/calendar/index",
+        "iconPath": "/static/images/3-tiaojie-icon-b@2x.png",
+        "selectedIconPath": "/static/images/3-tiaojie-icon-l@2x.png"
+      },
+      {
+        "text": "我的申请",
+        "pagePath": "pages/spList/index",
+        "iconPath": "/static/images/4-shenhe-icon-b@2x.png",
+        "selectedIconPath": "/static/images/4-shenhe-icon-l@2x.png"
+      },
+      {
+        "text": "个人中心",
+        "pagePath": "pages/person/index",
+        "iconPath": "/static/images/user-icon.png",
+        "selectedIconPath": "/static/images/user-icon-active.png"
+      },
+      {
+        "text": "我的送达",
+        "pagePath": "pages/dsrMySending/index",
+        "iconPath": "/static/images/3-songda-icon-b@2x.png",
+        "selectedIconPath": "/static/images/3-songda-icon-l@2x.png"
+      },
+      {
+        "text": "地址确认",
+        "pagePath": "pages/dsrDzqr/index",
+        "iconPath": "/static/images/user-icon.png",
+        "selectedIconPath": "/static/images/user-icon-active.png"
+      },
+      {
+        "text": "我的案件",
+        "pagePath": "pages/zhuliPetition/index",
+        "iconPath": "/static/images/user-icon.png",
+        "selectedIconPath": "/static/images/user-icon-active.png"
+      },
+      {
+        "text": "我的任务",
+        "pagePath": "pages/zhuliMyTask/index",
+        "iconPath": "/static/images/renwu-icon-l@2x.png",
+        "selectedIconPath": "/static/images/renwu-icon-l@2x.png"
+      },
+      {
+        "text": "我的开庭",
+        "pagePath": "pages/zhuliMyKtCalendar/index",
+        "iconPath": "/static/images/fating-b@3x.png",
+        "selectedIconPath": "/static/images/fating-b@3x.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-image": "@vant/weapp/image/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-swipe-cell": "@vant/weapp/swipe-cell/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-radio": "@vant/weapp/radio/index",
+    "van-radio-group": "@vant/weapp/radio-group/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index",
+    "van-uploader": "@vant/weapp/uploader/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-action-sheet": "@vant/weapp/action-sheet/index",
+    "van-count-down": "@vant/weapp/count-down/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-steps": "@vant/weapp/steps/index",
+    "van-collapse": "@vant/weapp/collapse/index",
+    "van-collapse-item": "@vant/weapp/collapse-item/index",
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "van-dropdown-menu": "@vant/weapp/dropdown-menu/index",
+    "van-dropdown-item": "@vant/weapp/dropdown-item/index",
+    "van-calendar": "@vant/weapp/calendar/index",
+    "van-checkbox": "@vant/weapp/checkbox/index",
+    "van-checkbox-group": "@vant/weapp/checkbox-group/index",
+    "van-search": "@vant/weapp/search/index",
+    "van-empty": "@vant/weapp/empty/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-loading": "@vant/weapp/loading/index"
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    },
+    "scope.scanCode": {
+      "desc": "扫码"
+    }
+  },
+  "embeddedAppIdList": ["wx0e2cb0b052a91c92"],
+  "sitemapLocation": "sitemap.json"
+}

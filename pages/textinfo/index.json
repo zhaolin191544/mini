@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTitleText": "任务详情",
+  "navigationBarTextStyle":"white"
+}

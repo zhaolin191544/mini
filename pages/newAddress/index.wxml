@@ -1,0 +1,197 @@
+
+<custon-bar title="{{addTitle}}"></custon-bar>
+<view style="padding: 30rpx 30rpx 390rpx 30rpx; margin-top: 178rpx;" >
+  <view class="head">
+    <view class="geRenxx">
+      个人信息
+    </view>
+    <view class="mrAddress">
+      <van-checkbox value="{{ isMrdz }}" icon-size="30rpx" shape="square" bind:change="onChangeIsMrdz">默认地址</van-checkbox>
+    </view>
+  </view>
+  <view class="xxCardAll">
+    <view class="xxCard">
+      <van-cell-group>
+        <van-field value="{{ lxr }}" clearable required label="姓名" label-class='nameSty' placeholder="请输入..." custom-style="placeholderSty" clearable data-item="lxr" bind:change="onChangeSubmit" />
+        <van-field value="{{ sfzhm }}" clearable required label="身份证号码" clearable placeholder="请输入..." data-item="sfzhm" bind:change="onChangeSubmit" />
+        <van-field label="证件类型" value="{{zjnm}}" readonly bind:click-icon="onClickIcon">
+          <view slot="right-icon">
+            <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width: 32rpx;height: 32rpx;" />
+          </view>
+        </van-field>
+        <van-field value="{{ zjhm }}" clearable label="证件号码" placeholder="请输入..." data-item="zjhm" bind:change="onChangeSubmit" />
+      </van-cell-group>
+    </view>
+  </view>
+
+  <view class="sddz"> <text style="color: #FF0000;">*</text>确认送达地址</view>
+  <view class="qqSddz">
+    <van-cell-group border="{{false}}">
+      <view class="wxTh">
+        <van-checkbox value="{{ isWxsd }}" icon-size="30rpx" shape="square" data-item="isWxsd"  bind:change="onChangeSubmit">
+          微信（本微信号）
+        </van-checkbox>
+        <van-divider style="margin: 0; padding:0" />
+      </view>
+      <van-field value="{{ lxdh1 }}" clearable label="短信" required placeholder="请输入号码" label-class='sddzText' data-item="lxdh1"  bind:change="onChangeSubmit">
+        <view slot='left-icon' class="iconClss">
+          <van-checkbox value="{{ lxdhTrue }}" icon-size="30rpx" shape="square" data-item="lxdhTrue"  bind:change="onChangeSubmit"/>
+        </view>
+        <view slot="right-icon">
+          <button plain="true" style="color: #438FEB;" class="hqwxNumber" open-type="getPhoneNumber"
+            bind:getphonenumber="getPhoneNumber">
+            获取微信绑定手机号
+          </button>
+        </view>
+      </van-field>
+      <van-field  wx:for="{{phoneList}}" value="{{ item.phone }}" wx:key="index" clearable label="短信{{(index + 1) + 1 }}" placeholder="请输入号码" label-class='sddzText' input-class="inputSty" data-item="{{(index + 1) + 1 }}"  bind:change="onChangePhone" >
+        <view slot='left-icon' class="iconClssDx">
+          <view class="iconClssDxImage" bind:tap="handleAddPhone">
+            ＋
+          </view>
+        </view>
+      </van-field>
+      <van-field value="{{ dzyx }}" clearable label="电子邮箱" placeholder="请输入" label-class='sddzText' data-item="dzyx"  bind:change="onChangeDzyx">
+        <view slot='left-icon' class="iconClss">
+          <van-checkbox value="{{ dzyxTrue }}" icon-size="30rpx" shape="square"/>
+        </view>
+      </van-field>
+      <view class="wxTh deliver">
+        <van-checkbox value="{{ isSfsd }}" icon-size="30rpx" shape="square" data-item="isSfsd"  bind:change="onChangeSubmit">
+          司法送达网
+        </van-checkbox>
+        <view style="font-size: 26rpx;color: #438FEB;margin:0 20rpx;" bind:tap="onCopyClick">http://www.sfwssd.cn </view>
+        <text class='hlwqs'>*互联网签收</text>
+      </view>
+      <view class="wxTh" style="display: flex;align-items: center;">
+        <view slot='left-icon' class="iconClss">
+          <van-checkbox value="{{ isSfzy }}" icon-size="30rpx" shape="square" data-item="isSfzy"  bind:change="onChangeSubmit" />
+        </view>
+        <view>司法专邮</view>
+      </view>
+      <view wx:if="{{ isSfzy }}" class="sfzySty">
+        <view class="sfzySty_content">
+          <view class="sfzyList">
+            <view class="sjr">收件人</view>
+            <view class="inputStySjr">
+              <input type="text" value="{{sjr}}" placeholder="请输入姓名" class="inputxx"  data-item="sjr"  bind:change="onChangeSubmit"/>
+            </view>
+          </view>
+          <view class="sfzyLists">
+            <view class="sjr">手机号码</view>
+            <view class="inputStySjr">
+              <input type="text" value="{{sjrsjhm}}" placeholder="请输入号码" class="inputxx" data-item="sjrsjhm"  bind:change="onChangeSubmit"/>
+            </view>
+          </view>
+          <view class="sfzyListGrid">
+            <view class="address_text">
+              <view class="city_centent province">
+                <view>
+                    {{dzgj}}
+                  </view>
+                  <view>
+                    <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+                  </view>
+               </view>
+               <view class="city_centent province" bind:tap="onclickDzs">
+                  <view>
+                    {{dzs}}
+                  </view>
+                  <view>
+                    <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+                  </view>
+               </view>
+            </view>
+            <view class="address_text address_tow">
+              <view class="city_centent province" bind:tap="onclickDzcs">
+                <view>
+                   {{dzcs}}
+                  </view>
+                  <view>
+                    <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+                  </view>
+               </view>
+               <view class="city_centent province" bind:tap="onclickDzq">
+                  <view>
+                    {{dzq}}
+                  </view>
+                  <view>
+                    <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+                  </view>
+               </view>
+            </view>
+            <view class="sfzyLists">
+            <view class="sjr">详细地址</view>
+            <view class="inputStySjr">
+              <input type="text" value="{{dzxx}}" placeholder="请输入地址" class="inputxx"  data-item="dzxx"  bind:change="onChangeSubmit"/>
+            </view>
+          </view>
+          </view>
+        </view>
+      </view>
+    </van-cell-group>
+
+  </view>
+</view>
+<view class="footer_content">
+  <view class="footer_text">
+    <van-checkbox value="{{ checkedCon }}" icon-size="30rpx" shape="square" data-item="checkedCon"  bind:change="onChangeSubmit" style="margin-top: 26rpx;"></van-checkbox>
+    <view>我确认上栏送达地址和联系方式，确认了上栏送达方式，并保证所提供的 各项内容是无误的，有效的，如在诉讼过程中送达地址或联系方式发生变 化将及时通知法院。</view>
+  </view>
+  <view wx:if="{{checkedCon}}" class="footer_confirm confirm" bind:tap="saveAddress">
+    确认
+  </view>
+  <view wx:else class="footer_confirm be_confirm">
+    确认
+  </view>
+</view>
+<!-- 证件类型 -->
+<van-popup position="bottom" show="{{certificTrue}}">
+  <van-picker show-toolbar="true" columns="{{ zjzlDict }}" bind:confirm="onCertificPage" 
+  data-item='{"isBoolean":"certificTrue", "value":"zjnm"}' bind:cancel="cancelCertific" />
+</van-popup>
+<!-- 省份 -->
+<van-popup position="bottom" show="{{certificDzsTrue}}">
+  <van-picker show-toolbar="true" columns="{{ provinceList }}" bind:confirm="onCertificPage" 
+  data-item='{"isBoolean":"certificDzsTrue", "value":"dzs"}' bind:cancel="cancelCertific" />
+</van-popup>
+<!-- 城市 -->
+<van-popup position="bottom" show="{{certificdDzcsTrue}}">
+  <van-picker show-toolbar="true" columns="{{ cityList }}" bind:confirm="onCertificPage" 
+  data-item='{"isBoolean":"certificdDzcsTrue", "value":"dzcs"}' bind:cancel="cancelCertific" />
+</van-popup>
+<!-- 区 -->
+<van-popup position="bottom" show="{{certificdDzqTrue}}">
+  <van-picker show-toolbar="true" columns="{{ areaList }}" bind:confirm="onCertificPage" 
+  data-item='{"isBoolean":"certificdDzqTrue", "value":"dzq"}' bind:cancel="cancelCertific" />
+</van-popup>
+
+<van-popup custom-style="border-radius: 10rpx" show="{{privacyTrue}}" bind:close="onClosePrivacy">
+    <view class="inform_popup">
+      <view style="position: absolute; right:29rpx;top:38rpx;">
+        <image src="/static/images/close-icon.png" style="width: 48rpx;height: 48rpx;" bind:tap="onClosePrivacy" />
+      </view>
+      <view class="inform_title">告知事项</view>
+      <view style="font-size:24rpx;color: #323323;margin-top:40rpx">
+       <view class="inform_text"> 一、为便于当事人及时收到人民法院诉讼文书，
+        保证诉讼程序顺利进行，当事人应当如实提供确切
+        的送达地址或电子送达方式，代理人签署本确认
+        书，视为所代理的当事人进行确认。</view>
+       <view class="inform_text"> 二、为提高送达效率，在当事人同意的情况下，
+        人民法院将优先采用电子方式送达。判决书、载定
+        书、调解书可以同时线下送达。无论是否接受电子
+        送达，均应提供联系手机号码。</view>
+       <view class="inform_text">三、确认的送达地址或电子送达方式适用于一
+        审、二审、审判监督、执行程序。如有变更，应当
+        及时书面告知人民法院变更后的送达地址或电子送
+        达方式。</view>
+       <view class="inform_text"> 四、如果提供的地址或联系方式不确切，或者不
+        及时告知变更后的地址或联系方式，使诉讼文书无
+        法送达或未及时送达，当事人将自行承担由此可能
+        产生的法律后果。</view>
+      </view>
+      <view class="inform_confirm" bind:tap="onClosePrivacy">
+        确认
+      </view>
+    </view>
+  </van-popup>

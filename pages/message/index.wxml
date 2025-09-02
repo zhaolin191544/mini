@@ -1,0 +1,25 @@
+<view class="tabs">
+  <view class="tab" wx:for="{{tabs}}" wx:key="id" data-index="{{index}}" bindtap="switchTab">
+    {{item.name}}
+  </view>
+</view>
+ 
+<view>
+  <!-- 页面1内容 -->
+  <switch wx:if="{{currentTab === 0}}">
+    <block slot="content">
+      <!-- 页面1的元素 -->
+      <view>页面1内容</view>
+    </block>
+  </switch>
+  
+  <!-- 页面2内容 -->
+  <switch wx:if="{{currentTab === 1}}">
+    <block slot="content">
+      <!-- 页面2的元素 -->
+      <view>页面2内容</view>
+    </block>
+  </switch>
+  
+  <!-- 其他页面内容 -->
+</view>

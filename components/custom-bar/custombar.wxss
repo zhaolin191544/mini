@@ -1,0 +1,45 @@
+/* components/custom-bar/custombar.wxss */
+.top_title_petition {
+  color: #fff;
+  font-size: 36rpx;
+  position: relative;
+}
+
+.top_title_fixed {
+  position: fixed;
+  top: 0rpx;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: 36rpx;
+  z-index: 10;
+}
+
+.top_title {
+  position: absolute;
+  bottom: 32rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.top_banck_img {
+  position: absolute;
+  left: 20rpx;
+  bottom: -6rpx;
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.top_banck_img_record {
+  position: absolute;
+  left: 20rpx;
+  bottom: -6rpx;
+  width: 35rpx;
+  height: 35rpx;
+}
+
+.home_png_petiton {
+  width: 100%;
+  height: 178rpx;
+}

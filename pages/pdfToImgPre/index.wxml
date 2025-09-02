@@ -1,0 +1,24 @@
+<custon-bar title="文书预览"></custon-bar>
+
+<view class="pdf_to_img_wrapper">
+  <!-- 文书名称 -->
+  <!-- <view class="ws_name">
+      <image src="/static/images/file-icon@2x.png"/>
+      <span>{{"我是文 书名称我可能会很长我是文 书名称我可"}}</span>
+  </view> -->
+  <!-- 预览区域 -->
+  <scroll-view scroll-y style="height: calc(100vh - 216rpx); ">
+    <view class="img_preview_area">
+        <image src="{{imagUrl}}" data-src="{{imagUrl}}" mode="widthFix" bind:tap="imagePreview" />
+    </view>
+  </scroll-view>
+  <!-- 操作按钮 -->
+  <view class="oprate_button" wx:if="{{!preview}}">
+      <!-- url='/pages/dsrQm/index?fileId={{fileId}}&petitionCodeClbc={{petitionCodeClbc}}&fileName={{fileName}}&uploadId={{uploadId}}' -->
+      <button wx:if="{{false}}" class="confirm" bind:tap="signDocument">确认签署</button>
+      <!-- <button wx:if="{{signStatus==0 && signStatus}}" class="qrqs">确认签署</button>
+      <button wx:elif="{{signStatus==1}}" class="qrqsOk" disabled="true">已签署</button>
+      <button wx:else class="qrqsOk" style="display: none;">已签署</button> -->
+    <!-- <button class="downLoad" bind:tap="downloadPdf">下载</button> -->
+  </view>
+</view>

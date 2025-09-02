@@ -1,0 +1,76 @@
+.modal-body {
+  text-align: center;
+  margin-bottom: 83rpx;
+  font-size: 30rpx;
+  letter-spacing: 3rpx;
+  color: #595959;
+}
+.modal-la-body {
+  text-align: center;
+  margin-bottom: 83rpx;
+  font-size: 30rpx;
+  letter-spacing: 3rpx;
+  color: #000000;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-around;
+  /* margin-bottom: 43rpx; */
+
+}
+
+.modal-header {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  padding: 14rpx 0rpx 30rpx 0rpx;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 53rpx;
+  border-radius: 10px;
+  width: 70%;
+  max-width: 600rpx;
+  text-align: center;
+}
+
+.btnstyCancel {
+  height: 58rpx;
+  width: 35%;
+  font-size: 30rpx;
+  line-height: 35rpx;
+  color: #808080;
+  border: 1rpx solid #808080;
+  letter-spacing: 4rpx;
+  padding-top: 11rpx;
+  /* margin-right: 30rpx; */
+  border: 0rpx !important;
+}
+
+.btnstyConfirm {
+  height: 58rpx;
+  width: 35%;
+  font-size: 31rpx;
+  line-height: 35rpx;
+  color: white;
+  background-color: #438feb;
+  letter-spacing: 4rpx;
+  padding-top: 11rpx;
+  /* margin-left: 30rpx; */
+  border: 0rpx !important;
+}

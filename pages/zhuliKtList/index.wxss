@@ -1,0 +1,101 @@
+/* pages/KT/index.wxss */
+page {
+  background-color: #f6f7f9;
+}
+
+.inputClass {
+  margin-top: 178rpx;
+  padding: 30rpx 37rpx 23rpx 29rpx;
+  background-color: #fff;
+}
+
+.inputClassSty {
+  height: 80rpx;
+  font-size: 30rpx;
+  border-radius: 10rpx;
+  position: relative;
+  background-color: #F6F6F6;
+  padding-left: 28rpx;
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow: hidden;
+}
+
+.searchImg {
+  width: 40rpx;
+  height: 40rpx;
+  position: absolute;
+  right: 70rpx;
+  top: 230rpx;
+}
+
+.card {
+  padding: 30rpx;
+}
+
+.cardSty {
+  padding: 15rpx 29rpx 32rpx 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 6rpx;
+}
+
+.timePx {
+  text-align: right;
+  margin-bottom: 39rpx;
+  font-size: 24rpx;
+}
+
+.sendInfo {
+  text-align: right;
+  font-size: 26rpx;
+  color: #41C88B;
+  margin-bottom: 19rpx;
+  font-weight: 500;
+}
+
+.petitionCode {
+  font-size: 36rpx;
+  color: #262626;
+  font-weight: 600;
+}
+
+.line {
+  height: 1rpx;
+  background-color: #F2F2F2;
+}
+
+.lines {
+  height: 1rpx;
+  background-color: #E1DFDF;
+}
+
+.fileName {
+  padding: 36rpx 29rpx 22rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  font-size: 24rpx;
+  color: #323233;
+}
+
+.fileNameSs {
+  padding: 36rpx 29rpx 22rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  font-size: 24rpx;
+  border-radius: 6rpx;
+  color: #323233;
+}
+
+.ahCard {
+  margin-bottom: 25rpx;
+  border-radius: 6rpx;
+}
+
+.sort_img {
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 2rpx;
+
+}

@@ -1,0 +1,261 @@
+.footSty {
+  height: 211rpx;
+  background-color: red
+}
+
+.inputClass {
+  margin-top: 178rpx;
+  padding: 17rpx 30rpx 27rpx 30rpx;
+  background-color: #fff;
+}
+
+.inputClassSty {
+  height: 80rpx;
+  font-size: 30rpx;
+  border-radius: 10rpx;
+  position: relative;
+}
+
+input {
+  background-color: #F6F6F6;
+  padding-left: 30rpx;
+}
+
+.sendLoading {
+  background-color: #F6F6F6;
+  padding: 25rpx 25rpx 80rpx 25rpx;
+  height: calc(100vh - 178rpx);
+  width: auto;
+  /* height: 100vh; */
+  position: relative;
+}
+
+.loadingCard {
+  background-color: #fff;
+  padding: 36rpx 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 23rpx;
+}
+
+.tongzhiFile {
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  font-weight: 600;
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 35rpx;
+  text-align: left;
+  text-indent: 0em;
+}
+
+.sendPenson {
+  color: #438FEB;
+  font-size: 26rpx;
+  display: inline-block;
+}
+
+.sendPensonName {
+  font-size: 26rpx;
+  display: inline;
+}
+
+.sendPensonNameYg {
+  font-size: 24rpx;
+  display: inline;
+}
+
+.sendSuccess {
+  font-size: 24rpx;
+  color: #41C88B;
+  margin-left: 35rpx;
+  display: inline-block;
+}
+
+.sendSuccessOne {
+  color: #438FEB;
+}
+
+.sendSuccessTwo {
+  color: #41C88B;
+}
+
+.sendSuccessThree {
+  color: #f95566;
+}
+
+.sendFail {
+  font-size: 24rpx;
+  color: #f95566;
+  margin-left: 35rpx;
+  display: inline-block;
+}
+
+.pensonInfo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 34rpx;
+}
+
+.createTime {
+  font-size: 20rpx;
+  color: #848484;
+  align-items: center;
+}
+
+.load {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.tiemSend {
+  display: inline-block;
+  color: #323233;
+}
+
+.create {
+  font-size: 21rpx;
+  color: white;
+  background-color: #438FEB;
+  padding: 15rpx 18rpx !important;
+  line-height: 20rpx;
+  margin-right: 10rpx;
+  /* width: 140rpx; */
+}
+
+.sendGoon {
+  font-size: 21rpx;
+  color: white;
+  background-color: #438FEB;
+
+  height: 50rpx;
+  padding: 15rpx 18rpx !important;
+  line-height: 20rpx;
+  margin-right: 10rpx;
+}
+
+
+.resetFile {
+  font-size: 21rpx;
+  color: #323233;
+  background-color: #F3F3F3;
+  padding: 15rpx 18rpx !important;
+  line-height: 20rpx;
+  margin-left: 0rpx;
+}
+
+.btnGrpup {
+  display: flex;
+  justify-content: space-between;
+  /* flex: 1; */
+}
+
+.van-tabs__line {
+  background-color: #438FEB !important;
+}
+
+.searchImg {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 70rpx;
+  top: 220rpx;
+}
+
+.btnGrpups {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sendGoonSuccess {
+  width: 120rpx;
+  margin-right: 15rpx;
+  font-size: 21rpx;
+  color: white;
+  background-color: #438FEB;
+}
+
+.resetFileSuccess {
+  width: 120rpx;
+  font-size: 21rpx;
+  color: #323233;
+  background-color: #F3F3F3;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.block {
+  vertical-align: sub;
+  align-items: center;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 36rpx 26rpx 63rpx 27rpx;
+}
+
+.resetDilog {
+  height: 700rpx;
+}
+
+.resetReson {
+  font-size: 36rpx;
+  color: #262626;
+}
+
+.textareaSty {
+  height: 350rpx;
+  background-color: #F2F2F2 !important;
+  background: #F2F2F2;
+  border-radius: 10rpx 10rpx 10rpx 10rpx;
+  margin-top: 45rpx !important;
+}
+
+.tjBtn {
+  width: 300rpx;
+  margin-top: 76rpx;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  background-color: #438feb;
+  text-align: center;
+}
+
+.customClass {
+  width: 100%;
+}
+
+.van-button--large {
+  display: none !important;
+}
+
+.sdSend {
+  display: flex;
+  justify-content: space-between;
+  width: 260rpx;
+}
+
+.tj_imgDsr {
+  width: 40rpx;
+  height: 40rpx;
+  position: absolute;
+  top: 215rpx;
+  z-index: 99;
+  right: 55rpx;
+}
+
+.topSty {
+  width: 86rpx;
+  height: 86rpx;
+  position: absolute;
+  right: 20rpx;
+}
+
+.topList {
+  float: right;
+  position: fixed;
+  right: 5%;
+  bottom: 18%;
+}

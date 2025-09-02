@@ -1,0 +1,24 @@
+/* components/empty/index.wxss */
+.emptySty {
+  width: 307rpx;
+  height: 186rpx;
+  margin-top: 100rpx;
+  /* margin-left: -30rpx; */
+  /* margin-left: 50%; */
+}
+.empText{
+  font-size: 24rpx;
+  text-align: center;
+  width: 200rpx;
+}
+.sc_btn_sty {
+  width: 34rpx;
+  height: 34rpx;
+  vertical-align:text-bottom;
+}
+.sc_btn{
+  width: 240rpx;
+  font-size:27rpx ;
+  color: white;
+  background-color: #438feb;
+}

@@ -1,0 +1,16 @@
+<!--pages/dsrFunUnusual/index.wxml-->
+<!-- <custon-bar title="" showImg="false"></custon-bar> -->
+<custon-bar title=""></custon-bar>
+<view class="pageAll">
+  <view class="fkText">{{fkContent}}</view>
+  <view class="fkTop">
+    <view class="line"></view>
+  </view>
+  <van-cell-group inset border-top='false' custom-class="vanGroup">
+    <van-cell size="large" label-class="valueStys" border="{{false}}" is-link link-type="navigateTo" wx:for="{{cellDate}}" wx:key="item" data-id="{{item.id}}" bind:click="openFeat">
+      <view slot="title">
+        <view class="cellName">{{item.label}}</view>
+      </view>
+    </van-cell>
+  </van-cell-group>
+</view>

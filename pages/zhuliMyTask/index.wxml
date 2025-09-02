@@ -1,0 +1,71 @@
+<custon-bar title="我的任务" arr="1"></custon-bar>
+<view class="footSty">
+  <view class="inputClass">
+    <image class="tj_imgDsr" src="../../static/images/chazhao-icon@2x.png" bind:tap="handleClickSerch"></image>
+    <input value="{{ value }}" placeholder="请输入用户名" bind:input="onChangeInput" border="{{ false }}" class="inputClassSty">
+    </input>
+    <image src="/static/images/chazhao-icon-b@2x.png" mode="" class="searchImg" />
+    <!-- <web-view src="https://www.baidu.com"></web-view> -->
+  </view>
+  <van-tabs active="{{ active }}" bind:change="onChange">
+    <van-tab wx:for="{{tabs}}" title="{{item.name}}" wx:key="index">
+      <scroll-view scroll-y="true" bind:scrolltolower="onScrollToLower" class="sendLoading" scroll-top="{{toView}}">
+        <view wx:if="{{sendLoding.length>0}}">
+          <view class="loadingCard" wx:for="{{sendLoding}}" wx:key="index" data-id="{{item.id}}" bind:tap="taskDetail">
+            <view class="tongzhiFile">{{item.wsmc}}</view>
+            <view class="pensonInfo">
+              <view>
+                <view class="sendPenson"> 受送达人：</view>
+                <view class="sendPensonName">{{item.dsrmc}}</view>
+              </view>
+              <view class="sdSend">
+                <view class="sendPensonNameYg">{{item.sdfsStr}}</view>
+                <view class="sendSuccess {{ item.rwzt == '3'? 'sendSuccessOne': item.rwzt == '5'? 'sendSuccessTwo': 'sendSuccessThree'}}">
+                  {{item.rwztStr}}
+                </view>
+              </view>
+            </view>
+            <!-- 创建时间 -->
+            <view class="load">
+              <view class="createTime">
+                创建时间：
+                <view class="tiemSend">{{item.createDate}}</view>
+              </view>
+              <!-- <view class="btnGrpup">
+              <button wx:if="{{active == 0}}" class="create">再次创建</button>
+              <button wx:if="{{active == 0}}" class="sendGoon">继续发送</button>
+              <button wx:if="{{active != 0}}" class="sendGoonSuccess" bind:tap="onClickShow">退回</button>
+              <button class="resetFile">撤回</button>
+            </view> -->
+            </view>
+          </view>
+        </view>
+        <view wx:else>
+          <empty message='暂无任务' imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+        </view>
+        <view class="topList">
+          <image src="/static/images/top-@2x.png" class="topSty" mode="" bind:tap="topView" />
+        </view>
+      </scroll-view>
+    </van-tab>
+  </van-tabs>
+</view>
+<van-dialog width='670rpx' show-confirm-button="false" custom-class="customClass" use-slot show="{{ show }}" bind:click="onClickHide">
+  <view>
+    <view class="wrapper">
+      <view class="block">
+        <view style="display: flex;justify-content: space-between;">
+          <view class="resetReson">
+            退回理由
+          </view>
+          <view>
+            <image src="/static/images/close-icon@2x.png" mode="" style="width: 48rpx;height: 48rpx;" bind:tap="imgPop" />
+          </view>
+        </view>
+        <van-divider custom-style='margin-top:20rpx' />
+        <van-field type="textarea" value="{{ value }}" placeholder="请填写..." bind:change="onChange" custom-class="textareaSty" />
+        <button class="tjBtn" bind:tap="submitReset">提交</button>
+      </view>
+    </view>
+  </view>
+</van-dialog>

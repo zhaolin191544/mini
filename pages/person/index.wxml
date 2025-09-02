@@ -1,0 +1,150 @@
+<view class="top_title_petition">
+  个人中心
+</view>
+<image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+<!-- 弹窗组件 -->
+<view>
+  <dialog visible="{{modalVisible}}" title="切换角色" message="您确认要切换角色吗？"  bind:cancel="onModalCancel" bind:confirm="onModalConfirm">
+  </dialog>
+  <!--  -->
+</view>
+<view class="topSty">
+  <view class="footAvater">
+    <view>
+      <image class="avatar" src="/static/images/Frame.png"></image>
+    </view>
+    <view class="imgTex">
+      <view class="pensonName">{{nickName}}</view>
+      <image wx:if="{{userInfoType ==0}}" src="/static/images/tiaojieyuan-label@2x.png" mode="" class="oneBtn" />
+      <image wx:if="{{userInfoType == '2' && user.trueType == '2' }}" mode="" class="oneBtn" src="../../static/images/dangshiren-label.png"></image>
+      <image wx:if="{{user.trueType == '3' }}" mode="" class="oneBtn" src="../../static/images/dailiren-home.png"></image>
+      <image wx:if="{{userInfoType == '1' }}" mode="" class="oneBtn" src="../../static/images/zhuli-label@2x.png"></image>
+    </view>
+  </view>
+</view>
+<van-divider />
+<view class="person_scroll">
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="mytestTwoSds">
+    <view slot="title">
+      <image src="/static/images/person_info.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">个人信息</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell wx:if="{{userInfoType==0 || userInfoType==1}}" custom-class="pensonEvr" link-type="navigateTo" bind:tap="mytest" data-role="{{userInfoType}}">
+    <view slot="title">
+      <image src="/static/images/anjian-icon-active.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的案件</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType=='0'}}" data-role="{{userInfoType}}" bind:tap="mytestTwo">
+    <view slot="title">
+      <image src="/static/images/3-tiaojie-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的调解</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="mytestTwoTj">
+    <view slot="title">
+      <image src="/static/images/3-tiaojie-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的案件</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="mytestTwoSd">
+    <view slot="title">
+      <image src="/static/images/3-songda-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">文书查收</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="personToAj">
+    <view slot="title">
+      <image src="/static/images/3-lian-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">在线立案</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==1}}" bind:tap="mytestTwo" data-role="{{userInfoType}}">
+    <view slot="title">
+      <image src="/static/images/renwu-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的任务</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==0}}" bind:tap="mymessage" data-role="{{userInfoType}}">
+    <view slot="title">
+      <image src="/static/images/4-shenhe-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的申请</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:else bind:tap="mymessage" data-role="{{userInfoType}}">
+    <view slot="title" wx:if="{{userInfoType==2}}">
+      <image src="/static/images/4-address-icon-l@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">地址确认</view>
+    </view>
+    <view slot="title" wx:else="{{userInfoType==1}}">
+      <image src="/static/images/fating-b@3x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">我的开庭</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" bind:tap="getMyInfo">
+    <view slot="title">
+      <image src="/static/images/message-icon-l@2x.png" class="imgSty" mode="" />
+      <van-icon wx:if="{{DotCount>0}}" dot custom-style="padding-top:20rpx;position:absolute;left:70rpx;top:35rpx" />
+      <view class="pensonTaxt">我的消息</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="mytestQuestion">
+    <view slot="title">
+      <image src="/static/images/person_question.png" class="imgSty" mode="" />
+      <button openType="contact" class="kfFun">问题反馈</button>
+      <!-- <view class="pensonTaxt">问题反馈</view> -->
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx;float: right;" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" wx:if="{{userInfoType==2}}" data-role="{{userInfoType}}" bind:tap="mytestTwoSdsBn">
+    <view slot="title">
+      <image src="/static/images/person_update.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">版本更新</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+  <van-cell custom-class="pensonEvr" link-type="navigateTo" url="/pages/dashboard/index" bind:tap="showModal" badge="dot">
+    <view slot="title">
+      <image src="/static/images/exit@2x.png" class="imgSty" mode="" />
+      <view class="pensonTaxt">切换角色</view>
+    </view>
+    <view slot="right-icon">
+      <image src="/static/images/youjiantuo-icon.png" mode="" style="width: 30rpx;height:30rpx" />
+    </view>
+  </van-cell>
+</view>

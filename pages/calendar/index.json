@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTitleText": "我的调解",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#69A1FE"
+}

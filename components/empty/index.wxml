@@ -1,0 +1,18 @@
+<view>
+  <van-empty image="/static/images/liuyan-404.png" class="custom-image">
+    <view slot='image'>
+      <image src="{{imagUrl}}" class="emptySty" mode="" />
+    </view>
+    <view slot='description' class="empText">
+      {{message}}
+    </view>
+    <view wx:if="{{btn==1}}">
+      <button class="sc_btn" bind:tap="zjUpload">
+      <!-- {{xaingqingInfo}} -->
+        <image src="/static/images/shangchuan-icon@2x.png" class="sc_btn_sty" mode="" />
+        上传
+      </button>
+    </view>
+
+  </van-empty>
+</view>

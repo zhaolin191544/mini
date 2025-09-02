@@ -1,0 +1,60 @@
+<!--pages/tjList/index.wxml-->
+<wxs src="./utils.wxs" module="utils"></wxs>
+<custon-bar title="调解列表"></custon-bar>
+<view class="tj_centent">
+  <view class="tj_hander">
+    <view class="tj_input">
+      <input class="input" placeholder="请输入案号或姓名" bindinput="passWdInput" />
+      <image bind:tap="handleClickSerch" class="tj_img" src="../../static/images/chazhao-icon-b.png"></image>
+    </view>
+    <view class="hander_select"> 
+      <view class="{{mediationWay=='1'?'active':''}}" bind:tap="handleSelect" data-index="1">线下调解</view>
+      <view class="{{mediationWay=='2'?'active':''}}" bind:tap="handleSelect" data-index="2">视频调解</view>
+    </view>
+  </view>
+  <view class="ti_main">
+    <view class="date_sort" bind:tap="handleSort">
+      时间排序
+      <image wx:if="{{orderBy == 'a.update_date'}}" class="sort_img" src="../../static/images/paixu-icon.png" alt=""/>
+      <image wx:else class="sort_img" src="../../static/images/down-icon.png" alt=""/>
+    </view>
+    <view wx:for="{{ tjList }}" wx:for-item="itemName" wx:key="index" class="nav_list" bind:tap="handleLink" data-item="{{itemName}}">
+                  <view class="list_ah">
+                    <view class="time_content">
+                      <image class="time_icon" src="../../static/images/time-icon.png"></image>
+                      <view class="ah_text">
+                        {{ utils.slice(itemName.oaMediation.mediationTime)}}-{{utils.sliceLast(itemName.oaMediation.mediationEndTime)}}
+                      </view>
+                    </view>
+                    <view wx:if="{{itemName.oaMediation.letterProcessOption == '1'}}" class="aj_type" style="color: #41C88B;">
+                      调解成功
+                    </view>
+                    <view wx:elif="{{itemName.oaMediation.letterProcessOption == '2'}}" class="aj_type" style="color: #EA3323;">
+                      调解失败
+                    </view>
+                    <view wx:else class="aj_type" style="color: #848484;">
+                      未调解
+                    </view>
+                  </view>
+                  <view class="aj_dsr">
+                    <view class="aj_dsr_centent">
+                      <view class="addres">案号：{{itemName.ah}}</view>
+                      <view class="ah_type ah_xx" wx:if="{{itemName.oaMediation.mediationWay == '1'}}">线下</view>
+                      <view class="ah_type ah_sp" wx:else>视频</view>
+                    </view>
+                    <view class="aj_addres">
+                      <view class="dsr_name">
+                        参与人：{{itemName.oaMediation.dsrstr}}
+                      </view>
+                      <view wx:if="{{!itemName.oaMediation.mediationAddress}}" class="link_deti">查看详情 > </view>
+                    </view>
+                    <view wx:if="{{itemName.oaMediation.mediationAddress}}" class="aj_ah">
+                      <view class="aj_dz">
+                        调解地点：{{itemName.oaMediation.mediationAddress}}
+                      </view>
+                      <view class="link_deti" data-item="{{itemName}}" bind:tap="handleLookDe">查看详情 > </view>
+                    </view>
+                  </view>
+    </view>
+  </view>
+</view>

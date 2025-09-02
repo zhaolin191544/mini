@@ -1,0 +1,179 @@
+.topSty {
+  height: 160rpx;
+  width: 35%;
+  justify-content: space-around;
+  margin-left: 47rpx;
+}
+
+.imgTex {
+  margin-top: 10rpx;
+  margin-left: 26rpx;
+}
+
+.fir {
+  margin-top: 200px;
+}
+
+.footAvater {
+  width: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  margin-top: 50rpx;
+  border-radius: 9rpx;
+}
+
+.userInfoName {
+  margin-right: 1px;
+  font-weight: 900;
+}
+
+.oneBtn {
+  font-size: 20px;
+  width: 107rpx;
+  height: 35rpx;
+  margin-top: 10px;
+  border-radius: 50rpx;
+  color: white;
+}
+
+.imgSty {
+  width: 39rpx;
+  height: 39rpx;
+  vertical-align: text-bottom;
+  margin-right: 10rpx;
+  float: left;
+  position: relative;
+}
+
+.custom-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.title-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.buttonSty {
+  background-color: red;
+  border: 1rpx solid red;
+}
+
+.popSty {
+  width: 637rpx;
+  height: 360rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx 20rpx 20rpx 20rpx;
+}
+
+.wenben {
+  padding: 67rpx 81rpx 53rpx 90rpx;
+}
+
+.btnGrp {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btnReset {
+  height: 55rpx;
+  font-size: 26rpx;
+  padding: 0rpx 60rpx 12rpx 63rpx;
+  line-height: 55rpx;
+  background-color: #438FEB;
+  color: white;
+  letter-spacing: 6rpx;
+
+}
+
+.btnResetCancel {
+  height: 55rpx;
+  font-size: 26rpx;
+  padding: 0rpx 65rpx 12rpx 63rpx;
+  line-height: 55rpx;
+  color: #808080;
+  border: 1rpx solid #7f7f7f;
+  margin-right: 60rpx;
+  letter-spacing: 6rpx;
+}
+
+.tuiDe {
+  text-align: center;
+  font-size: 36rpx;
+  color: #000;
+  margin-bottom: 23rpx;
+}
+
+.queren {
+  text-align: center;
+  font-size: 30rpx;
+  color: #000;
+  margin-bottom: 80rpx;
+}
+
+.pensonName {
+  width: 200rpx;
+  margin-top: 50rpx;
+  margin-left: 10rpx;
+}
+
+.top_title_petition {
+  position: fixed;
+  top: 115rpx;
+  color: #fff;
+  font-size: 36rpx;
+  width: 100%;
+  text-align: center;
+}
+
+.home_png_petiton {
+  width: 100%;
+  height: 202rpx;
+}
+
+.pensonTaxt {
+  font-size: 32rpx;
+  display: inline;
+}
+
+.pensonEvr {
+  padding: 32rpx 30rpx 36rpx 38rpx !important;
+  font-size: 32rpx !important;
+  line-height: 32rpx !important;
+}
+
+.van-divider {
+  margin-bottom: 0rpx !important;
+}
+
+.person_scroll {
+  overflow-y: scroll;
+  height: fit-content;
+  max-height: calc(80vh - 260rpx);
+}
+
+.kfFun {
+  height: 40rpx;
+  font-size: 30rpx;
+  line-height: 35rpx;
+  padding: 0rpx;
+  margin: 0rpx;
+  text-align: left;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none;
+}
+
+.kfFun::after{
+  border: none;
+}

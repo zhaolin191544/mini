@@ -1,0 +1,40 @@
+/* pages/dsrPensonInfo/pensonInfo.wxss */
+.cellPage {
+  padding: 0rpx 20rpx;
+}
+
+.cellAll {
+  height: 10rpx !important;
+}
+
+.valueSty {
+  color: #969799 !important;
+  font-size: 28rpx !important;
+}
+
+.valueStys {
+  color: #000 !important;
+  font-size: 32rpx !important;
+}
+
+.cellName {
+  color: #323233;
+  font-size: 32rpx;
+}
+
+.van-cell {
+  padding: 46rpx 0rpx 22rpx 0rpx !important;
+  border-bottom: 1rpx solid #e1dfdf !important;
+  border-top: 0rpx !important;
+}
+
+.cont {
+  margin-top: 32rpx;
+}
+
+.footTex{
+  color: #969799;
+  font-size: 26rpx;
+  margin-top: 16rpx;
+
+}

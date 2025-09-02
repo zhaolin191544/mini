@@ -1,0 +1,60 @@
+<!--pages/first/index.wxml-->
+<view class="page">
+  <view class="headSty" >
+    <input placeholder="请输入案件或姓名" type="text" class="inputSty" />
+  </view>
+  <scroll-view wx:for="{{information}}"  wx:key="id">
+  <view class="cardSty" bind:tap="anjian">
+    <view class="fir">
+      <text style="font-size: 17px;margin: 6px;">{{item.name}}</text>
+      <text class="send">送达中</text>
+    </view>
+    <view>
+      <text class="two">{{item.info}}</text>
+    </view>
+    <view class="thrr">
+      <text>立案时间 :{{item.time}}</text>
+      <text style="color:#000000;font-size:11px;font-family: Source Han Sans CN;">当事人：{{item.person}}</text>
+    </view>
+  </view>
+  <!-- <view class="cardSty">
+    <view class="fir">
+      <text style="font-size: 20px;margin: 6px;">(2021)粤03名特7765689号</text>
+      <text class="send" style="background-color: #e6f9f3;color: #289d6d;">送达成功</text>
+    </view>
+    <view>
+      <text class="two">案由: 合作、合资开发房地产合同纠纷</text>
+    </view>
+    <view class="thrr">
+      <text>立案时间 :2024-07-21 14:00</text>
+      <text style="color:#000000;font-size:13px;font-family: Source Han Sans CN;">当事人：张三、李四</text>
+    </view>
+  </view>
+  <view class="cardSty">
+    <view class="fir">
+      <text style="font-size: 20px;margin: 6px;">(2021)粤03名特7765689号</text>
+      <text class="send" style="background-color:#faecec;color: #ef6479;">送达失败</text>
+    </view>
+    <view>
+      <text class="two">案由: 合作、合资开发房地产合同纠纷</text>
+    </view>
+    <view class="thrr">
+      <text>立案时间 :2024-07-21 14:00</text>
+      <text style="color:#000000;font-size:13px;font-family: Source Han Sans CN;">当事人：张三、李四</text>
+    </view>
+  </view>
+  <view class="cardSty">
+    <view class="fir">
+      <text style="font-size: 20px;margin: 6px;">(2021)粤03名特7765689号</text>
+      <text class="send" style="color: black;background-color: #e6e2e1;">已结案</text>
+    </view>
+    <view>
+      <text class="two">案由: 合作、合资开发房地产合同纠纷</text>
+    </view>
+    <view class="thrr">
+      <text>立案时间 :2024-07-21 14:00</text>
+      <text style="color:#000000;font-size:13px;font-family: Source Han Sans CN;">当事人：张三、李四</text>
+    </view>
+  </view> -->
+  </scroll-view>
+</view>

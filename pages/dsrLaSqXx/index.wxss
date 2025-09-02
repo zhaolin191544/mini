@@ -1,0 +1,156 @@
+page{
+  background-color: #f6f6f6;
+}
+.fileLeft {
+  display: flex;
+  flex: 1;
+  vertical-align: middle;
+}
+
+.fileFirst {
+  display: inline;
+  word-break: break-all;
+  text-decoration: underline;
+  font-size: 28rpx;
+}
+
+.mediation_cond_text {
+  margin-top: 21rpx;
+  background-color: #F6F7F9;
+  padding: 32rpx 22rpx;
+  color: #323233;
+  font-size: 26rpx;
+}
+
+.closed_up {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #323232;
+  font-size: 22rpx;
+  margin: 23rpx 0 23rpx 0;
+}
+
+.closed_upCl {
+  background-color: #fff;
+  border-top: 1rpx #e1dfdf solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #323232;
+  font-size: 22rpx;
+  height: 80rpx;
+}
+
+.text {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-weight: 400;
+  font-size: 30rpx;
+  color: #3075C9;
+}
+
+.column {
+  width: 6rpx;
+  height: 36rpx;
+  background-color: #438feb;
+  margin-right: 10rpx;
+}
+
+.top_text {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  padding-bottom: 31rpx;
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.li_an {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.li_an_fir {
+
+  text-decoration: underline;
+  margin-bottom: 45rpx;
+}
+
+.text_line {
+  padding: 40rpx 38rpx 42rpx 31rpx;
+  margin-top: 180rpx;
+  background-color: #fff;
+}
+
+
+
+.wsUpload {
+  text-align: center;
+  font-size: 27rpx;
+  color: #FFFFFF;
+  background-color: #438feb;
+  width: 150rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.uploadImg {
+  width: 26rpx;
+  height: 26rpx;
+  vertical-align: middle;
+  margin-bottom: 6rpx;
+}
+
+
+
+
+
+.imgSty_ScWd {
+  width: 51rpx;
+  height: 60rpx;
+  margin-right: 25rpx;
+  margin-top: 15rpx;
+}
+
+.file_info {
+  color: #8d9698;
+  font-size: 24rpx;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16rpx;
+  text-decoration: none;
+}
+
+.textGrid {
+  display: grid;
+  gap: 42rpx;
+}
+
+.textGridOther {
+  margin-top: 20rpx;
+  display: grid;
+  gap: 42rpx;
+  height: 80rpx;
+}
+
+.textGridTex {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-weight: 400;
+  font-size: 30rpx;
+  color: #3075C9;
+  height: 80rpx;
+
+}
+.twoTab{
+  padding: 30rpx;
+  width: 699rpx;
+  /* background-color: #fff; */
+}

@@ -1,0 +1,158 @@
+.tj_centent{
+  background: #F6F7F9;
+  padding-bottom: 88rpx;
+  min-height: 80vh;
+}
+.tj_hander{
+  background: #fff;
+}
+.tj_input{
+  padding: 0rpx 30rpx;
+  position: relative;
+}
+.input{
+  padding:0 28rpx;
+  width: 635rpx;
+  height: 80rpx;
+  background: #F6F6F6;
+  border-radius: 10rpx 10rpx 10rpx 10rpx;
+}
+.tj_img{
+  width: 40rpx;
+  height: 40rpx;
+  position: absolute;
+  right: 60rpx;
+  top: 20rpx;
+}
+.hander_select{
+  padding:28rpx 52rpx 0rpx;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 30rpx;
+  height: 70rpx;
+  color: #262626;
+}
+.active{
+  padding-bottom: 10rpx;
+  border-bottom: 8rpx solid #438FEB;
+}
+.ti_main{
+  padding: 0 25rpx;
+}
+.date_sort{
+  display: flex;
+  justify-content: flex-end;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #000000;
+  padding: 18rpx 0;
+  align-items: center;
+}
+.sort_img{
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 2rpx;
+}
+.cardSty {
+  background-color: #fff;
+  padding: 19rpx 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 23rpx;
+}
+
+.fir {
+  display: flex;
+  justify-content: space-between;
+  font-family: Source Han Sans CN-Medium;
+  /* margin: 30rpx 30rpx 0rpx 30rpx */
+  margin-top: 17rpx;
+}
+
+.send {
+  line-height: 36rpx;
+  /* margin: 10rpx 30rpx 0rpx 550rpx; */
+  /* border-radius: 6rpx 6rpx 6rpx 6rpx; */
+  font-size: 24rpx;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.name {
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  font-weight: bold;
+  font-size: 32rpx;
+  color: #262626;
+  text-align: left;
+}
+
+.two {
+  margin: 14rpx 0rpx 0rpx 0rpx;
+  font-size: 24rpx;
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  color: #438FEB;
+}
+
+.thrr {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #787981;
+  font-style: normal;
+  text-transform: none;
+  margin-top: 29rpx;
+  /* margin-bottom: 20rpx; */
+}
+
+.dahngshiren {
+  color: #262626;
+  font-size: 24rpx;
+  font-family: Source Han Sans CN, Source Han Sans CNs;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  margin-left: 66rpx;
+  /* font-weight: bold; */
+  width: auto;
+  text-align: right;
+}
+.lianTime {
+  /* margin-right: 30rpx; */
+  width: 326rpx;
+  text-align: left;
+  /* margin-right: 88rpx; */
+  white-space: nowrap;
+  /* overflow: hidden; */
+  text-overflow: ellipsis;
+}
+.top_title_petition {
+  position: fixed;
+  top: 0rpx;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: 36rpx;
+  z-index: 10;
+}
+.top_title{
+  position: absolute;
+  bottom: 32rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.home_png_petiton {
+  width: 100%;
+  height: 178rpx;
+}
+.spText{
+  width: 99rpx;
+  height: 36rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}

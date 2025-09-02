@@ -1,0 +1,19 @@
+<view class="modal-mask" wx:if="{{visible}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text>{{title}}</text>
+    </view>
+    <view class="line">
+    </view>
+    <view class="textSty">
+      <view class="modal-body">
+        <text>{{message}}</text>
+      </view>
+      <view class="modal-footer">
+        <button class="btnstyCancel" bindtap="onCancel">取消</button>
+        <button class="btnstyConfirm" bindtap="onConfirm">确定</button>
+      </view>
+    </view>
+
+  </view>
+</view>

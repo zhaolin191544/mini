@@ -1,0 +1,82 @@
+/* pages/dsrProblemFeed/index.wxss */
+.pageAll {
+  padding: 51rpx 0rpx 0rpx 0rpx;
+  border-top: 1rpx solid #e2e2e2;
+  margin-top: 180rpx;
+}
+
+.topTex {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.cellPage {
+  padding: 0rpx 20rpx;
+}
+
+.cellAll {
+  height: 10rpx !important;
+}
+
+.valueSty {
+  color: #969799 !important;
+  font-size: 24rpx !important;
+}
+
+.valueStys {
+  color: 969799 !important;
+  font-size: 24rpx !important;
+  line-height: 50rpx !important;
+  width: 576rpx;
+}
+
+.cellName {
+  color: #323233;
+  font-size: 30rpx;
+  margin-bottom: 25rpx;
+}
+
+.van-cell {
+  /* width: 1680rpx; */
+  padding: 48rpx 0rpx 34rpx 0rpx !important;
+  border-bottom: 1rpx solid #e1dfdf !important;
+  /* border-top: 1rpx solid #e1dfdf ; */
+}
+
+.cont {
+  margin-top: 32rpx;
+}
+
+.footTex {
+  color: #969799;
+  font-size: 26rpx;
+  margin-top: 16rpx;
+}
+
+.line {
+  width: 100%;
+  height: 1rpx;
+  background-color: #e1dfdf;
+}
+
+.fkKf {
+  font-size: 30rpx;
+  color: #969799;
+  margin: 112rpx 0rpx 31rpx 0rpx;
+}
+
+.fkKfWx {
+  font-size: 30rpx;
+  color: #969799;
+  margin: 60rpx 0rpx 31rpx 0rpx;
+}
+
+.vanGroup {
+  text-align: left;
+  width: auto;
+}
+
+.fkTop {
+  padding: 0rpx 35rpx 0rpx 35rpx;
+}

@@ -1,0 +1,43 @@
+/* pages/dsrLaXz/index.wxss */
+.laXz-top {
+  margin-top: 219rpx;
+
+}
+
+.laxx {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #262626;
+
+}
+
+.laxx_text {
+  padding: 29rpx 20rpx 53rpx 39rpx;
+  font-size: 28rpx;
+  color: #000;
+  line-height: 50rpx;
+  text-indent: 2em;
+}
+
+.tkTest {
+  padding: 0rpx 0rpx 48rpx 44rpx;
+}
+
+.tongyi {
+  font-size: 28rpx;
+  color: #787981;
+}
+
+.lxxx {
+  font-size: 28rpx;
+  color: #3075c9;
+}
+.bootomSty{
+  font-size: 28rpx;
+  color: #fff;
+  width: 550rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: #438feb;
+}

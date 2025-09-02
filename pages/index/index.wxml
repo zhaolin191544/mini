@@ -1,0 +1,51 @@
+<!-- 
+  <view class="usertitle">
+     <div class='titleText'>人脸识别认证</div>
+  </view>
+  <form bindsubmit="facialRecognitionVerify">
+    <view class='btnToFaceCheck'>
+      <button class='btnToFaceCheck' formType="submit">
+        <text>点击此处开始人脸识别认证</text>
+      </button>
+    </view>
+  </form> -->
+<view class="home_title">
+  <view class="title_name">
+    <image class="title_img" src="../../static/images/title.png" alt="title" />
+    <view class="title_text">
+      <view class="title_login">欢迎登陆</view>
+      <view class="title_sub">e助手小程序</view>
+    </view>
+  </view>
+  <!-- <view wx:if="{{assistant}}" class="select_zl" bindtap="handleJump" data-id="1"> -->
+  <view hidden="true" wx:if="{{assistant}}" class="select_zl" bindtap="handleJump" data-id="1">
+    <image class="select_img" src="../../static/images/index-zl.png" alt="title" />
+    <view class="center">
+      <view class="center_title">法院端</view>
+      <view class="center_enter">
+        点击进入
+        <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+      </view>
+    </view>
+  </view>
+  <view hidden="true" wx:if="{{clerk || dept}}" class="select_tjy {{!assistant ? 'select_zl': ''}} " bindtap="handleJump" data-id="0">
+    <image class="select_img" src="../../static/images/index-tjy.png" alt="title" />
+    <view class="center">
+      <view class="center_tjy">调解员端</view>
+      <view class="center_enter enter_tjy">
+        点击进入
+        <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+      </view>
+    </view>
+  </view>
+  <view class="select_dsr" bindtap="handleJumpDsr" data-id="2">
+    <image class="select_img" src="../../static/images/index-dsr.png" alt="title" />
+    <view class="center">
+      <view class="center_dsr">当事人端</view>
+      <view class="center_enter enter_dsr">
+        点击进入
+        <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+      </view>
+    </view>
+  </view>
+</view>

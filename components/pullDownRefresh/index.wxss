@@ -1,0 +1,144 @@
+/* components/pullDownRefresh/index.wxss */
+.bodySty {
+  background-color: #f6f6f6;
+  padding: 30rpx 30rpx 0rpx 30rpx;
+}
+
+.cardSty {
+  background-color: #fff;
+  padding: 18rpx 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 23rpx;
+}
+
+.send {
+  height: 36rpx;
+  width: 93rpx;
+  padding: 0 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10rpx 0rpx 0rpx 520rpx;
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.fir {
+  display: flex;
+  justify-content: space-between;
+  font-family: Source Han Sans CN-Medium;
+  /* margin: 30rpx 30rpx 0rpx 30rpx */
+  margin-top: 10rpx;
+}
+
+.name {
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  font-weight: bold;
+  font-size: 32rpx;
+  color: #262626;
+  text-align: left;
+}
+
+.two {
+  margin: 13rpx 30rpx 0rpx 0rpx;
+  font-size: 24rpx;
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  color: #438FEB;
+}
+
+.thrr {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #787981;
+  font-style: normal;
+  text-transform: none;
+  margin-top: 27rpx;
+  margin-bottom: 20rpx;
+}
+
+.lianTime {
+  /* margin-right: 30rpx; */
+  width: 326rpx;
+  text-align: left;
+  /* margin-right: 88rpx; */
+  white-space: nowrap;
+  /* overflow: hidden; */
+  text-overflow: ellipsis;
+}
+
+.dahngshiren {
+  color: #262626;
+  font-size: 24rpx;
+  font-family: Source Han Sans CN, Source Han Sans CNs;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;  
+  font-weight: bold;
+}
+
+.zwMore {
+  text-align: center;
+  font-size: 24rpx;
+  color: #787981;
+  padding-bottom: 15rpx;
+}
+
+.topScroll {
+  float: right;
+  position: fixed;
+  right: 5%;
+  bottom: 10%;
+}
+
+/*  */
+.listLacl {
+  height: 100%;
+}
+
+.twoTab {
+  background: #FFFFFF;
+  border-radius: 10rpx 10rpx 10rpx 10rpx;
+  height: auto;
+  margin-bottom: 26rpx;
+}
+.top_text {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+.upoload_btn {
+  margin: 25rpx 30rpx 28rpx 0rpx; 
+}
+.wsUpload {
+  text-align: center;
+  /* width: 50%; */
+  font-size: 27rpx;
+  color: #FFFFFF;
+  background-color: #438feb;
+}
+.uploadImg {
+  width: 26rpx;
+  height: 26rpx;
+  vertical-align: middle;
+}
+.lineUpload{
+  /* background-color: red; */
+  border-bottom: 1rpx solid #f3f3f3;
+}
+.wsInfo {
+  padding: 34rpx 29rpx 52rpx 29rpx;
+}
+.wsTim {
+  font-size: 24rpx;
+  color: #9b9b9b;
+  margin-bottom: 27rpx;
+}
+.wsTimFile {
+  font-size: 30rpx;
+  color: #3075c9;
+  text-decoration-line: underline;
+}

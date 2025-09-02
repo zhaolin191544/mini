@@ -1,0 +1,45 @@
+<!--pages/dsrPensonInfo/pensonInfo.wxml-->
+<custon-bar title="个人信息" isBack="false"></custon-bar>
+<view style="margin-top: 198rpx;">
+  <view class="cellPage">
+    <van-cell-group inset border-top='false' border="{{false}}">
+      <van-cell value="{{name}}" size="large" value-class="valueSty" border="{{false}}">
+        <view slot="title">
+          <view class="cellName">
+            姓名
+          </view>
+        </view>
+      </van-cell>
+      <van-cell  value="{{idNum}}"  size="large" value-class="valueSty"  border="{{false}}">
+        <view slot="title">
+          <view class="cellName">
+            证件号码
+          </view>
+        </view>
+      </van-cell>
+      <van-cell value="{{phoneNum}}" size="large" value-class="valueSty" border="{{false}}">
+        <view slot="title">
+          <view class="cellName">
+            手机号码
+          </view>
+        </view>
+      </van-cell>
+      <van-cell value="" size="large" value-class="valueSty" border="{{false}}">
+        <view slot="title">
+          <view class="cellName" style="position:relative;">
+            最新签名
+          </view>
+        </view>
+        <view slot="right-icon">
+          <view class="cellName" style="width: 127rpx;height: 55rpx;">
+            <image src="{{signImgUrl}}" mode="" class="qmSty" wx:if="{{signImgUrl}}" />
+            <view wx:else>暂无签名</view>
+          </view>
+        </view>
+      </van-cell>
+    </van-cell-group>
+    <view class="changePage" bind:tap="changeInfoFun">
+      <view class="chengaInfo">修改个人信息</view>
+    </view>
+  </view>
+</view>

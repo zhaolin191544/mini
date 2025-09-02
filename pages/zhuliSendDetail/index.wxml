@@ -1,0 +1,121 @@
+
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="开庭详情"></custon-bar>
+<view class="cardSty">
+  <view class="cardFoot">
+    <view class="petitionCodeSty">案号：{{ktData.ah}}</view>
+    <view class="ayInfo">案由：{{ktData.ajjbxx.laayStr}}</view>
+
+    <view class="timeSend">
+      <view class="ktTime">开庭时间：
+        <span class="startTime">{{tools.sliceKtLast(ktData.yjkssj)}}</span>
+      </view>
+      <view class="ktTime">结束时间：
+        <span class="endTime">{{tools.sliceKtLast(ktData.yjjssj)}}</span>
+      </view>
+    </view>
+
+    <view class="kt_addres">开庭地点：
+      <span class="endTime">{{ktData.ktdd}}</span>
+    </view>
+
+  </view>
+  <view class="sendName">
+    <view class="line" />
+    <view class="endInfo">送达报告</view>
+  </view>
+  <view wx:if="{{isDsrList}}" class="dsr_name">
+    <view class="dsr_list">
+      <button wx:for="{{dsrAllList}}" wx:key="index" class="dsr_list_span {{action ==index && isDsrAll ? 'action_button': ''}}" data-item="{{item}}" data-index="{{index}}" data-name="isDsrAll" bind:tap="handleDsrChange">
+        {{item.dsrmc}}
+      </button>
+    </view>
+    <view bind:tap="onOpenDsr" class="expand">
+      展开
+    </view>
+  </view>
+  <view wx:if="{{dsrAll}}" class="ssdw send_retract">
+    <view wx:if="{{plaintiffList.length > 0}}" class="send_foot">
+      <view class="send_name">原告</view>
+      <view class="button-group">
+        <button wx:for="{{plaintiffList}}" class="{{action ==index && isPlaintiff ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isPlaintiff" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{defendantList.length > 0}}" class="send_foot">
+      <view class="send_name">被告</view>
+      <view class="button-group">
+        <button wx:for="{{defendantList}}" class="{{action ==index && isDefendant ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isDefendant" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{applicantList.length > 0}}" class="send_foot">
+      <view class="send_name">申请人</view>
+      <view class="button-group">
+        <button wx:for="{{applicantList}}" class="{{action ==index && isApplicant ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isApplicant" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{quiltApplicantList.length > 0}}" class="send_foot">
+      <view class="send_name">被申请人</view>
+      <view class="button-group">
+        <button wx:for="{{quiltApplicantList}}" class="{{action ==index && isQuiltApplicant ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isQuiltApplicant" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{otherList.length > 0}}" class="send_foot">
+      <view class="send_name">其他</view>
+      <view class="button-group">
+        <button wx:for="{{otherList}}" wx:key="index"  class="{{action ==index && isOther ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isOther" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{agentList.length > 0}}" class="send_foot">
+      <view class="send_name">代理人</view>
+      <view class="button-group">
+        <button wx:for="{{agentList}}" class="{{action ==index && isAgent ? 'action_button': ''}}" data-index="{{index}}" data-item="{{item}}" data-name="isAgent" bind:tap="handleDsrChange">
+          {{item.dsrmc}}
+        </button>
+      </view>
+    </view>
+    <view class="dsr_retract" bind:tap="onCloseDsr">
+        收起
+        <image class="sort_img" src="../../static/images/paixu-icon.png" alt="" />
+    </view>
+  </view>
+  <view class="sendLoading" >
+        <view class="loadingCard" wx:for="{{sendLoding}}" wx:key="id"  data-item="{{item.id}}" bind:tap="sedDetailFun">
+          <view class="tongzhiFile">{{item.wsmc}} </view>
+          <view class="pensonInfo">
+            <view>
+              <view class="sendPenson"> 受送达人:</view>
+              <view class="sendPensonName">{{item.dsrmc}}</view>
+            </view>
+            <view class="sdSend">
+              <view class="sendPensonNameYg">{{item.sdfsStr}}</view>
+              <view class="sendSuccess {{ item.rwzt == '3'? 'sendSuccessOne': item.rwzt == '5'? 'sendSuccessTwo': 'sendSuccessThree'}}">
+                {{item.rwztStr}}
+              </view>
+            </view>
+          </view>
+          <!-- 创建时间 -->
+          <view class="load">
+            <view class="createTime">
+              创建时间:
+              <view class="tiemSend">{{item.createDate}}</view>
+            </view>
+            <!-- <view class="btnGrpup">
+              <button wx:if="{{active == 0}}" class="create">再次创建</button>
+              <button wx:if="{{active == 0}}" class="sendGoon">继续发送</button>
+              <button wx:if="{{active != 0}}" class="sendGoonSuccess" bind:tap="onClickShow">退回</button>
+              <button class="resetFile">撤回</button>
+            </view> -->
+          </view>
+        </view>
+      </view>
+</view>

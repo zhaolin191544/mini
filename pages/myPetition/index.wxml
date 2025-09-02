@@ -1,0 +1,122 @@
+<wxs src="../../utils/tools.wxs" module="utils"></wxs>
+<view class="top_title_petition">
+  <view class="top_title" wx:if="{{roleType==2}}">我的案件</view>
+  <view class="top_title" wx:else>我的案件</view>
+  <image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+</view>
+<view>
+  <scroll-view scroll-y class="scrollSty">
+    <view class="topScroll">
+      <image src="/static/images/top-@2x.png" style="width: 86rpx;height: 86rpx;" bind:tap="ajlbTopClick" mode="" />
+    </view>
+    <!-- 头部动态展示 -->
+    <view wx:if="{{roleType==0}}">
+      <view class="footSt">
+        <view class="everyBox {{selectIndex ==0 ? 'active' :''}}" data-item="0" data-name="全部案件" data-status="" data-tj="" data-petitionStatusList="1, 3, 4, 5, 8, 10" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/quanbuanjian.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==0 ? 'actives' :''}}">全部案件</view>
+          </view>
+          <view class="month">
+            {{dataListNum.allNum}}
+          </view>
+        </view>
+        <view class="everyBox {{selectIndex ==1 ? 'active' :''}}" data-item="1" data-name="待调解" data-status="" data-tj="" data-logicStatus="11" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/daitiaojie.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==1 ? 'actives' :''}}">待调解</view>
+          </view>
+          <view class="month">
+            {{dataListNum.dtjNum}}
+          </view>
+        </view>
+        <view class="everyBox {{selectIndex ==2 ? 'active' :''}}" data-item="2" data-name="调解中" data-logicStatus="12" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/tiaojiezhong.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==2 ? 'actives' :''}}">调解中</view>
+          </view>
+          <view class="month">
+            {{dataListNum.tjzNum}}
+          </view>
+        </view>
+        <view class="everyBox {{selectIndex ==3 ? 'active' :''}}" data-item="3" data-name="调解成功" data-status="" data-tj="" data-logicStatus="13" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/tiaojiechenggong.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==3 ? 'actives' :''}}">调解成功</view>
+          </view>
+          <view class="month">
+            {{dataListNum.tjcgNum}}
+          </view>
+        </view>
+        <view class="everyBox {{selectIndex ==4 ? 'active' :''}}" data-item="4" data-name="调解失败" data-logicStatus="14" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/tiaojieshibai.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==4 ? 'actives' :''}}">调解失败</view>
+          </view>
+          <view class="month">
+            {{dataListNum.tjsbNum}}
+          </view>
+        </view>
+        <view class="everyBox {{selectIndex ==5 ? 'active' :''}}" data-item="5" data-name="已办结" data-petitionstatuslist="4,10" bind:tap="anjianClick">
+          <view class="wz_sty">
+            <image src="/static/images/yijiean.png" mode="" class="fooImg" />
+            <view class="ajTex {{selectIndex ==5 ? 'actives' :''}}">已办结</view>
+          </view>
+          <view class="month">
+            {{dataListNum.ybjNum}}
+          </view>
+        </view>
+      </view>
+      <view class="footInput">
+        <view class="leftSty">
+          <view class="line"></view>
+          <view class="left_title">{{MyajName}}</view>
+        </view>
+        <view class="tj_input">
+          <image class="tj_img" src="../../static/images/chazhao-icon@2x.png"></image>
+          <input class="input" placeholder="请输入案号或姓名" bindinput="searchInfo" />
+        </view>
+      </view>
+    </view>
+    <view wx:else class="headStyDsr">
+      <image class="tj_imgDsr" src="../../static/images/chazhao-icon@2x.png"></image>
+      <input class="tj_inputDsr" placeholder="请输入案号或姓名" bindinput="searchInfo" />
+      <view>
+      </view>
+    </view>
+    <!-- 头部动态展示 -->
+    <view class="bodySty" wx:if="{{information.length>0}}">
+      <view wx:for="{{information}}" wx:key="id">
+        <navigator hover-class="none" open-type="navigate" data-id="{{item.petitionCode}}" url='/pages/notify/index?petitionCode={{item.petitionCode}}'>
+          <view class="cardSty">
+            <view class="send" style="color:{{colorMap[item.logicStatus] }};background-color: {{bgcMap[item.logicStatus]}};">
+              {{ roleType==2&&item.logicStatus==3 ?'调解中': bqWz[item.logicStatus] }}
+            </view>
+
+            <view>
+              <view class="sendText" wx:if="{{item.isWaitSign==1}}">*您有待签署的文书</view>
+            </view>
+            <view class="fir">
+              <view class="name">{{item.ah || ''}}</view>
+            </view>
+            <view class="two">
+              案由：{{item.aynr || ''}}
+            </view>
+            <view class="thrr">
+              <view class="lianTime">
+                申请人：{{utils.splitStr(item.dsrstr,',')[0] || ''}}
+              </view>
+              <view>
+                <view class="dahngshiren">被申请人：{{utils.splitStr(item.dsrstr,',')[1]}}</view>
+              </view>
+            </view>
+          </view>
+        </navigator>
+      </view>
+      <view wx:if="{{!hasMore}}" class="zwMore">没有更多了</view>
+    </view>
+    <view wx:else>
+      <empty message="暂无调解" imagUrl="/static/images/zanwujilu-ditu-@2x.png" />
+    </view>
+  </scroll-view>
+</view>

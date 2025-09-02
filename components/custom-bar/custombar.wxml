@@ -1,0 +1,16 @@
+<!--components/custom-bar/custombar.wxml-->
+<view class="top_title_fixed">
+  <view class="top_title">
+    <view wx:if="{{!arr}}">
+      <image src="/static/images/zhuojiantuo-icon.png" mode="" class="top_banck_img_record" bind:tap="banckClick" wx:if="{{showImg}}" />
+      <image src="/static/images/zuojiantou-icon@2x.png" mode="" class="top_banck_img" bind:tap="banckClick" wx:else />
+    </view>
+    <view wx:if="{{home==true}}">
+      <image bind:tap="banckClickHome" src="/static/images/shouye-icon.png" mode="" class="top_banck_img" />
+    </view>
+    <text style="{{showImg?'color:black':''}}">{{title}}</text>
+  
+  </view>
+  <image class="home_png_petiton" src="../../static/images/zuojiantou-icon@2x.png" wx:if="{{showImg}}"></image>
+  <image class="home_png_petiton" src="../../static/images/home-top.png" wx:else></image>
+</view>

@@ -1,0 +1,29 @@
+<!--pages/dsrProblemFeed/index.wxml-->
+<custon-bar title="" showImg="false"></custon-bar>
+<view class="pageAll">
+  <view class="topTex"> 请选择反馈类型</view>
+  <view class="fkTop">
+    <view class="fkKf">向开发者反馈</view>
+    <view class="line"></view>
+  </view>
+  <van-cell-group inset border-top='false' custom-class="vanGroup">
+    <view wx:for="{{recordDate}}" wx:key="id">
+      <van-cell label="请向开发者反馈小程序功能异常问题" size="large" label-class="valueStys" border="{{false}}" is-link link-type="navigateTo" data-id="{{item.id}}" bind:click="funcUnusual" >
+        <view slot="title">
+          <view class="cellName"> {{item.version}}</view>
+        </view>
+      </van-cell>
+    </view>
+  </van-cell-group>
+  <view class="fkTop">
+    <view class="fkKfWx">向微信平台投诉</view>
+    <view class="line"></view>
+  </view>
+  <van-cell-group inset border-top='false' custom-class="vanGroup">
+    <van-cell label="若遇色情、诱导、骚扰、欺诈、恶意营销、违法犯罪等情况，可向微信举报" size="large" label-class="valueStys" border="{{false}}" is-link link-type="navigateTo" url="/pages/dsrFunUnusual/index?flag=1" >
+      <view slot="title">
+        <view class="cellName" >违规举报</view>
+      </view>
+    </van-cell>
+  </van-cell-group>
+</view>

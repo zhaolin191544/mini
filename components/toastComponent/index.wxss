@@ -1,0 +1,70 @@
+
+
+.line {
+  border-bottom: 1rpx solid #ededed;
+}
+.qsSuccess{
+  padding: 26rpx;
+}
+
+
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11;
+}
+.modal-mask-tj {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #000;
+  color: white;
+  border-radius: 10px;
+  width: 20%;
+  /* max-width: 600rpx; */
+  text-align: center;
+  transform: rotate(90deg);
+  font-size: 30rpx;
+  width: 172rpx;
+  height: 172rpx;
+}
+.modal-content-tj {
+  background:rgba(0, 0, 0, 0.6);
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 30rpx;
+  width: 322rpx;
+  height: 259rpx;
+}
+
+.btnstyCancel {
+  font-size: 20rpx;
+  color: #808080;
+  border: 1rpx solid #808080;
+}
+
+.btnstyConfirm {
+  font-size: 20rpx;
+  color: white;
+  background-color: #438feb;
+  letter-spacing: 4rpx;
+
+}

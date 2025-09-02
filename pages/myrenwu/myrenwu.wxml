@@ -1,0 +1,16 @@
+
+<view class="btnSty">
+    <button class="oneBtn" 
+    open-type="chooseAvatar"
+    bind:chooseavatar="onChooseAvatar"
+   >一键授权登录</button>
+   <navigator hover-class="none" url="/pages/index/index">
+    <button class="twoBtn">
+      暂不登录
+      </button>
+    </navigator>
+  </view>
+  
+
+
+

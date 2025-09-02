@@ -1,0 +1,56 @@
+<!--pages/tjList/index.wxml-->
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<!-- <custon-bar title="审批列表"></custon-bar> -->
+<view class="top_title_petition">
+ <view class="top_title">我的申请</view>
+ <image class="home_png_petiton" src="../../static/images/home-top.png"></image>
+</view>
+<scroll-view scroll-y style="position: absolute; top:196rpx; bottom: 0;left: 0;right: 0;"> 
+  <view class="tj_centent">
+    <view class="tj_hander">
+      <view class="tj_input">
+        <input class="input" placeholder="请输入案号或姓名"
+        bindinput="passWdInput" />
+        <image class="tj_img" src="../../static/images/chazhao-icon@2x.png" ></image>
+      </view>
+      <view class="hander_select"> 
+        <view class="{{action=='1'?'active':''}}" bind:tap="handleSelect" data-index="1" style="margin-right: 40rpx;">待审批</view>
+        <view class="{{action=='2'?'active':''}}" bind:tap="handleSelect" data-index="2">已审批</view>
+        <!-- <view wx:if="{{clerk}}" class="{{action=='5'?'active':''}}" bind:tap="handleSelect" data-index="5">被退回</view>
+        <view wx:if="{{dept}}" class="{{action=='6'?'active':''}}" bind:tap="handleSelect" data-index="6">已退回</view>
+        <view class="{{action=='4'?'active':''}}" bind:tap="handleSelect" data-index="4">已结案</view> -->
+      </view>
+    </view>
+    <view class="ti_main">
+      <view class="date_sort" bind:tap="handleSort">
+        时间排序
+        <image wx:if="{{orderBy == 'a.update_date'}}" class="sort_img" src="../../static/images/paixu-icon.png" alt=""/>
+        <image wx:else class="sort_img" src="../../static/images/down-icon.png" alt=""/>
+      </view>
+      <view wx:for="{{spList}}" wx:key="id">
+            <view class="cardSty" data-item="{{item}}" bind:tap="handleLink">
+              <view class="send" style="color:{{colorMap[item.logicStatus] }};">
+              <view style="background-color: {{bgcMap[item.logicStatus]}};" class="spText">
+                {{bqWz[item.logicStatus] }}
+              </view>
+               
+              </view>
+              <view class="fir">
+                <view class="name">{{item.ah || ''}}</view>
+              </view>
+              <view class="two">
+                案由：{{item.aynr || ''}}
+              </view>
+              <view class="thrr">
+                <view wx:if="{{item.sarq}}" class="lianTime">
+                  收案时间：{{tools.cutOut(item.sarq) || ''}}
+                </view>
+                <view style="width: 316rpx;text-align: right;">
+                  <view class="dahngshiren">当事人：{{item.dsrstr}}</view>
+                </view>
+              </view>
+            </view>
+        </view>
+    </view>
+  </view>
+</scroll-view>

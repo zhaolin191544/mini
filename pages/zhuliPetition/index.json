@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "my-list":"/components/pullDownRefresh/index",
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "enablePullDownRefresh": true
+}

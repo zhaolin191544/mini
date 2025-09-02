@@ -1,0 +1,16 @@
+<view class="{{tj?'modal-mask-tj' :'modal-mask'}}" wx:if="{{visible}}">
+  <view class="{{tj? 'modal-content-tj':'modal-content'}}">
+    <view class="textSty">
+      <van-toast />
+      <view class="qsSuccess">
+        <view style="margin-bottom: 20rpx;">
+          <van-icon name="close" wx:if="{{tj}}" />
+          <van-icon name="success" wx:else />
+        </view>
+        <view class="modal-body">
+          <text style="{{tj?'line-height:50rpx' :''}}">{{message}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

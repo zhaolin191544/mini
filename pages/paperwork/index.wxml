@@ -1,0 +1,35 @@
+<!--pages/paperwork/index.wxml-->
+<custon-bar title="证件核验"></custon-bar>
+<view class="paperwork_conetnt">
+  <view class="paperwork_tilte">请填写您本人的身份信息</view>
+  <view class="paperwork_main">
+    <view class="paperwork_type">
+      <view>
+        <view>证件类型</view>
+        <view class="zj_arrow">
+          <image src="../../static/images/youjiantuo-icon.png" mode=""/>
+        </view>
+      </view>
+      <view class="paperwork_name">身份证</view>
+    </view>
+    <view class="paperwork_type">
+      <view>
+        <view>证件号码</view>
+      </view>
+      <view class="paperwork_name">
+        <input type="text" class="inputSty"  placeholder="请输入证件号码" value="{{zjhm}}" bindinput="zjhmInput" />
+      </view>
+    </view>
+    <view class="paperwork_type paperwork_line">
+      <view>
+        <view>姓名</view>
+      </view>
+      <view class="paperwork_name">
+        <input type="text" class="inputSty" placeholder="请输入姓名" value="{{name}}" bindinput="nameInput" />
+      </view>
+    </view>
+  </view>
+  <view class="footer" bind:tap="handleSbumit">
+    开始验证
+  </view>
+</view>

@@ -1,0 +1,5 @@
+<!--pages/dsrUpdateDetail/uploadDetail.wxml-->
+<custon-bar title="版本更新详情" showImg="false"></custon-bar>
+<view class="pageAll">
+  <view class="InfoDetail">{{updateDetail}}</view>
+</view>

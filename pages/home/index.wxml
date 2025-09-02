@@ -1,0 +1,205 @@
+<view class="home-content">
+  <view class="home-top">
+    <view class="top_title">
+      e助手
+    </view>
+    <image class="home_png" src="../../static/images/home-top.png"></image>
+    <view class="home-main">
+      <view class="main_avater">
+        <image class="avater_img" src="../../static/images/Frame.png" />
+        <view class="main_text">
+          <view class="main_name" wx:if="{{ type }}">{{ name }}</view>
+          <view class="main_name no_login" wx:else>
+            <text>未登录</text>
+            <van-button size="mini" color="#7fd8f5" bind:tap="handleLogin">点击登录</van-button>
+          </view>
+          <view>
+            <image wx:if="{{type == '0' }}" class="main_bq" src="../../static/images/tiaojieyuan-home.png"></image>
+            <image wx:if="{{type == '1' }}" class="main_bq" src="../../static/images/zhuli-label@2x.png"></image>
+            <image wx:if="{{type == '2' && ser.trueType == '2'  }}" class="main_bq" src="../../static/images/dangshiren-label.png"></image>
+            <image wx:if="{{ user.trueType  == '3' }}" class="main_bq" src="../../static/images/dailiren-home.png"></image>
+            <!-- <image style="display: none;" src="../../static/images/zhuli-home.png"></image>
+               <image style="display: none;" src="../../static/images/zhuli-home.png"></image> -->
+          </view>
+        </view>
+      </view>
+      <view class="mian_right">
+        <image class="right_inf" src="../../static/images/lingdang-home.png"></image>
+        <!-- <view class="right_mess">
+         </view> -->
+      </view>
+    </view>
+  </view>
+  <scroll-view scroll-y wx:if="{{ type }}">
+    <view class="select_aj" bind:tap="handelLinkAj">
+      <image class="select_img" src="../../static/images/home-aj.png" alt="title" />
+      <view class="center">
+        <view class="center_aj" wx:if="{{type == '2'}}"> 我的案件</view>
+        <view class="center_aj" wx:else>我的案件</view>
+        <view class="center_enter enter_aj">
+          点击进入
+          <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+        </view>
+      </view>
+    </view>
+
+    <view class="select_footerSd" wx:if="{{type == '2' }}">
+      <view class="footer_left" bind:tap="handelLinkSp">
+        <image wx:if="{{type == '0' }}" class="footer_img" src="../../static/images/home-sp.png" alt="title" />
+        <image wx:if="{{type == '2' }}" class="footer_img" src="../../static/images/2.png" alt="title" />
+        <image wx:if="{{type == '1' }}" class="footer_img" src="../../static/images/myMess.png" alt="title" />
+        <view class="footer_center">
+          <view wx:if="{{type == '0' }}" class="center_aj">我的申请</view>
+          <view wx:if="{{type == '1' }}" class="center_aj">我的消息</view>
+          <view wx:if="{{type == '2' }}" class="center_aj">文书查收</view>
+          <view class="center_enter enter_dz" style="background-color: #5089f9;">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+      <view class="footer_right" bind:tap="handelLinkGrLa">
+        <image class="right_img" src="../../static/images/lianInfo.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">在线立案</view>
+          <view class="center_enter enter_gr" style="background-color: #3cb77f;">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="select_tj" bind:tap="handelLinkTj" wx:else>
+      <image class="select_img" src="../../static/images/home-tj.png" alt="title" />
+      <view class="center">
+        <view wx:if="{{type == '0' }}" class="center_aj">我的调解</view>
+        <view wx:if="{{type == '2' }}" class="center_aj">立案信息</view>
+        <view wx:if="{{type == '1' }}" class="center_aj">我的任务</view>
+        <view class="center_enter enter_tj">
+          点击进入
+          <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+        </view>
+      </view>
+    </view>
+    <view class="select_footer">
+      <view wx:if="{{type != '2'}}" class="footer_left" bind:tap="handelLinkSpSd">
+        <image wx:if="{{type == '0' }}" class="footer_img" src="../../static/images/home-sp.png" alt="title" />
+        <image wx:if="{{type == '2' }}" class="footer_img" src="../../static/images/home-dz.png" alt="title" />
+        <image wx:if="{{type == '1' }}" class="footer_img" src="../../static/images/myMess.png" alt="title" />
+        <view class="footer_center">
+          <view wx:if="{{type == '0' }}" class="center_aj">我的申请</view>
+          <view wx:if="{{type == '1' }}" class="center_aj">我的消息</view>
+          <!-- <view wx:if="{{type == '2' }}" class="center_aj">地址确认</view> -->
+          <view class="center_enter enter_dz">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+
+
+      <view wx:if="{{type == '1'}}" class="footer_left" style="margin-left: 24rpx;" bind:tap="handelLinkSpSd">
+        <image class="footer_img" src="../../static/images/home-sp.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">我的申请</view>
+          <view class="center_enter enter_dz" style="background-color: #5089f9;">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+
+      <!-- <view wx:if="{{type == '1'}}" class="footer_right" bind:tap="handelLinkGr">
+        <image class="right_img" src="../../static/images/home-gr.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">个人中心</view>
+          <view class="center_enter enter_gr">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view> -->
+    </view>
+  </scroll-view>
+
+  <scroll-view wx:else>
+    <view class="select_aj" bind:tap="handleToLogin">
+      <image class="select_img" src="/static/images/home-aj.png" alt="title" />
+      <view class="center">
+        <view class="center_aj">我的案件</view>
+        <view class="center_enter enter_aj">
+          点击进入
+          <image class="enter_icon" src="/static/images/annujiantou-icon.png" alt="" />
+        </view>
+      </view>
+    </view>
+
+    <view class="select_footerSd">
+      <view class="footer_left" bind:tap="handleToLogin">
+        <image class="footer_img" src="/static/images/2.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">文书查收</view>
+          <view class="center_enter enter_dz" style="background-color: #5089f9;">
+            点击进入
+            <image class="enter_icon" src="../../static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+      <view class="footer_right" bind:tap="handleToLogin">
+        <image class="right_img" src="/static/images/lianInfo.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">在线立案</view>
+          <view class="center_enter enter_gr" style="background-color: #3cb77f;">
+            点击进入
+            <image class="enter_icon" src="/static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="select_footerSd">
+      <view class="footer_left" bind:tap="handleToLogin">
+        <image class="footer_img" src="/static/images/home-dz.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">地址确认</view>
+          <view class="center_enter enter_dz">
+            点击进入
+            <image class="enter_icon" src="/static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+
+      <view class="footer_right" bind:tap="handleToLogin">
+        <image class="right_img" src="/static/images/home-gr.png" alt="title" />
+        <view class="footer_center">
+          <view class="center_aj">个人中心</view>
+          <view class="center_enter enter_gr">
+            点击进入
+            <image class="enter_icon" src="/static/images/annujiantou-icon.png" alt="" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- <van-popup show="{{showSubScrib}}" custom-style="border-radius: 10rpx">
+    <view class="subscrib-tip">
+      <view class="subscrib-tip-wrap">
+        <view class="tip_png_wrap">
+          <image class="tip_png" src="/static/images/notice.png"></image>
+        </view>
+        <view class="subscrib-tip-content">
+          <view style="font-size: 34rpx; margin-bottom: 43rpx;">开启消息通知</view>
+          <view style="font-size: 26rpx; color: #595959;">开启消息通知，第一时间获取文书送达通知</view>
+          <view style="margin-top: 43rpx;">
+            <van-button type="info" custom-style="padding: 0px; width: 330rpx; height: 70rpx;">去开启</van-button>
+          </view>
+          <view style="margin-top: 30rpx;"> 
+            <text style="font-size: 26rpx; color: #b4b4b4;" bind:tap="handleCloseSubscrib">下次再说</text> 
+          </view>
+        </view>
+      </view>
+    </view>
+  </van-popup> -->
+</view>
+<!-- bind:close="onCloseService" -->

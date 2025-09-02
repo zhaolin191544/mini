@@ -1,0 +1,41 @@
+<!--pages/register/index.wxml-->
+<custon-bar title="e助手"></custon-bar>
+
+<!-- wx:if="{{isFirstStep}}" -->
+<view style="margin-top:176rpx" class="e_form_validate">
+  <view style="padding-top: 32rpx;text-indent: 26rpx; opacity: 0.6; font-size: small; ">请填写您本人的身份信息</view>
+  <van-divider />
+
+  <van-field value="{{name}}" label="姓名" placeholder="请输入用户名" input-align="right" size="large" label-class="label_cls" maxlength="{{12}}" required bind:input="input" data-type="name">
+  </van-field>
+
+  <van-cell title-width="140px" title="证件类型" value="{{idTypeVal}}" arrow-direction="down" is-link required bind:click="openSheet"></van-cell>
+
+  <van-action-sheet show="{{sheetShow}}" actions="{{idTypeOpts}}" bind:close="closeSheet" bind:select="selectSheet"></van-action-sheet>
+
+  <van-field value="{{idNum}}" label="证件号码" placeholder="请输入证件号码" input-align="right" size="large" label-class="label_cls" maxlength="18" required bind:input="input" data-type="idNum" error-message="{{ rules.idNum.message }}"  error-message-align="right">
+  </van-field>
+
+  <van-field value="{{phoneNum}}" label="手机号码" disabled placeholder="请输入手机号码" input-align="right" size="large" label-class="label_cls" maxlength="11" required bind:input="input" data-type="phoneNum">
+  </van-field>
+
+  <view style="display: flex; flex-direction:column;align-items:center;justify-content: center; font-size: 26rpx;line-height: 1.8;color: rgba（0, 0, 0, 0.6）; margin-top: 30rpx;margin-bottom: 60rpx;">
+    <text>完成身份证验证的用户在本平台的所有操作（包括但不限于于 </text>
+    <text>点击、阅读、发送和接受文字、文档、语音、照片、视频 </text>
+    <text>等）将视为用户本人操作 </text>
+  </view>
+  
+  <button class="regist_btn" style="font-size: 26rpx;" bind:tap="validateIdentity">同意, 验证身份信息</button>
+  <van-popup show="{{popupShow}}" custom-style="border-radius:20rpx">
+    <view style="display: flex; flex-direction: column; align-items: center; width: 80vw; height: 33vh;">
+      <view style="display: flex; flex-direction: column; align-items: center;margin-top: 60rpx;">
+        <van-image round width="120rpx" height="120rpx" src="/static/images/zs-title.png" fit="cover" />
+        <span style="margin-top: 24rpx;"> 溯源治理平台e助手 </span>
+      </view>
+      <view style="display: flex; flex-direction: column; align-items: center; margin-top: 60rpx;">
+        <span bind:tap="onClosePopup" style="margin-bottom: 4rpx;"> 取消 </span>
+        <button class="regist_btn" open-type="getPhoneNumber" bind:getphonenumber="confirmPopup">获取手机号</button>
+      </view>
+    </view>
+  </van-popup>
+</view>

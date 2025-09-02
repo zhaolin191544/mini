@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTitleText": "证件核验",
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

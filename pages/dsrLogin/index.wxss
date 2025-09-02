@@ -1,0 +1,102 @@
+.top_title_petition {
+  position: absolute;
+  top: 100rpx;
+  left: 0rpx;
+  color: #fff;
+  font-size: 36rpx;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.home_png_petiton {
+  width: 100%;
+  height: 178rpx;
+}
+.dsr_centent{
+  padding-bottom: 20rpx;
+}
+.dsr_tx{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 65rpx;
+}
+.dsr_tx_select{
+  margin-top: 238rpx;
+}
+.dsr_tx image{
+  width: 174rpx;
+  height: 174rpx;
+}
+.dsr_tx_sf{
+  margin-top: 33rpx;
+  font-size: 32rpx;
+  color: #323233;
+}
+.dsr_select{
+  display: flex;
+  justify-content: center;
+  margin-top: 61rpx;
+}
+.select{
+  width: 242rpx;
+  height: 81rpx;
+  border-radius: 37rpx;
+  border:2rpx solid #DCDCDC;
+  text-align: center;
+  line-height: 81rpx;
+  font-size: 40rpx;
+  color: #DCDCDC;
+  margin:0 36rpx;
+}
+.active{
+  color: #fff;
+  border: 0;
+  background-color: #438FEB;
+}
+.paperwork_tilte{
+  margin-top: 115rpx;
+  font-size: 26rpx;
+  margin-left: 32rpx;
+  color: #262626;
+}
+.paperwork_main{
+  padding: 0 32rpx;
+  background-color: #fff;
+  color: #323233;
+  font-size: 26rpx;
+}
+.zj_arrow image{
+  position: absolute;
+  right: 20rpx;
+  top: 50rpx;
+  width: 24rpx;
+  height: 24rpx;
+}
+.paperwork_type{
+  padding: 14rpx 0 20rpx 0;
+  position: relative;
+  border-bottom: 1px solid #E1DFDF;
+}
+.placeholderClass{
+  color: #999;
+}
+.paperwork_name{
+  margin-top: 16rpx;
+  color: #999;
+}
+.der_login{
+  width: 552rpx;
+  height: 90rpx;
+  background-color: #438FEB;
+  border-radius: 8rpx;
+  text-align: center;
+  line-height: 90rpx;
+  font-size: 32rpx;
+  color: #fff;
+  margin:85rpx auto 0 auto;
+}
+.der_login_select{
+  margin-top: 230rpx;
+}

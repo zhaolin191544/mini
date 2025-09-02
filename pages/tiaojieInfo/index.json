@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+  "custon-bar":"/components/custom-bar/custombar",
+  "dialog":"/components/dialog/index",
+  "Toast":"/components/toastComponent/index"
+  },
+  "navigationBarTitleText": "调解详情",
+  "navigationBarTextStyle": "white"
+}

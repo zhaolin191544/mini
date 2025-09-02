@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar",
+    "empty":"/components/empty/index"
+  },
+  "navigationBarTitleText": "我的消息",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#509ef5"
+}

@@ -1,0 +1,8 @@
+<custon-bar title="送达详情"></custon-bar>
+<view style="margin-top: 170rpx; padding: 0rpx 25rpx 0rpx 25rpx;">
+  <scroll-view scroll-y >
+      <view class="fileArea">
+        <image src="{{sdFileUrl}}" data-src="{{sdFileUrl}}" mode="widthFix" class="qsImage" bind:tap="imagePreview" />
+      </view>
+    </scroll-view>
+</view>

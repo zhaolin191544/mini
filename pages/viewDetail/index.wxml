@@ -1,0 +1,167 @@
+<custon-bar wx:if="{{tjsc}}" title="申请调解"></custon-bar>
+<custon-bar wx:else title="调解变更"></custon-bar>
+
+<view class="viewInfo">
+  <view class="sqtjWay">
+    *请选择调解方式
+  </view>
+  <view class="btnGrop">
+    <view class="xianxaiTiao">
+      <button style="border: none;" class="btnOneXx" data-index='1' bind:tap="tjggXia" class="{{mediationWay==='1' ? 'xx-tj':'sp-tj'}}">线下调解</button>
+      <button class="btnTwoXx" data-index='2' bind:tap="tjggXia" class="{{mediationWay==='2' ? 'xx-tj':'sp-tj'}}">视频调解</button>
+    </view>
+  </view>
+  <van-divider customStyle="margin:0rpx" />
+  <view class="tiaojieList">
+    <view class="form-item">
+      <view style="font-size: 28rpx;">调解时间</view>
+      <view class="picker-container">
+        <!--  -->
+        <view bind:tap="bindTimeChange" class="picker">
+          <view style="display:flex;justify-content: space-between;margin-left: 10rpx;">
+            <view class="{{date ?'pickA' :'picker-value'}}">{{date || '请选择日期'}}</view>
+            <view style="margin:22rpx 20rpx 0rpx 0rpx">
+              <image src="/static/images/arrow-down-icon-l@2x.png" mode="111" style="width:32rpx;height:35rpx;" />
+            </view>
+          </view>
+        </view>
+        <!--TODO  -->
+        <van-popup round position="bottom" show="{{ show }}" bind:close="onClose">
+          <van-datetime-picker bind:confirm="popConfirm" type="year-month" value="{{ currentDate }}" min-date="{{ minDate }}" />
+        </van-popup>
+        <!--  -->
+        <view mode="time" value="{{time}}" bind:tap="bindTimeChangeDate" class="picker" style="margin-left: 30rpx;">
+          <view style="display:flex;justify-content: space-between;margin-left: 10rpx;">
+            <view class="{{time ?'pickA' :'picker-value'}}">{{time || '请选择时间'}}</view>
+            <view style="margin:22rpx 20rpx 0rpx 0rpx">
+              <image src="/static/images/arrow-down-icon-l@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+            </view>
+          </view>
+        </view>
+        <!--  -->
+      </view>
+    </view>
+    <view class="form-item">
+      <view style="font-size: 28rpx;">调解时长</view>
+      <view class="picker-container">
+        <view mode="selector" bind:tap="bindTimeChangeHour" class="pickerTwo">
+          <view style="display:flex;justify-content: space-between;">
+            <view wx:if="{{tjsc==='1'}}" class="{{timeHourDateXz ?'pickA' :'picker-value'}}">{{ timeHourDateXz||'请选择时长'}}</view>
+            <view wx:else class="{{timeHourDate ?'pickA' :'picker-value'}}">{{ timeHourDate||'请选择时长'}}</view>
+            <view style="margin:22rpx 20rpx 0rpx 0rpx">
+              <image src="/static/images/arrow-down-icon-l@2x.png" mode="" style="width:32rpx;height:35rpx;" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{mediationWay=='1'}}">
+      <view class="form-item">
+        <view style="font-size: 28rpx;">调解地点</view>
+        <view class="picker-container">
+          <input column-class='pickerSty' size='large' range="{{locations}}" value="{{timeIndexCity}}" style="font-size: 26rpx;" class="pickerTwo" placeholder="请填写" bind:change="timeChangeCity">
+          <!-- <view style="display:flex;justify-content: space-between;">
+            <view class="{{time ?'pickA' :'picker-value'}}"">{{timeIndexCity || '请选择'}}</view>
+            <view style="margin:22rpx 20rpx 0rpx 0rpx">
+              <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;background-color: #f2f2f2;" />
+            </view>
+          </view> -->
+          </input>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="dangshi">
+  <view class="gouxuan">勾选当事人：</view>
+  <view class="quanbu" bind:tap="qxDsr">全选</view>
+</view>
+<!--  -->
+<scroll-view scroll-y="true" style="height: 1000rpx;">
+  <view class="dangshiList">
+    <view class="footerList">
+      <view class='yuangao' wx:for="{{yuanPensonDate}}" wx:key="personCode">
+        <view class="titleFoote">
+          <view class="line"></view>
+          <view class="ygText">{{item.ssdw}}</view>
+        </view>
+        <view class="nameText">
+          <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChange" class="checkBocx">{{item.personName}}
+          </van-checkbox>
+          <van-divider wx:if="{{yuanPensonDate.length >1}}" />
+          <view class="dailiPenson" wx:if="{{item.dlrList && item.dlrList.length>0}}">
+            <text style="font-weight: 400;font-size: 26rpx;color: #262626;"> 代理人:</text>
+            <view style="margin-top: -8px;margin-left: 15rpx;font-weight: 400;font-size: 26rpx;color: #262626;" wx:for="{{item.dlrList}}" wx:for-item="dlrListItem" wx:key="dlDsrCode">
+              <van-checkbox data-text="{{dlrListItem}}" value="{{ dlrListItem.checked }}" bind:change="onChangeFou" class="checkBocx">{{dlrListItem.personName}}
+              </van-checkbox>
+            </view>
+          </view>
+        </view>
+        <van-divider wx:if="{{dlrListItem.length>1}}" />
+      </view>
+    </view>
+    <view class="footerListFooter">
+      <view class='yuangao' wx:for="{{beiPensonDate}}" wx:key="personCode">
+        <view class="titleFoote">
+          <view class="line"></view>
+          <view class="ygText">{{item.ssdw}}</view>
+        </view>
+        <view class="beiText">
+          <van-checkbox data-text="{{item}}" value="{{item.checked }}" bind:change="onChangeSixYg" class="checkBocx">{{item.personName}}
+          </van-checkbox>
+          <!-- 被告代理人 -->
+          <van-divider wx:if="{{beiPensonDate.length >1}}" />
+          <view class="dailiPenson" wx:if="{{item.dlrList && item.dlrList.length>0}}">
+            <text style="font-weight: 400;font-size: 26rpx;color: #262626;"> 代理人:</text>
+            <view style="margin-top: -8px;margin-left: 10rpx;font-weight: 400;font-size: 26rpx;color: #262626;" wx:for="{{item.dlrList}}" wx:for-item="dlrListItem" wx:key="dlDsrCode">
+              <van-checkbox data-text="{{dlrListItem}}" value="{{ dlrListItem.checked }}" bind:change="onChangeSix" class="checkBocx">{{dlrListItem.personName}}
+              </van-checkbox>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- add -->
+  <button wx:if="{{tjsc}}" class="footerBtnSty" bind:tap="showPopupTwo">保存</button>
+  <!-- change -->
+  <button wx:else class="footerBtnSty" bind:tap="showPopupTwo">保存修改</button>
+</scroll-view>
+<van-popup show="{{ showTwo }}" bind:close="onCloseshowTwo">
+  <view class="viewPop">
+    <view>
+      <image src="/static/images/tomgzhi-icon@2x.png" mode="" style="width: 134rpx;height: 134rpx;margin: 4rpx 233rpx;" />
+      <view class="tongzhi">- 调解通知 -</view>
+    </view>
+    <view class="wenziInfo">
+      <view>尊敬的当事人:</view>
+      您好！
+      <view>本案采用视频调解的方式进行现将相关事宜通知</view>
+      如下：
+      <view style="font-weight: bold;">调解时间:<text style="color: #438FEB;font-weight:normal;">{{ date}} {{ timesDate[timeIndex] || '暂无'}}
+        </text></view>
+      <view style="font-weight: bold;"> 调解时长: <text style="color:#438FEB;font-weight: normal;">{{timeHourDate[timeIndexHour]+'分钟' || '暂无'}}</text></view>
+      请准时登录加入视频调解。我们期待通过此次
+      视频调解，能够促成双方达成和解，共同解决纠纷。感谢您的理解与配合！
+    </view>
+    <van-divider />
+    <view class="peopleList">
+      <text class="popPenson">
+        当事人：<text style="color: #3075C9;">张三、李彰武、张三、张三、</text>
+      </text>
+    </view>
+    <button class="fasongBtn" bind:tap="onCloseshowTwo">发送</button>
+  </view>
+</van-popup>
+<!-- 时间left弹窗 -->
+<van-popup position="bottom" show="{{tjsjLeft}}">
+  <van-datetime-picker title='' value="{{ currentDateTjsjLeft }}" type="date" bind:cancel="tjsjLeftLeft" bind:confirm="onInputTjsjLeft" />
+</van-popup>
+<!-- right -->
+<van-popup position="bottom" show="{{tjsjRight}}">
+  <van-datetime-picker type="time" bind:cancel="tjsjLeftRightChange" value='{{currentDateRight }}' bind:confirm="onInputTjsjRightChange" />
+</van-popup>
+<!-- 时长 -->
+<van-popup position="bottom" show="{{tjsjscPage}}">
+  <van-picker show-toolbar="true" columns="{{timeHourDates }}" bind:confirm="onInputTjsjRightScPage" bind:cancel="tjsjLeftRightScPage" />
+</van-popup>

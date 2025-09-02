@@ -1,0 +1,34 @@
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="开庭列表"></custon-bar>
+<view class="inputClass">
+  <input value="{{ value }}" placeholder="请输入案号或姓名" bindinput="passWdInput" border="{{ false }}" class="inputClassSty">
+  </input>
+  <image src="/static/images/chazhao-icon@2x.png" mode="" class="searchImg" bind:tap="handleClickSerch" />
+</view>
+
+<view class="card">
+  <view class="timePx" bind:tap="handleSortZli">
+    时间排序
+    <image wx:if="{{orderBy === '1'}}" class="sort_img" src="../../static/images/paixu-icon.png" alt="" />
+    <image wx:else class="sort_img" src="../../static/images/down-icon.png" alt="" />
+  </view>
+  <view class="ahCard" wx:for="{{ktList}}" wx:key="id"  data-item="{{item}}"  bind:tap="sendDetail">
+    <view class="cardSty">
+      <view class="sendInfo">送达详情</view>
+      <view class="petitionCode">{{item.ah}}</view>
+    </view>
+    <view class="line"> </view>
+    <view class="fileName">
+      <view>{{item.ajjbxx.laayStr}}</view>
+      <view>{{tools.sliceKtLast(item.yjkssj)}}</view>
+      <view>{{item.ktdd}}</view>
+    </view>
+    <!-- <view class="lines"> </view>
+    <view class="fileNameSs">
+      <view>被告：{{item.ssPenson}}</view>
+      <view>邮寄送达</view>
+      <view>已签收</view>
+    </view> -->
+  </view>
+
+</view>

@@ -1,0 +1,41 @@
+<custon-bar title="任务详情"></custon-bar>
+<view class="bodys">
+  <view class="send" wx:for="{{sendList}}" wx:key="id">
+    <view class="firs" >
+      <view class="sendLodings">送达中</view>
+      <view style="font-size: 14px;font-weight: 600;">已经审理
+        <text style="color: #5e94e0;">{{item.day}}</text>
+        天
+      </view>
+    </view>
+    <view class="fors" >
+      <view>受送达人：<text style="color:#070707 ;">{{item.name}}</text></view>
+      <view>诉讼地位：<text style="color:#070707 ;">{{item.ss}}</text></view>
+    </view>
+    <view style="color: #676767;  font-size: 13px;padding: 8px;">
+      <view style="padding-bottom: 15px;">联系电话:{{item.phe}}</view>
+      <view style="padding-bottom: 15px;">
+        <text>送达地址:{{item.address}}</text>
+        <text style="text-align: start; direction: rtl;"><text style="color:#070707 ;">     </text></text>
+      </view>
+      <view style="padding-bottom: 15px;">创建时间：<text style="color:#070707 ;">  {{item.creaTime}}  </text></view>
+      <view>案件所属法院：<text style="color:#070707 ;"> {{item.fy}}</text></view>
+    </view>
+    <!-- 底部按钮 -->
+    <view class="btnSty">
+      <view><van-button size="small" type="primary">再次创建</van-button></view>
+      <view><van-button size="small" type="primary">继续发送</van-button></view>
+     <view>
+      <button class="btnTree">撤回</button>
+     </view>
+      <!-- <view><van-button size="small" style="background-color: ''!important;">撤回</van-button></view> -->
+    </view>
+  </view>
+ <view>
+  <view class="footers">
+      <view>
+        <van-steps active-color="#4390ec" direction="vertical" active="{{ actives }}" steps="{{ stepsList }}" />
+      </view>
+    </view>
+ </view>
+</view>

@@ -1,0 +1,95 @@
+// pages/dsrLaXz/index.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    checked:true
+
+  },
+  onChange(event){
+    this.setData({
+      checked:event.detail
+    })
+    if(this.data.checked==false){
+      wx.showToast({
+        title: '请勾选立案须知！',
+        icon:'error'
+      })
+    }
+  },
+  laxzChange(){
+    if(this.data.checked==false){
+      wx.showToast({
+        title: '请勾选用户条例！',
+        icon:'error'
+      })
+      return
+    }else{
+      wx.navigateTo({
+        url: '/pages/dsrLaDetail/index',
+      })
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+
+  },
+  gonOnLa(){
+    wx.reLaunch({
+      url: '/pages/dsrLaDetail/index',
+    })
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  }
+})

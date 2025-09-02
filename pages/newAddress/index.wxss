@@ -1,0 +1,262 @@
+page {
+  background-color: #f6f6f6;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+
+}
+
+.geRenxx {
+  font-size: 30rpx;
+  color: #262626;
+}
+
+.mrAddress {
+  font-size: 24rpx;
+}
+
+.xxCardAll {
+  background-color: #fff;
+  height: auto;
+  padding: 0 10rpx ;
+  border-radius: 12rpx;
+}
+
+
+.name {
+  margin-right: 116rpx;
+  font-size: 28rpx;
+  /* display: inline; */
+}
+
+input {
+  font-size: 26rpx;
+  /* color: #999999; */
+  /* display: inline; */
+  letter-spacing: 3rpx;
+}
+
+.placeholderSty {
+  background-color: red;
+}
+
+.sddz {
+  font-size: 30rpx;
+  color: #323233;
+  margin: 30rpx 0rpx 20rpx 0rpx;
+}
+
+.qqSddz {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding-bottom: 38rpx;
+}
+
+.iconClss {
+  margin-top: 10rpx;
+}
+
+.wxTh {
+  padding: 30rpx 41rpx 0rpx 29rpx;
+  font-size: 28rpx;
+}
+.deliver{
+  display: flex;
+  align-items: center;
+}
+.van-divider{
+  margin:30rpx 0 10rpx 0;
+}
+.sddzText {
+  font-size: 28rpx;
+}
+.sf_name{
+  display: flex;
+}
+.hqwxNumber {
+  width: 200rpx;
+  height: 60rpx;
+  line-height: 60rpx !important;
+  font-size: 22rpx;
+  padding: 0 !important;
+  border: 1px solid #fff !important;
+  border-radius: 0 !important;
+  text-align: left;
+  font-style: normal;
+  text-decoration-line: underline;
+}
+
+.iconClssDx {
+  display: flex;
+  align-items: center;
+}
+.iconClssDxImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  width: 26rpx;
+  height: 26rpx;
+  font-weight: 600;
+  border: 1rpx solid #000000;
+  margin-right: 16rpx;
+}
+.van-field__label {
+  color: var(--field-label-color, #646566);
+  font-size: 28rpx;
+}
+
+.inputSty {
+  margin: 40rpx;
+}
+
+.hlwqs {
+  font-weight: 400;
+  font-size: 22rpx;
+  color: #41C88B;
+}
+
+.sfzySty {
+  /* width:520rpx; */
+  padding: 39rpx 27rpx 0rpx 27rpx;
+}
+.sfzySty_content{
+  background-color: #F6F7F9;
+  border-radius: 12rpx;
+  padding: 38rpx 17rpx;
+}
+.sjr {
+  height: 26rpx;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #262626;
+}
+
+.sfzyList {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sfzyLists {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28rpx;
+}
+
+.inputStySjr {
+  width: 80%;
+  height: 65rpx;
+  line-height: 65rpx;
+  background-color: #fff;
+  border-radius: 10rpx 10rpx 10rpx 10rpx;
+}
+
+.inputxx {
+  height: 100%;
+  padding: 0rpx 22rpx 0rpx 27rpx;
+  font-size: 24rpx;
+  /* color: #999999; */
+
+}
+.sfzyListGrid{
+  margin-top: 28rpx;
+}
+.address_text{
+  display: flex;
+  justify-content: space-between;
+}
+.address_tow{
+  margin-top: 28rpx;
+}
+.city_centent{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 10rpx;
+  width: 246rpx;
+  height: 65rpx;
+  font-size: 24rpx;
+  padding: 0 28rpx 0 24rpx;
+}
+/* 设置容器的样式，使其成为一个2x2的网格布局 */
+.container {
+  padding: 10px;
+}
+.tetxStyGrid{
+ height: 5%;
+ font-size:123rpx ;
+}
+.footer_content{
+  position: fixed;
+  bottom: 0;
+  z-index: 99;
+  background-color: #fff;
+  padding: 47rpx 30rpx;
+  font-size: 20rpx;
+}
+.footer_text{
+  display: flex;
+  color: #f95566;
+}
+.footer_confirm{
+  width: 260rpx;
+  height: 70rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin: 34rpx auto 0rpx auto;
+
+}
+.confirm{
+  background-color: #438FEB;
+  color: #fff;
+}
+.be_confirm{
+  background-color: #EFEFEF;
+  color: #979797;
+}
+.inform_popup{
+  padding: 10rpx 30rpx 30rpx 30rpx; 
+  width: 540rpx;
+  /* height: 1000rpx; */
+  border-radius: 10rpx;
+  background:linear-gradient(180deg,#D3EDFC 0%,#fff 34%,#fff 100%);
+}
+.inform_title{
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #000;
+  padding-bottom: 10rpx;
+  margin-top: 33rpx;
+}
+.inform_text{
+  margin-top: 10rpx;
+  line-height: 40rpx;
+}
+.inform_confirm{
+  width: 260rpx;
+  height: 70rpx;
+  background: #438FEB;
+  border-radius: 8rpx;
+  margin: 37rpx auto 0 auto;
+  color: #fff;
+  font-size: 28rpx;
+  line-height: 70rpx;
+  text-align: center;
+}
+.inform_skip{
+  width: 60rpx;
+  margin: 37rpx auto 0 auto;
+  color: #999;
+  text-align: center;
+  font-size: 28rpx;
+  text-decoration: #D3EDFC;
+  border-bottom: 2rpx solid #999;
+}

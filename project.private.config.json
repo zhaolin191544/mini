@@ -1,0 +1,353 @@
+{
+  "description": "项目私有配置文件。此文件中的内容将覆盖 project.config.json 中的相同字段。项目的改动优先同步到此文件中。详见文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+  "projectname": "miniprogram",
+  "setting": {
+    "compileHotReLoad": true,
+    "urlCheck": false,
+    "bigPackageSizeSupport": true,
+    "skylineRenderEnable": false
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "pages/dsrUpdateRecord/updateRecord",
+          "pathName": "pages/dsrUpdateRecord/updateRecord",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrSfYz/sfInfoYz",
+          "pathName": "pages/dsrSfYz/sfInfoYz",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/notify/index",
+          "pathName": "pages/notify/index",
+          "query": "petitionCode=1920780099891634176",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/notify/index",
+          "pathName": "pages/notify/index",
+          "query": "petitionCode=1907368399160922112",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "id=1920377306156679168&type=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "id=1920377306156679168&type=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "id=1920377306156679168&type=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "id=1920377306156679168&type=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/index/index",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "id=1920377306156679168&type=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliSendDetail/index",
+          "pathName": "pages/zhuliTaskDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliTaskDetail/index",
+          "pathName": "pages/zhuliTaskDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliMyTask/index",
+          "pathName": "pages/zhuliMyTask/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliMyKtCalendar/index",
+          "pathName": "pages/zhuliMyKtCalendar/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliPetitionDetail/index",
+          "pathName": "pages/zhuliPetitionDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliPetitionDetail/index",
+          "pathName": "pages/zhuliPetitionDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliPetition/index",
+          "pathName": "pages/zhuliPetition/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/spList/index",
+          "pathName": "pages/spList/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliSendDetail/index",
+          "pathName": "pages/zhuliSendDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliKtList/index",
+          "pathName": "pages/zhuliKtList/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/zhuliMyTask/index",
+          "pathName": "pages/zhuliMyTask/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrQm/index",
+          "pathName": "pages/dsrQm/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrQm/index",
+          "pathName": "pages/dsrQm/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrTjFile/index",
+          "pathName": "pages/dsrTjFile/index",
+          "query": "id=20240613-79910.jpg&url=%2Fuserfiles%2Ffileupload%2F202407%2F1808697039071182848.jpg",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newAddress/index",
+          "pathName": "pages/newAddress/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tiaojieInfo/index",
+          "pathName": "pages/tiaojieInfo/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrQm/index",
+          "pathName": "pages/dsrQm/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrTjFile/index",
+          "pathName": "pages/dsrTjFile/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrClbc/index",
+          "pathName": "pages/dsrClbc/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dsrLaxx/index",
+          "pathName": "pages/dsrLaxx/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/myPetition/index",
+          "pathName": "pages/myPetition/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/paperwork/index",
+          "pathName": "pages/paperwork/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/myPetition/index",
+          "pathName": "pages/myPetition/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/notify/index",
+          "pathName": "pages/notify/index",
+          "query": "petitionCode=1830517156679462912",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tjList/index",
+          "pathName": "pages/tjList/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/notify/index",
+          "pathName": "pages/notify/index",
+          "query": "petitionCode=1830517156679462912",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tjList/index",
+          "pathName": "pages/tjList/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/myPetition/index",
+          "pathName": "pages/myPetition/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/spList/index",
+          "pathName": "pages/spList/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/notify/index",
+          "pathName": "pages/notify/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/myPetition/index",
+          "pathName": "pages/myPetition/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/viewDetail/index",
+          "pathName": "pages/viewDetail/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/calendar/index",
+          "pathName": "pages/calendar/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/index/index",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/login/login",
+          "pathName": "pages/login/login",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/index/index",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "libVersion": "3.7.12"
+}

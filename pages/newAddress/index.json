@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTitleText": "编辑地址",
+  "navigationBarTextStyle":"white",
+  "navigationStyle": "custom"
+}

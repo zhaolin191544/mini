@@ -1,0 +1,36 @@
+<custon-bar title="" isBack="true"></custon-bar>
+<view class="container_view">
+  <view class="xytjBook" wx:if="{{fielNotPdf=='pdf'}}">
+    <view>
+      <image src="/static/images/file-icon@2x.png" class="footImages" mode="" />
+    </view>
+    <view>
+      {{fileName}}
+    </view>
+  </view>
+  <view wx:if="{{fielNotPdf=='pdf'}}">
+    <scroll-view scroll-y style="height: auto;">
+      <view class="fileArea">
+        <image src="{{imagUrl}}" data-src="{{imagUrl}}" mode="widthFix" class="qsImage" bind:tap="imagePreview" />
+      </view>
+    </scroll-view>
+  </view>
+  <!-- <view  class="otherFile">
+    <image src="/static/images/chakan@2x.png" mode="" class="notPdfSty" />
+    <view class="file_tex"> 请点击预览查看文书内容</view>
+    <view>
+      <button class="notPdf" bind:tap="onDownloadimg">点击预览</button>
+    </view>
+  </view> -->
+  <!--  -->
+</view>
+<view class="btnFile">
+  <navigator open-type="navigate" hover-class="none" url='/pages/dsrQm/index?fileId={{fileId}}&petitionCodeClbc={{petitionCodeClbc}}&fileName={{fileName}}&uploadId={{uploadId}}'>
+    <button wx:if="{{signStatus==0 && signStatus}}" class="qrqs">确认签署</button>
+    <button wx:elif="{{signStatus==1}}" class="qrqsOk" disabled="true">已签署</button>
+    <button wx:else class="qrqsOk" style="display: none;">已签署</button>
+  </navigator>
+  <view wx:if="{{fielNotPdf=='pdf'}}">
+    <button class="downLoad" bind:tap="onDownloadimg">下载</button>
+  </view>
+</view>

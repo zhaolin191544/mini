@@ -1,0 +1,253 @@
+
+.cardSty {
+  margin-top: 178rpx;
+  padding: 0 25rpx;
+}
+
+/*  */
+/**index.wxss**/
+page {
+  background-color: #f2f2f2;
+  width: 750rpx;
+  background-color: #f6f6f6;
+}
+
+.cardFoot {
+  background-color: #fff;
+  padding: 52rpx 31rpx;
+  border-radius: 0rpx 0rpx 10rpx 10rpx;
+}
+
+.petitionCodeSty {
+  color: #262626;
+  font-size: 36rpx;
+}
+
+.ayInfo {
+  color: #438FEB;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+
+.timeSend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  font-size: 28rpx;
+  color: #595959;
+}
+
+.kt_addres {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #595959;
+}
+
+.sendName {
+  margin-top: 30rpx;
+  color: #323232;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+}
+.line{
+  width: 5rpx;
+  height: 36rpx;
+  background-color: #438FEB;
+  margin-right: 10rpx;
+}
+.a {
+  color: #000000;
+}
+
+.sdText {
+  font-size: 26rpx;
+  color: #000000;
+  line-height: 36rpx;
+  margin-bottom: 23rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dsr_name{
+  display: flex;
+  margin-top: 32rpx;
+}
+.ssdw{
+  margin-top: 32rpx;
+}
+.expand{
+  margin:6rpx 0 0 10rpx;
+  color: #438FEB;
+  font-size: 30rpx;
+}
+.dsr_open_img{
+  width: 48rpx;
+  height: 48rpx;
+  margin-left: 10rpx;
+}
+.dsr_list{
+  max-width: 630rpx;
+  display: flex;
+  /* flex-wrap: nowrap; */
+  gap: 10px;
+  overflow: hidden;
+  /* justify-content: space-between; */
+}
+.dsr_list_span{
+  min-width: 196rpx !important;
+  padding: 0 10rpx;
+}
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+button {
+  width: auto;
+  height: 55rpx;
+  line-height: 48rpx;
+  margin: 0;
+  font-size: 32rpx;
+  border-radius: 8rpx;
+  /* border: 1rpx solid #707070; */
+  color: #7D7E7F;
+  padding: 0 20rpx;
+}
+
+.action_button {
+  color: white;
+  background-color: #438FEB;
+  border: 0;
+}
+
+.send_foot {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 42rpx;
+}
+.send_name{
+  margin: 8rpx 6rpx 0 0;
+  width: 128rpx;
+}
+.sdDetail {
+  height: 476rpx;
+  border: 1rpx dashed #9FA2A9;
+  border-radius: 10rpx;
+  padding: 25rpx 23rpx;
+  overflow: auto;
+  font-size: 26rpx;
+  line-height: 36rpx;
+  color: #000000;
+}
+
+.createTim {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #858585;
+  margin-left: 20rpx;
+}
+
+.van-steps--vertical {
+  padding-left: 4rpx !important;
+}
+
+.send_retract{
+  position: relative;
+}
+.dsr_retract{
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 10rpx;
+  bottom: 10rpx;
+}
+.sort_img{
+  width: 32rpx;
+  height: 32rpx;
+  margin-left: 8rpx;
+}
+.sendLoading {
+  background-color: #F6F6F6;
+  padding: 25rpx 0rpx 80rpx 0rpx;
+}
+
+.loadingCard {
+  background-color: #fff;
+  padding: 36rpx 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 23rpx;
+}
+
+.tongzhiFile {
+  font-family: Source Han Sans CN, Source Han Sans CN;
+  font-weight: 600;
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 35rpx;
+  text-align: left;
+  text-indent: 0em;
+}
+
+.sendPenson {
+  color: #438FEB;
+  font-size: 26rpx;
+  display: inline-block;
+}
+
+.sendPensonName {
+  font-size: 26rpx;
+  display: inline;
+}
+
+.sendPensonNameYg {
+  font-size: 24rpx;
+  display: inline;
+}
+
+.sendSuccess {
+  font-size: 24rpx;
+  color: #41C88B;
+  margin-left: 35rpx;
+  display: inline-block;
+}
+.sendSuccessOne{
+  color: #438FEB;
+}
+.sendSuccessTwo{
+  color: #41C88B;
+}
+.sendSuccessThree{
+  color: #f95566;
+}
+.sendFail{
+  font-size: 24rpx;
+  color: #f95566;
+  margin-left: 35rpx;
+  display: inline-block;
+}
+
+.pensonInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34rpx;
+}
+
+.createTime {
+  font-size: 20rpx;
+  color: #848484;
+  align-items: center;
+}
+
+.load {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.tiemSend {
+  display: inline-block;
+  color: #323233;
+}

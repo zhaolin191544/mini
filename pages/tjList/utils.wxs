@@ -1,0 +1,10 @@
+var slice = function(val) {
+    return val.slice(0,16)
+}
+var sliceLast = function(val) {
+  return val.slice(11,16)
+}
+module.exports = {
+  slice: slice,
+  sliceLast: sliceLast
+}

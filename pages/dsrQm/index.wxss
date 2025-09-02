@@ -1,0 +1,68 @@
+/* pages/dsrQm/index.wxss */
+.modal-body {
+  text-align: center;
+  margin-bottom: 83rpx;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  color: #595959;
+  font-size: 24rpx;
+  line-height: 40rpx;
+}
+
+.modal-footer {
+  margin-bottom: 46rpx;
+}
+
+.modal-header {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-top: 24rpx;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 13%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 10px;
+  width: 66%;
+  max-width: 600rpx;
+  text-align: center;
+}
+
+.btnstyCancel {
+  width: 50%;
+  font-size: 24rpx;
+  color: white;
+  letter-spacing: 4rpx;
+  padding: 5rpx 60rpx 5rpx 60rpx;
+  background-color: #438feb;
+}
+
+.imgAty {
+  width: 54rpx;
+  height: 54rpx;
+  margin-bottom: 10rpx;
+}
+
+.transformDialogChange {
+  position: absolute;
+  top: -150%;
+}
+.zuQmSty{
+
+  margin-top:178rpx
+}
+
+

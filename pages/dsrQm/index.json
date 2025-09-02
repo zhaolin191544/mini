@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "dzqm":"/components/dzqm/index",
+    "custon-bar":"/components/custom-bar/custombar",
+    "dialog":"/components/dialog/index",
+    "dialogTransform":"/components/dialogTransform/index",
+    "Toast":"/components/toastComponent/index"
+  }
+}

@@ -1,0 +1,463 @@
+<wxs src="./utils.wxs" module="utils"></wxs>
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="调解详情"></custon-bar>
+<view class="dateInfo">
+  <!-- 调解详情 -->
+  <view wx:if="{{mediationDetail != undefined}}" class="sends">
+    <view class="fir">
+      <view>
+        <view wx:if="{{roleChange == 0}}" class="sendLoding" style="background-color: {{petitionStatusBgc[mediationDetail.logicStatus]}};color: {{petitionStatusColor[mediationDetail.logicStatus]}};">
+          {{petitionStatus[mediationDetail.logicStatus]}}
+        </view>
+        <view wx:if="{{roleChange == 2}}" class="sendLoding" style="background-color: {{petitionDsrStatusBgc[mediationDetail.logicStatus]}};color: {{petitionDsrStatusColor[mediationDetail.logicStatus]}};">
+          {{petitionDsrStatus[mediationDetail.logicStatus]}}
+        </view>
+      </view>
+      <view wx:if="{{mediationDetail.petitionStatus != '4' }}" style="font-size: 24rpx;font-weight: 500;font-family: Source Han Sans CN, Source Han Sans CN;font-weight: 500">
+        <text wx:if="{{roleChange == 0}}">剩余期限 </text>
+        <!-- <text wx:if="{{roleChange == 2}}">已审理 </text> -->
+        <text wx:if="{{roleChange == 0}}" style="color: #438FEB;">{{mediationDetail.qx || '0'}}</text>
+        <!-- <text wx:if="{{roleChange == 2}}" style="color: #438FEB;">{{mediationDetail.slDays || '0'}}</text> -->
+        天
+      </view>
+    </view>
+    <view class="tw">
+      案号：{{ mediationDetail.ah }}
+    </view>
+    <view class="tr">
+      案由：{{mediationDetail.aynr}}
+    </view>
+    <view class="for">
+      申请人：<text style="color:black">{{mediationDetail.oaDsrList[0].name || ''}}</text>
+    </view>
+    <view class="forSa">
+      被申请人：<text style="color: black;">{{mediationDetail.oaDsrList[1].name || ''}}</text>
+    </view>
+    <van-divider />
+    <view>
+      <image src="/static/images/组 6026@2x.png" class="imgListTjsj" mode="" />
+      <view wx:if="{{mediationDetail.oaMediation.mediationTime}}" class="tjyDdMz">调解时间：{{ utils.slice(mediationDetail.oaMediation.mediationTime)}}-{{utils.sliceLast(mediationDetail.oaMediation.mediationEndTime)}}
+        <view class="hyInfo">
+          *会议结束后请前往腾讯会议导出会议录屏和会议记录
+        </view>
+      </view>
+    </view>
+    <van-divider wx:if="{{mediationWayTjdd==='1'}}" />
+    <view style="display: flex;" wx:if="{{mediationWayTjdd==='1'}}">
+      <view style="display: inline;">
+        <image src="/static/images/组 6027@2x.png" class="imgList" mode="" />
+      </view>
+      <view class="tjyDdMz">
+        <view class="tjddXq">调解地点：
+          {{mediationDetail.oaMediation.mediationAddress}}
+        </view>
+      </view>
+    </view>
+    <van-divider />
+    <view>
+      <view class="tjyMz">
+        <image src="/static/images/组 6028@2x.png" class="imgList" mode="" />
+        <text style="letter-spacing: 12rpx;">调解员:</text>
+        <view style="display: inline;"> {{ mediationDetail.assigned.userName}}</view>
+      </view>
+    </view>
+    <van-divider />
+    <view class="cyrAjxq">
+      <view>
+        <image src="/static/images/tj_people.png" class="imgList" mode="" />
+        <text class="cyrWz">参与人
+        </text>
+      </view>
+      <view class="ygBgCyr">
+        <!-- 原告 -->
+        <view class="ygHh" wx:for="{{cyrYg}}" wx:key="index">
+          <view wx:if="{{item.personType!=='2'}}" style="margin-bottom: 15rpx;">{{item.ssdw || '原告'}}：{{item.personName}}</view>
+          <!--  -->
+          <view wx:for="{{item.dlrList}}" wx:key="index" wx:for-item="dtalist" style="font-size: 24rpx;">
+            <text class="ssdwAll">代理人：</text>
+            {{dtalist.personName}}
+          </view>
+          <!--  -->
+          <view wx:if="{{item.personType==='2'}}" wx:key="index">
+            <text class="ssdwAll">代理人：</text>
+            {{item.personName}}
+            <view style="margin-top: 10rpx;">({{item.dlDsr.ssdw}}:{{item.dlDsr.personName}})</view>
+          </view>
+          <view wx:if="{{!item.personName}}" style="margin-top: 18rpx;font-size: 24rpx;"> ({{item.ssdw}}) </view>
+        </view>
+        <view class="deadline"></view>
+        <view class="ygHh" wx:for="{{cyrBg}}" wx:key="index">
+          <view wx:if="{{item.personType!=='2'}}" style="margin-bottom: 15rpx;">{{item.ssdw || '被告'}}：{{item.personName}}</view>
+          <!--  -->
+          <view wx:for="{{item.dlrList}}" wx:key="index" wx:for-item="dtalist" style="font-size: 24rpx;">
+            <text class="ssdwAll">代理人：</text>
+            {{dtalist.personName}}
+          </view>
+          <!--  -->
+          <view wx:if="{{item.personType==='2'}}" wx:key="index">
+            <text class="ssdwAll">代理人：</text>
+            {{item.personName}}
+            <view style="margin-top: 10rpx;">
+              ({{item.dlDsr.ssdw}}:{{item.dlDsr.personName}})
+            </view>
+          </view>
+          <view wx:if="{{!item.personName}}" style="margin-top: 18rpx;font-size: 24rpx;"> ({{item.ssdw}}) </view>
+        </view>
+      </view>
+    </view>
+    <van-divider />
+    <view wx:if="{{mediationDetail != undefined}}">
+      <view wx:if="{{roleChange == 0}}" style="display: flex;justify-content: space-between;padding:0rpx 0rpx 43rpx 0rpx;">
+        <button disabled="{{mediationDetail.oaMediation.mediationStatus == '1'}}" class="button_xx {{mediationDetail.oaMediation.mediationStatus == '1' ? '': 'button_bg'}}" bind:tap="changeOffline">变更</button>
+        <button disabled="{{mediationDetail.oaMediation.mediationStatus == '1'}}" class="button_xx {{mediationDetail.oaMediation.mediationStatus == '1' ? '': 'button_cx'}}" bind:tap="cancelFoot">撤销调解</button>
+        <button class="button_xxQk" style="background-color: #438FEB;" bind:tap="showPopupQingkuang">
+          填写调解情况
+        </button>
+      </view>
+    </view>
+    <view>
+    </view>
+  </view>
+  <!-- 调解情况 -->
+  <view wx:if="{{mediationDetail.oaMediation.mediationStatus == '1'}}" class="mediation">
+    <view class="tiao_jie_sussess">
+      <view class="mediation_title">
+        <view class="resultTiao">调解情况</view>
+        <van-divider customStyle="margin-bottom:0rpx" />
+      </view>
+      <view class="mediation_form">
+        <view class="mediation_status">
+          <text style="color: #F95566;"> * </text>
+          <view style="margin-left: 10rpx;">调解结果</view>
+          <view wx:if="{{mediationDetail.oaMediation.letterProcessOption == '1'}}" class="mediation_status_text" style="color:#41c88B">
+            调解成功
+          </view>
+          <view wx:else class="mediation_status_text" style="color:#EA3323">
+            调解失败
+          </view>
+        </view>
+        <view class="mediation_status_type">
+          <text style="color: #F95566;"> * </text>
+          结案方式
+        </view>
+        <view class="mediation_status_type_text">
+          {{mediationDetail.oaMediation.banxinMode}}
+        </view>
+
+        <view class="mediation_status_type">
+          调解笔录
+        </view>
+        <view class="tjbl_ws_pdf_cls">
+          <block wx:if="{{tjjgFile.length}}">
+            <!-- <image src="/static/images/wenjain-icon@2x.png" mode="widthFix" />
+            <span bind:tap="previewPdf">{{tjblWsItem.name}}</span> -->
+            <view wx:for="{{tjjgFile}}" wx:key="id">
+              <view style="display: flex;align-items: center;" wx:if="{{item.name}}">
+                <image src="/static/images/wenjain-icon@2x.png" mode="widthFix" />
+                <view class="fileTjjg" data-item="{{item}}" bind:tap="tjblPdfPre">{{item.name}}</view>
+              </view>
+            </view>
+
+
+          </block>
+          <text wx:else> 无调解笔录 </text>
+        </view>
+
+        <view class="mediation_cond">调解情况
+        </view>
+        <view class="mediation_cond_text">
+          {{mediationDetail.oaMediation.banxinComment}}
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 腾讯会议号 -->
+  <view wx:if="{{mediationDetail != undefined && roleChange == '0'}}">
+    <view wx:if="{{mediationDetail.oaMediation.mediationStatus != '1' && mediationDetail.oaMediation.mediationWay != '1'}}" class="meeting_centent">
+      <view class="meeting_input">
+        <view class="meeting_serch" style="border-bottom: 1rpx solid #E1DFDF;">
+          <view style="letter-spacing: 8rpx;">会议号：</view>
+          <input type="number" value="{{ meetingCode }}" pattern="[0-9]*" placeholder="请填写会议号" placeholder-class="placeholderClass" bindinput="onMeetingCode" class="input_text input_hyh" />
+          <view wx:if="{{meetingCode}}" class="copy_centent" bind:tap="onCopyClick">
+            <image src="/static/images/fuzhi-icon-2.png" mode="" class="meeting_copy" />
+          </view>
+        </view>
+        <view class="meeting_serch">
+          <view>入会名称：</view>
+          <input type="text" disabled="true" value="{{ meetingTitle }}" class="input_text" />
+        </view>
+      </view>
+      <view class="meeting_save">
+        <button disabled="{{!mediationDetail.operatePerm}}" class="save_botton" bind:tap="saveMeeting">保存</button>
+      </view>
+    </view>
+    <view  wx:if="{{mediationDetail.oaMediation.mediationStatus != '1' && mediationDetail.oaMediation.mediationWay != '1'  }}" class="jump_to">
+      <view class="jump_to_hy reserve_hy" bind:tap="handleReserve">预定视频会议</view>
+      <view class="jump_to_hy join_hy" bind:tap="handleClickEntry">加入视频会议</view>
+    </view>
+  </view>
+  <view wx:if="{{mediationDetail != undefined && roleChange !== '0'}}">
+    <view wx:if="{{mediationDetail.oaMediation.mediationStatus != '1' && mediationDetail.oaMediation.mediationWay != '1'}}" class="meeting_centent">
+      <view class="meeting_input">
+        <view class="meeting_serch" style="border-bottom: 1rpx solid #E1DFDF;">
+          <view style="letter-spacing: 8rpx;">会议号：</view>
+          <input type="number" disabled="true" value="{{ meetingCode }}" bindinput="onMeetingCode" class="input_text input_hyh" />
+          <view wx:if="{{meetingCode}}" class="copy_centent" bind:tap="onCopyClick">
+            <image src="/static/images/fuzhi-icon-2.png" mode="" class="meeting_copy" />
+          </view>
+        </view>
+        <view class="meeting_serch">
+          <view>入会名称：</view>
+          <input type="text" disabled="true" value="{{ meetingTitle }}" class="input_text" />
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{mediationDetail.oaMediation.mediationStatus != '1' && mediationDetail.oaMediation.mediationWay != '1'  }}" class="jump_to">
+      <view class="jump_to_hy join_hy join_dsr_hy" bind:tap="handleClickEntry">加入视频会议</view>
+    </view>
+  </view>
+  <!-- 调解情况弹窗 -->
+  <van-popup round show="{{ showinfo }}" custom-style="margin-top:60rpx;">
+    <view class="tiaojieQing" style="overflow-y: auto; max-height: 85vh;">
+      <view class="tjPOp">
+        <view class="resultTiao">调解结果</view>
+        <view>
+          <van-icon name="/static/images/close-icon.png" bind:tap="onClose" />
+        </view>
+      </view>
+      <van-divider customStyle="margin:0rpx" />
+      <view class="tjPopResult">
+        <view class="jieguoInfo">
+          <text style="color: #F95566;">*</text>调解结果
+        </view>
+        <view class="checkboxGroup">
+          <van-radio-group direction="horizontal" value="{{letterProcessOption}}" bind:change="handleChange">
+            <van-radio name="1">调解成功
+            </van-radio>
+            <van-radio name="2" style="margin-left:110rpx ;">调解失败
+            </van-radio>
+          </van-radio-group>
+        </view>
+        <view class="jieguoInfoTow">
+          <view style="color: #F95566;display: inline-block;">*</view>结案方式
+        </view>
+        <view>
+          <view class="btnResult" wx:if="{{ letterProcessOption== '1'}}">
+            <view class="containers">
+              <view class="buttonGroup">
+                <view wx:for="{{buttonsSuccess}}" wx:key="index" data-item="{{item}}" bindtap="handleClick" class="buttonWay" style="{{item === banxinMode ? 'background-color: #fff; color: #438FEB;border:2px solid #438feb;' : 'border:2px solid #fff; color: #323233;background: #f6f7f9'}}">
+                  {{item}}
+                </view>
+              </view>
+            </view>
+          </view>
+          <view wx:else>
+            <view class="container">
+              <view class="button-group">
+                <view wx:for="{{buttons}}" wx:key="index" data-item="{{item}}" bindtap="handleClick" class="buttonWay" style="{{item === banxinMode ? 'background-color: #fff; color: #438FEB;border:2px solid #438feb;' : 'border:2px solid #fff; color: #323233;background: #f6f7f9'}}">
+                  {{item}}
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="jieguoInfoTowResult">
+          结案方式
+        </view>
+        <input type="text" class="inputResult" value="{{ banxinMode }}" />
+        <view class="tjblText">
+          <view class="jieguoInfoTowResults">
+            调解笔录
+          </view>
+          <view class="containerTextArea" wx:if="{{tjjgFile==0}}">
+            <navigator hover-class="none" open-type="navigate" url="/pages/dsrWsUpload/index?sourceType=tjjg&mediationWay=2&petitionCode={{mediationDetail.petitionCode}}&sc=1&mediationId={{mediationId}}">
+              <!-- ?mediationWay=2&petitionCode={{petitionCodeList.petitionCode}}&sc=1 -->
+              <view data-item="{{item}}" class="wsUpload">
+                <image src="/static/images/上传@2x.png" mode="" class="uploadImg" />
+                上传
+              </view>
+            </navigator>
+            <!-- <view data-item="{{item}}" class="wsUpload" bind:tap="uploadFileTjqk">
+              <image src="/static/images/上传@2x.png" mode="" class="uploadImg" />
+              上传
+            </view> -->
+          </view>
+        </view>
+        <view class="{{tjjgFile==0? 'tjbuListCls': 'tjbuList'}}" wx:for="{{tjjgFile}}" wx:key="id">
+          <view style="display: flex;align-items: center;" wx:if="{{item.name}}">
+            <image src="/static/images/调解笔录@2x.png" alt="" class="tjbuImg" />
+            <view class="fileTjjg" data-item="{{item}}" bind:tap="tjblPdfPre">{{item.name}}</view>
+            <image src="/static/images/delete-icon@2x.png" alt="" data-item="{{item.id}}" data-deletable="{{item.deletable}}" class="tjbuImgDel" bind:tap="delBluFile" />
+          </view>
+        </view>
+        <view class="jieguoInfoTowResults" style="margin-bottom: 20rpx;">调解情况</view>
+        <view class="containerTextArea">
+          <textarea id="DIV" placeholder="请输入内容..." value="{{banxinComment}}" bind:input="handleInput">
+          <view class="word-count">{{currentLength}}/{{maxLength}}</view>
+        </textarea>
+        </view>
+      </view>
+      <view class="footerBtnSty">
+        <button style="background-color: #438FEB;" bind:tap="handleSubmit">提交</button>
+        <button style="color: #323233;" bind:tap="clearRichText">清空</button>
+      </view>
+    </view>
+    <view style="z-index: 100;" wx:if="{{errorTost==true}}">
+      <Toast tj='1' message="提交失败! \n调解笔录和调解情况\n至少填写一项" />
+    </view>
+  </van-popup>
+  <!-- 跳转预约会议弹窗 -->
+  <van-popup show="{{ showMeeting }}" custom-class='popMeeting' bind:close="onCloseMeeting">
+    <view class="popMeeting_content">
+      <view class="meeting_gb" bind:tap="onCloseMeeting">
+        <image src="/static/images/4-guanbi-icon.png" mode="" class="gb_img" />
+      </view>
+      <image src="/static/images/hy-dt.png" class="popMeeting_bg"></image>
+      <view class="popMeeting_main">
+        <image show-menu-by-longpress="{{true}}" src="https://cdn.meeting.tencent.com/assets/configurable-website/packages/meeting-public/footer-website/qr_code_wx.png" mode="" class="popMeeting_ewm" />
+        <image src="/static/images/hand.png" mode="" class="popMeeting_hand" />
+        <view class="long_ewm">
+          -长按识别二维码-
+        </view>
+        <!-- <view class="reserve_sp">预约视频会议</view> -->
+      </view>
+    </view>
+  </van-popup>
+  <!-- 废弃的弹窗 -->
+  <van-popup custom-class='popSty' show="{{ show }}" bind:close="onClose">
+    <view style="background-color: #fff; padding: 0rpx 17rpx 15rpx;">
+      <view class="headSt">
+        <view class="sqtj">申请调解</view>
+        <view class="xianxias">
+          <van-icon name="/static/images/close-icon.png" bind:tap="noShowPopupClose" />
+        </view>
+      </view>
+      <text class="tjWay">*请选择调解方式</text>
+      <view class="xianxaiTiao">
+        <button class="btnOneXx" class="{{mediationWay==='1' ? 'xx-tj':'sp-tj'}}">线下调解</button>
+        <button class="btnTwoXx" class="{{mediationWay==='2' ? 'xx-tj':'sp-tj'}}">视频调解</button>
+      </view>
+      <view style="height: 1rpx;background-color: #e1dfdf;" />
+    </view>
+    <view class="timeSty">
+      <view class="xianxiaDate">
+        <text class="tiaojieT">调解时间</text>
+        <view class="timeSelect">
+          <!-- 日期选择器，这里使用 mode="date"，不支持自定义选项展示 -->
+          <picker mode="date" value="{{date}}" start="2024-01-01" end="2024-12-31" bindchange="bindDateChange">
+            <view class="dataList">{{date || '请选择日期'}}</view>
+          </picker>
+          <!-- 自定义选择器，模拟时间选择（实际上可以是任何自定义选项） -->
+          <picker mode="selector" range="{{times}}" value="{{timeIndex}}" bindchange="bindTimeChange">
+            <view class="dataList">{{times[timeIndex] || '请选择时间'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="tioajieTow">
+        <text class="tiaojieTs">调解时长</text>
+        <view class="timeSelects">
+          <!-- 日期选择器，这里使用 mode="date"，不支持自定义选项展示 -->
+          <picker mode="date" value="{{timeHour}}" bindchange="bindDateChange">
+          </picker>
+          <picker mode="selector" range="{{timeHour}}" value="{{timeIndexs}}" bindchange="bindTimeChanges">
+            <view class="dataLists">{{timeHour[timeIndexs] || '请选择时长'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="tioajieTree" wx:if="{{mediationWay==='1'}}">
+        <text class="tiaojieTs">调解地点</text>
+        <view class="timeSelects">
+          <input mode="selector" column-class='pickerSty' size='large' range="{{locations}}" value="{{timeIndexCity}}" class="pickerTwo" placeholder="请填写" bind:change="timeChangeCity">
+          <view style="display:flex;justify-content: space-between;">
+            <view class="picker-value">{{timeIndexCity || '请选择'}}</view>
+            <view style="margin:22rpx 20rpx 0rpx 0rpx">
+              <image src="/static/images/arrow-down-icon-d@2x.png" mode="" style="width:32rpx;height:35rpx;background-color: #f2f2f2;" />
+            </view>
+          </view>
+          </input>
+        </view>
+      </view>
+    </view>
+    <view class="gxDsr">
+      <view style="font-size: 28rpx;">
+        勾选当事人：
+      </view>
+      <view style="color: #438feb;text-decoration-line: underline;font-size: 28rpx;">
+        全部
+      </view>
+    </view>
+
+    <view class="ybList">
+      <view class="footerListFooterSty">
+        <view class='yuangao'>
+          <view class="nameYuan">| <text class="yuanText">原告</text></view>
+          <view class="txetBox" wx:for="{{yuanPensonListDate}}" wx:key="personCode">
+            <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChangeSixOpenTwYg" value="{{openTwYg}}" class="checkBocx">{{item.personName}}
+            </van-checkbox>
+            <view class="allText"> 全部</view>
+            <!--  -->
+          </view>
+          <van-divider wx:if="{{item.length>1}}" />
+          <view class="dailiPensonSty" wx:if="{{item.oaMediationDsrList}}">
+            <text class="dailiPenson">代理人:</text>
+            <view style="margin-left: 40rpx;">
+              <view class="checkboxGroup">
+                <van-checkbox name="a" style="font-weight: 400;font-size: 26rpx;color: #262626;" value="{{resultThrr}}" bind:change="onChangesTwoXia">123
+                </van-checkbox>
+                <van-checkbox value="{{resultThrrOth}}" style="font-weight: 400;font-size: 26rpx;color: #262626;" bind:change="onChangesTwoXiaOth">陈杜威3
+                </van-checkbox>
+              </view>
+            </view>
+          </view>
+
+        </view>
+      </view>
+      <view class="beigaoSty">
+        <view class='yuangao'>
+          <view class="nameYuan">| <text class="yuanText">被告</text></view>
+          <view class="txetBox" wx:for="{{beiPensonListDate}}" wx:key="personCode">
+            <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChangeSixOpenTw" value="{{openTw}}" class="checkBocx">{{item.personName}}
+            </van-checkbox>
+            <view class="allText"> 全部</view>
+            <!--  -->
+          </view>
+          <view class="dailiPenson" wx:for="{{pensonList}}" wx:key="personCode">
+            <view class="dlPen" wx:if="{{pensonList.dlrList}}" wx:for="{{beiPensonListDate}}" wx:key="personCode">
+              <text style="margin-right: 20rpx;font-size: 26rpx;color: #262626;"> 代理人:</text>
+              <van-checkbox data-text="{{item}}" bind:change="onChangesTwo" value="{{openTwDl}}" class="checkBocx">{{item.dlrList[0].personName}}
+                <image slot="icon" src="{{openTwDl?inactiveIcon:activeIcon}}" style="width: 35rpx;height: 35rpx;" />
+              </van-checkbox>
+            </view>
+            <view>
+            </view>
+          </view>
+          <van-divider />
+          <view class="dailiPensonSty" wx:if="{{item.oaMediationDsrList}}">
+            <text class="dailiPenson"> 代理人:</text>
+            <view style="margin-left: 40rpx;">
+              <view direction='horizontal'>
+                <van-checkbox bind:change="onChangesTwoDai" value="{{ resultTwoDai }}" name="a" style="font-weight: 400;font-size: 26rpx;color: #262626;">123
+                </van-checkbox>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <button class="btnXianxia" bind:tap="noShowPopup">保存</button>
+    <!-- / -->
+    <van-dialog confirm-button-color="white" confirm-button-class="confirmButton" confirmButtonText="我知道了" bind:confirm="dialogConfirm" use-slot id="van-dialog" title="" show="{{ DialogShow }}" bind:close="onClose">
+      <view>
+        <image src="/static/images/gou-icon@2x.png" class="diaSty" mode="" />
+        <view class="dialogSave">保存成功</view>
+        <view class="textSee">生成申请记录请前往<text style="color: #1667c9;">[调解详情-调解记录]</text>查看 </view>
+      </view>
+    </van-dialog>
+  </van-popup>
+</view>
+<!-- 撤销调解的弹窗 -->
+
+<view>
+  <dialog visible="{{modalVisible}}" title="提示" message="是否确认撤销调解？" confirmUrl="" bind:cancel="onModalCancel" bind:confirm="resetConfirm">
+  </dialog>
+</view>

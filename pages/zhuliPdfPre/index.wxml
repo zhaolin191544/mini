@@ -1,0 +1,26 @@
+<custon-bar title=""></custon-bar>
+<view class="container_view">
+  <view class="fooSt">
+    <view class="ahSty">案号:{{ahName}}</view>
+    <view class="xytjBook">
+      <image src="/static/images/file-icon@2x.png" class="footImages" mode="" />
+      {{fileName}}
+    </view>
+  </view>
+  <!--  -->
+  <scroll-view scroll-y style="height: auto;">
+    <view class="fileArea">
+      <image src="{{imagUrl}}" data-src="{{imagUrl}}" mode="widthFix" class="qsImage" bind:tap="imagePreview" />
+    </view>
+  </scroll-view>
+  <!--  -->
+</view>
+<view class="btnFile">
+  <navigator open-type="navigate" hover-class="none" url='/pages/dsrQm/index?fileId={{fileId}}&petitionCodeClbc={{petitionCodeClbc}}&fileName={{fileName}}&uploadId={{uploadId}}'>
+    <button wx:if="{{signStatus==0 && signStatus}}" class="qrqs">确认签署</button>
+    <button wx:elif="{{signStatus==1}}" class="qrqsOk" disabled="true">已签署</button>
+    <button wx:else class="qrqsOk" style="display: none;">已签署</button>
+  </navigator>
+
+  <button class="downLoad" bind:tap="onDownloadimg">下载</button>
+</view>

@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  },
+  "navigationBarTextStyle":"black",
+  "navigationBarTitleText": "kkkk"
+}

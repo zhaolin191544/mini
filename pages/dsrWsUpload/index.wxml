@@ -1,0 +1,126 @@
+<custon-bar title="{{pageTitle}}"></custon-bar>
+<view style="margin-top: 178rpx;">
+  <view wx:if="{{fileList.length > 0}}" class="ws_Upload_list">
+    <view class="text" wx:for="{{fileList}}" wx:key="index">
+      <view class="fileLeft">
+        <view>
+          <image src="/static/images/Clip path group@2x.png" mode="" class="uploadSty" />
+        </view>
+        <view class="headText"> {{item.name}}</view>
+      </view>
+      <view class="deleSty">
+        <view>
+          <image src="/static/images/delete-icon@2x.png" mode="" class="uploadSty" />
+        </view>
+        <view class="deleteFile" data-index="{{index}}" bind:tap="uploadScDe"> 删除</view>
+      </view>
+    </view>
+  </view>
+  <view class="uploadShose" wx:else>*请选择上传文件</view>
+  <view>
+
+    <view class="wsUpload" wx:if="{{isPc==='windows'}}">
+      <van-uploader :accept="pdf" bind:before-read="wsUploadPcBefore" bind:after-read="wsUploadPc">
+        <button style="width: 150rpx;font-size: 27rpx; background-color: #438feb;;color: white;">
+          <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+          上传
+        </button>
+      </van-uploader>
+    </view>
+    <view wx:else>
+      <button class="wsUpload" data-pc="{{platformPd}}" bind:tap="uploadFileBtn">
+        <image src="/static/images/shangchuan-icon@2x.png" mode="" class="uploadImg" />
+        上传
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="dangshi">
+  <view class="gouxuan">勾选当事人：</view>
+  <view class="quanbu" bind:tap="qxDsr">全选</view>
+</view>
+<!--  -->
+<scroll-view scroll-y="true" style="height: 1000rpx;">
+  <view class="dangshiList">
+    <view wx:if="{{yuanPensonDate.length}}" class="footerList">
+      <view class='yuangao' wx:for="{{yuanPensonDate}}" wx:key="personCode">
+        <!-- <view class="line"></view> -->
+        <view class="titleFoote">
+          <view class="uplodLine"></view>
+          <text class="ygText">{{item.ssdw}}</text>
+        </view>
+
+        <view class="nameText">
+          <van-checkbox data-text="{{item}}" value="{{ item.checked }}" bind:change="onChange" class="checkBocx">{{item.personName}}
+            <!-- <image slot="icon" src="{{item.checked?activeIcon:inactiveIcon}}" mode="" class="clickImg" /> -->
+          </van-checkbox>
+          <van-divider wx:if="{{yuanPensonDate.length >1}}" />
+          <!-- <view class="beiAllText" wx:if="{{item.dlrList}}"> 全选</view> -->
+          <view class="dailiPenson" wx:if="{{item.dlrList && item.dlrList.length>0}}">
+            <text class="dlr_text_data"> 代理人:</text>
+            <view class="dlr_react" wx:for="{{item.dlrList}}" wx:for-item="dlrListItem" wx:key="dlDsrCode">
+              <van-checkbox data-text="{{dlrListItem}}" value="{{ dlrListItem.checked }}" bind:change="onChangeFou" class="checkBocx">{{dlrListItem.personName}}
+                <!-- <image slot="icon" class="dllr_im" src="{{dlrListItem.checked?activeIcon:inactiveIcon}}" mode="" /> -->
+              </van-checkbox>
+            </view>
+          </view>
+        </view>
+        <van-divider wx:if="{{item.dlrList && item.dlrList.length>1}}" />
+      </view>
+    </view>
+    <view class="footerListFooter">
+      <view class='yuangao' wx:for="{{beiPensonDate}}" wx:key="personCode">
+        <view class="titleFoote">
+          <view class="uplodLine"></view>
+          <text class="ygText">{{item.ssdw}}</text>
+        </view>
+        <view class="beiText">
+          <van-checkbox data-text="{{item}}" value="{{item.checked }}" bind:change="onChangeSixYg" class="checkBocx">{{item.personName}}
+            <!-- <image slot="icon" class="person_Img" src="{{item.checked?activeIcon:inactiveIcon}}" mode="" /> -->
+          </van-checkbox>
+          <!-- 被告代理人 -->
+          <view class="beiAllText" wx:if="{{item.dlrList}}"> </view>
+          <van-divider wx:if="{{beiPensonDate.length >1}}" />
+          <view class="dailiPenson" wx:if="{{item.dlrList && item.dlrList.length>0}}">
+            <text class="dllr_te"> 代理人:</text>
+            <view class="dlr_react" wx:for="{{item.dlrList}}" wx:for-item="dlrListItem" wx:key="dlDsrCode">
+              <van-checkbox data-text="{{dlrListItem}}" value="{{ dlrListItem.checked }}" bind:change="onChangeSix" class="checkBocx">{{dlrListItem.personName}}
+                <!-- <image slot="icon" class="dllr_im" src="{{dlrListItem.checked?activeIcon:inactiveIcon}}" mode="" /> -->
+              </van-checkbox>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- add -->
+  <button wx:if="{{fileList.length > 0}}" class="footerBtnSty" bind:tap="showPopupTwo">确认上传</button>
+  <button wx:else class="footerBtnStyFile">确认上传</button>
+</scroll-view>
+<van-popup show="{{ showTwo }}" bind:close="onCloseshowTwo">
+  <view class="viewPop">
+    <view>
+      <image src="/static/images/tomgzhi-icon@2x.png" mode="" style="width: 134rpx;height: 134rpx;margin: 4rpx 233rpx;" />
+      <view class="tongzhi">- 调解通知 -</view>
+    </view>
+    <view class="wenziInfo">
+      <view>尊敬的当事人:</view>
+      您好！
+      <view>本案采用视频调解的方式进行现将相关事宜通知</view>
+      如下：
+      <view style="font-weight: bold;">调解时间:<text style="color: #438FEB;font-weight:normal;">{{ date}} {{ timesDate[timeIndex] || '暂无'}}
+        </text></view>
+      <view style="font-weight: bold;"> 调解时长: <text style="color:#438FEB;font-weight: normal;">{{timeHourDate[timeIndexHour]+'分钟' || '暂无'}}</text></view>
+      请准时登录加入视频调解。我们期待通过此次
+      视频调解，能够促成双方达成和解，共同解决纠纷。感谢您的理解与配合！
+    </view>
+    <van-divider />
+    <view class="peopleList">
+      <text class="popPenson">
+        当事人：<text style="color: #3075C9;">张三、李彰武、张三、张三、</text>
+      </text>
+    </view>
+    <button class="fasongBtn" bind:tap="onCloseshowTwo">发送</button>
+  </view>
+</van-popup>

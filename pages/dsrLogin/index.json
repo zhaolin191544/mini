@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "custon-bar":"/components/custom-bar/custombar"
+  }
+}

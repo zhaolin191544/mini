@@ -1,0 +1,34 @@
+var filters = {
+  ceil: function(val,divisor){
+    if(divisor == undefined){
+      return Math.ceil(val);
+    }
+    return Math.ceil((val / divisor));
+  },
+  cutOut:function(val){
+   return val && val.slice(0,10)
+  },
+  desenCard:function(val){
+   var reg = getRegExp('^(.{6})(.*)(.{4})$')
+   return val.replace(reg, '$1****$3')
+  },
+  desenPhone:function(val){
+    var reg = getRegExp('^(.{3})(.*)(.{3})$')
+    return val.replace(reg, '$1****$3')
+  },
+  sliceKtLast:function(val){
+    return val.slice(11,16)
+  },
+  splitStr:function(str,char){
+    return str.split(char);
+  }
+}
+
+module.exports = {
+  ceil: filters.ceil,
+  cutOut: filters.cutOut,
+  desenCard: filters.desenCard,
+  desenPhone: filters.desenPhone,
+  sliceKtLast: filters.sliceKtLast,
+  splitStr:filters.splitStr
+}

@@ -1,0 +1,70 @@
+<!--pages/dsrPensonInfo/pensonInfo.wxml-->
+<custon-bar title="个人信息" isBack="false"></custon-bar>
+<view style="margin-top: 180rpx;">
+  <view class="cellPage">
+    <view class="txInfo">请填写您本人的身份信息</view>
+    <van-cell-group inset border-top='false' border="{{false}}">
+      <van-cell  size="large" value-class="valueStys" border="{{false}}" required="true" bind:tap="nameChange">
+        <view slot="title">
+          <view class="cellName">
+            姓名
+          </view>
+        </view>
+        <view slot="right-icon" >
+          <view class="cellName">
+            <input type="text" style="text-align: right;"  model:value="{{pensonName}}" focus="{{editName}}" bindblur="nameChange2" />
+          </view>
+        </view>
+      </van-cell>
+      <van-cell value="{{zjkxSelect}}" bind:tap="zjlxSel" size="large" value-class="valueSty" is-link arrow-direction="down" border="{{false}}"  required="true">
+        <view slot="title">
+          <view class="cellName">
+            证件类型
+          </view>
+        </view>
+      </van-cell>
+      <van-cell size="large" value-class="valueSty" bind:tap="zjhmChange" border="{{false}}" required="true" bind:tap="zjhmChange">
+        <view slot="title">
+          <view class="cellName">
+            证件号码
+          </view>
+        </view>
+        <view slot="right-icon" >
+          <view class="cellName">
+            <input type="text" style="text-align: right;font-size: 32rpx;"  maxlength="18" model:value="{{idCard}}" focus="{{editZjhm}}" bindinput="handleInputIdCard" bindblur="zjhmChange2" />
+            <view class="error_msg">{{ rules.idNum.message }}</view>
+          </view>
+        </view>
+      </van-cell>
+      <van-cell size="large" value-class="valueSty" border="{{false}}" required="true">
+        <view slot="title">
+          <view class="cellNameYz">
+            手机号码
+          </view>
+        </view>
+        <view slot="right-icon">
+          <view class="cellNameYz">{{yzPhone || '无'}} </view>
+        </view>
+      </van-cell>
+    </van-cell-group>
+    <view class="textSty">
+      完成身份验证的用户在本平台的所有操作(包括但不限于点击、阅读、发送和接收文字、文档、语音、照片、视频等)将视为用户本人操作。
+    </view>
+    <view class="changePage" bind:tap="validateIdentity">
+      <view class="chengaInfo">同意, 验证身份信息</view>
+    </view>
+  </view>
+</view>
+<!-- 用户信息数据 -->
+<van-popup show="{{showNation}}" custom-class="popAllSty" bind:close="closePop" custom-style="height:auto" bind:close="popFun">
+  <view class="popAllSty">
+    <van-image round width="120rpx" height="120rpx" src="/static/images/zs-title.png" fit="cover" />
+    <view class="cont">溯源治理平台e助手</view>
+    <view class="cancelBtn" bind:tap="popFun">取消</view>
+    <button class="huPhone" open-type="getPhoneNumber" bind:getphonenumber="getPhoneNumber">获取手机号</button>
+  </view>
+</van-popup>
+<!-- 证件类型 -->
+<van-popup round show="{{showZjlx}}" position="bottom" custom-style="height:40%" bind:close="popFun">
+  <van-picker columns="{{columns}}" bind:tap="pickerConfirm"></van-picker>
+</van-popup>

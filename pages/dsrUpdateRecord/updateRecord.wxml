@@ -1,0 +1,16 @@
+<!--pages/dsrUpdateRecord/updateRecord.wxml-->
+<custon-bar title="版本更新记录" showImg="false"></custon-bar>
+<view style="margin-top: 198rpx;  border-top: 1rpx solid #e2e2e2;">
+  <van-cell-group inset border-top='false'>
+    <view wx:for="{{recordDate}}" wx:key="id">
+      <van-cell size="large" value-class="valueStys" border="{{false}}" is-link link-type="navigateTo" url="/pages/dsrUpdateDetail/uploadDetail?record={{item.description}}">
+        <view slot="title">
+          <view class="cellName">
+            v{{item.version}}
+            <view class="footTex">{{item.commitTime}}</view>
+          </view>
+        </view>
+      </van-cell>
+    </view>
+  </van-cell-group>
+</view>

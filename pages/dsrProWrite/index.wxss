@@ -1,0 +1,119 @@
+/* pages/dsrProWrite/index.wxss */
+.pageAll {
+  border-top: 1rpx solid #e2e2e2;
+  margin-top: 180rpx;
+}
+.pageAlls {
+  padding: 51rpx 35rpx 35rpx 35rpx;
+  /* border-radius: 100rpx; */
+  /* border-top: 1rpx solid #e2e2e2; */
+}
+
+.openFail {
+  font-size: 32rpx;
+  color: #323233;
+  margin-bottom: 46rpx;
+}
+
+.word-count {
+  width: 97rpx;
+  height: 38rpx;
+  float: right;
+  margin: 196rpx 19rpx 24rpx 0;
+  color: #CCCCCC;
+}
+
+.textareaSty {
+  width: 100%;
+}
+
+.jtSty {
+  font-size: 32rpx;
+  color: #323233;
+  margin-bottom: 44rpx;
+}
+
+.lxWayPhone {
+  width: 45%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 30rpx;
+  color: #323233;
+  margin-top: 40rpx;
+}
+
+.allowTex {
+  font-size: 26rpx;
+  color: #969799;
+}
+
+.footSty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 130rpx;
+}
+
+.submitSt {
+  /* text-align: center; */
+  width: 367rpx;
+  height: 100rpx;
+  background-color: #06c060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32rpx;
+  border-radius: 4rpx;
+}
+.submitSt_usual {
+
+  width: 367rpx;
+  height: 80rpx;
+  background-color: #06c060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32rpx;
+  border-radius: 10rpx;
+}
+.submitSt_qz {
+  width: 367rpx;
+  height: 80rpx;
+  background-color: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c2c2c2;
+  font-size: 32rpx;
+  border-radius: 10rpx;
+}
+
+.tjQuestion {
+  display: flex;
+  justify-content: center;
+  margin-top: 48rpx;
+}
+.tsDx{
+  background-color: #f7f7f7;
+  padding: 20rpx 0rpx 30rpx 55rpx;
+}
+
+.imgSty {
+  width: 91rpx;
+  height: 91rpx;
+  border-radius: 50%;
+}
+.ptzh{
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+.ts_tes{
+  margin-left: 27rpx;
+  font-size: 29rpx;
+}
+.tsdx{
+  color: #7d7d7d;
+}

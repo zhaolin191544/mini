@@ -1,0 +1,57 @@
+<custon-bar title="自助电子签名系统"></custon-bar>
+
+<view wx:if="{{ !shopPopup }}">
+  <view class="transformDialog">
+    <dialogTransform bind:confirmQm="confirmQm" bind:cancel="cancel" visible="{{visible}}" title="温馨提示" message="请确定签名无误后，再点击'确认'按钮，一旦确认签名后，将不可更改"></dialogTransform>
+  </view>
+  <view class="zuQmSty">
+    <dzqm bind:saveToImageEvent="saveToImageEvent" imgOrCavBol="{{imgOrCavBol}}" savBollon="{{savBollon}}" />
+  </view>
+</view>
+
+<view wx:else>
+  <view style="margin-top: 176rpx; padding: 20rpx 40rpx; font-size: 28rpx;line-height: 1.6;">
+    <rich-text nodes="<h3 style=' font-size:20px;font-weight: 500; text-align:center;margin-bottom:6px'>溯源治理平台e助手小程序</h3>"></rich-text>
+    <rich-text nodes="<h3 style=' font-size:20px;font-weight: 500; text-align:center;'>在线诉讼简明告知书</h3>"></rich-text>
+    <rich-text nodes="<br />" />
+    <rich-text nodes="<p>1.用户完成实名注册后，在和平台e助手小程序（以下简称“本平台”）内所有的诉讼活动<br/>（如查看、点击、发送和接收各类信息、参与视频等）<br/>均视为用户本人操作，由本人承担相应的法律责任。</p>" />
+    <rich-text nodes="<p>2.用户完成实名注册的，视为同意使用本平台适用在线诉讼（包括但不限于以同步或非同步的方式进行调查询问、谈话、开庭审理、调解、听证等，以及提交诉讼材料、接受电子送达等）。在线诉讼活动与线下诉讼活动具有同等法律效力。</p>" />
+    <rich-text nodes="<p>3.用户已经使用本平台参与在线诉讼活动又反悔的，应当在开展相应诉讼活动三个工作日前提出，无正当理由不参与在线诉讼活动或者不作出相应诉讼行为的，应依法承担相应的法律后果。</p>" />
+    <rich-text nodes="<p>4.注册用户在本平台参与的所有案件涉及的包括一审、二审、再审和执行等诉讼活动尚未终结的，不得停止服务或注销本平台账户。</p>" />
+    <rich-text nodes="<p>5.本平台亦是电子送达的载体，用户所涉案件的案件在线群组（显示名称为“文书查收”），是本平台为用户自动分配的受领送达的电子地址。人民法院将诉讼文书、证据材料、判决书、裁定书和调解书发送至用户所涉案件的“文书查收”内，视为送达。</p>" />
+    <rich-text nodes="<p>6.除人民法院依法公开的以外，任何人不得违法违规披露、传播和使用本平台内的诉讼数据信息（含截图、录屏、直播、抓取等）。</p>" />
+    <rich-text nodes="<p>7.微信提示本平台需要获取的各项手机权限系为在线诉讼所用。为保证您的诉讼权利，请注意同意或许可。<br/>如已仔细阅读上述告知内容，并同意进入平台参与线上诉讼活动的，请确认同意 。</p>" />
+    <view style="margin-bottom: 40rpx;">我已阅读并接受《溯源治理平台e助手小程序在线诉讼规程》</view>
+
+    <van-checkbox value="{{isAgree}}" bind:change="onChange" shape="square">
+      <text style="color: #438FEB">已阅读并同意《溯源治理平台e助手小程序在线诉讼简明告知书》</text>
+    </van-checkbox>
+
+    <button class="regist_btn" style="margin-top:40rpx; margin-bottom: 80rpx;" bind:tap="handleAgreeSign">同意并签名</button>
+
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{visibleSave}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text>温馨提示</text>
+    </view>
+    <van-divider />
+    <view>
+      <image src="/static/images/uanzhuantishi-icon@2x.png" class="imgAty" mode="" />
+    </view>
+    <view class="modal-body">
+      <text>为确保签名文件的完整性及可用性,
+        请横置手机认真手写您的真实姓名
+      </text>
+    </view>
+    <view class="modal-footer">
+      <button class="btnstyCancel" bindtap="onCancel">我知道了</button>
+    </view>
+  </view>
+</view>
+
+<view class="tostSty" wx:if="{{toastBol===true}}">
+  <Toast message="签署成功" />
+</view>

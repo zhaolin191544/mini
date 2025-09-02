@@ -1,0 +1,60 @@
+<!--pages/dzqrTransit/index.wxml-->
+<wxs src="../../utils/tools.wxs" module="tools"></wxs>
+<custon-bar title="送达地址确认" laSqinfo="1"></custon-bar>
+
+<view style="margin-top: 178rpx;">
+  <!-- 地址送达 -->
+  <view style="background-color: #fbfafd;">
+    <view class="ygXxList" bind:tap="clickItem">
+      <view class="ygxx">
+        <view style="font-size: 34rpx;margin-top: 20rpx;font-weight:800 ;">
+          <view class="line"> </view> 地址送达
+        </view>
+      </view>
+      <view class="cyrAdd" wx:if="{{true}}">
+        <view class="dsrXxList">
+          <view >
+            <view class="dsr_xxHead" wx:if="{{defaultAddress.dzgj}}">
+              <view class="ssdwName">{{defaultAddress.dzgj}}</view>
+            </view>
+            <view class="dlrBod">
+              <view class="sfzh">{{ defaultAddress.lxr}}</view>
+              <view class="sfzh" style="margin-left: 40rpx;">{{defaultAddress.lxdh1}}</view>
+            </view>
+          </view>
+          <image src="/static/images/arrow-down-icon-d@2x.png" mode="" class="top_banck_img"  />
+        </view>
+      </view>
+      <block wx:else>
+        <view class="zuXx" style="text-align: center; margin-bottom: 30rpx;">- 暂无信息 -</view>
+        <view class="laDetailAyChangeAdd" data-xx="1" bind:tap="addLrXxBtn">
+          <view class="labtnStyAdd">
+            去添加
+          </view>
+        </view>
+      </block>
+
+    </view>
+  </view>
+  <!-- 送达告知 -->
+  <view style="padding-left: 20rpx;">
+    <view class="ygXxList">
+      <view style="font-size: 32rpx;margin-top: 20rpx;margin-left: 10rpx; font-weight:500;">
+        送达告知
+      </view>
+      <view class="zuXx" style="line-height: 1.8;">
+        您在本平台提供或确认的送达地址，将适用于一审、二审、再审申查、执行程序，以及同期在受理法院审理的其他案件。
+        <view nodes="<br/>"></view>
+        因受送达人自己提供或者确认的电子和线下送达地址不准确，拒不提供送达地址、送达地址变更未及时告知人民法院、受送达人本人或者受送达人
+        指定的代收人拒绝签收，导致诉讼文书未能被受送达人实际接受的，线下送达以文书退回之日视为送达之日。
+      </view>
+      <!-- 当事人信息列表 -->
+      <view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="foot_sub">
+  <button class="{{defaultAddress?'canConfirm':'banConfirm'}}" bind:tap="confirmAddress">确认生成并签名</button>
+</view>
